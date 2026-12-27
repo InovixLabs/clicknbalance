@@ -9,6 +9,7 @@ from frappe.query_builder.functions import IfNull, Sum
 from frappe.utils import comma_or, flt, get_link_to_form, getdate, now, nowdate, safe_div
 
 from erpnext.controllers.item_close import closed_rows_settle, has_closable_items
+from erpnext.utilities.simultaneous_changes import lock_unchanged
 
 # percentages at or above this count as complete; anything short of it is rounding
 COMPLETE_PERCENTAGE = 99.999999
@@ -669,6 +670,8 @@ class StatusUpdater(Document):
 
 		:param update_modified: If true, updates `modified` and `modified_by` for target parent doc
 		"""
+		self.lock_source_documents()
+
 		for args in self.status_updater:
 			# condition to include current record (if submit or no if cancel)
 			if self.docstatus == 1:
@@ -686,6 +689,35 @@ class StatusUpdater(Document):
 		)
 
 		refresh_blanket_orders_of_fulfilled_rows(self)
+
+	def lock_source_documents(self):
+		"""Make documents made from the same order wait for each other, so that none delivers, receives or
+		bills it again. Always in the same order, so that they don't block each other."""
+		rows, parents = {}, {}
+		links = [
+			(args["source_dt"], args["join_field"], args["target_dt"], args.get("target_field"))
+			for args in self.status_updater
+		]
+		links += [(*link[:3], "billed_amt") for link in getattr(self, "closed_source_links", [])]
+		for source_dt, join_field, target_dt, target_field in links:
+			names = {row.get(join_field) for row in self.get_all_children(source_dt)} - {None, ""}
+			if not names:
+				continue
+			names_of_rows, fields = rows.setdefault(target_dt, (set(), set()))
+			names_of_rows.update(names)
+			fields.add(target_field)
+
+		for target_dt, (names, _fields) in rows.items():
+			for parent in frappe.get_all(
+				target_dt, filters={"name": ("in", names)}, fields=["parenttype", "parent"], distinct=True
+			):
+				parents.setdefault(parent.parenttype, set()).add(parent.parent)
+
+		for doctype in sorted(parents):
+			lock_unchanged(doctype, parents[doctype], ["docstatus", "modified"])
+		for target_dt in sorted(rows):
+			names, fields = rows[target_dt]
+			lock_unchanged(target_dt, names, sorted(fields))
 
 	def _update_children(self, args, update_modified):
 		"""Update quantities or amount in child table"""

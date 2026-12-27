@@ -55,6 +55,7 @@
   "credit_limit_section",
   "credit_limit_column",
   "credit_limits",
+  "credit_checked_on",
   "internal_customer_section",
   "is_internal_customer",
   "represents_company",
@@ -543,6 +544,16 @@
    "show_description_on_click": 1
   },
   {
+   "fieldname": "credit_checked_on",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Credit Checked On",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1,
+   "report_hide": 1
+  },
+  {
    "default": "0",
    "fieldname": "so_required",
    "fieldtype": "Check",
@@ -811,7 +822,7 @@
    "link_fieldname": "party"
   }
  ],
- "modified": "2026-12-09 22:07:49.000000",
+ "modified": "2026-12-27 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "Selling",
  "name": "Customer",
