@@ -58,8 +58,8 @@ msgid "${values.doctype_name} has been added to queue for optimization"
 msgstr "${values.doctype_name} மேம்படுத்தலுக்கான வரிசையில் சேர்க்கப்பட்டது"
 
 #: frappe/public/js/frappe/ui/toolbar/about.js:86
-msgid "&copy; Frappe Technologies Pvt. Ltd. and contributors"
-msgstr "&copy; Frappe Technologies Pvt. Ltd. மற்றும் பங்களிப்பாளர்கள்"
+msgid "See the legal notices for copyrights"
+msgstr ""
 
 #. Label of the head_html (Code) field in DocType 'Website Settings'
 #: frappe/website/doctype/website_settings/website_settings.json
@@ -280,14 +280,8 @@ msgstr "<="
 
 #. Description of the 'Generate Keys' (Button) field in DocType 'User'
 #: frappe/core/doctype/user/user.json
-msgid ""
-"<a href=\"https://docs.frappe.io/framework/user/en/api/rest#1-token-based-authentication\" target=\"_blank\" rel=\"noopener noreferrer\">\n"
-"  Click here to learn about token-based authentication\n"
-"</a>"
+msgid "Programs can sign in with this key and secret."
 msgstr ""
-"<a href=\"https://docs.frappe.io/framework/user/en/api/rest#1-token-based-authentication\" target=\"_blank\" rel=\"noopener noreferrer\">\n"
-"  டோக்கன் அடிப்படையிலான அங்கீகாரம் பற்றி அறிய இங்கே கிளிக் செய்யவும்\n"
-"</a>"
 
 #: frappe/public/js/frappe/widgets/widget_dialog.js:601
 msgid "<b>{0}</b> is not a valid URL"
@@ -319,7 +313,8 @@ msgid ""
 "        <li>Allowed special characters are \"/\" and \"-\"</li>\n"
 "        <li>\n"
 "            Optionally, set the number of digits in the series using dot (.)\n"
-"            followed by hashes (#). For example, \".####\" means that the series\n"
+"            followed by hashes (#). For example, \".####\" means that the "
+"series\n"
 "            will have four digits. Default is five digits.\n"
 "        </li>\n"
 "        <li>\n"
@@ -334,11 +329,12 @@ msgid ""
 "                <li><code>.DD.</code> - Day of month</li>\n"
 "                <li><code>.WW.</code> - Week of the year</li>\n"
 "                <li>\n"
-"                    <code>.{fieldname}.</code> - fieldname on the document e.g.\n"
+"                    <code>.{fieldname}.</code> - fieldname on the document "
+"e.g.\n"
 "                    <code>branch</code>\n"
 "                </li>\n"
-"                <li><code>.FY.</code> - Fiscal Year (requires ERPNext to be installed)</li>\n"
-"                <li><code>.ABBR.</code> - Company Abbreviation (requires ERPNext to be installed)</li>\n"
+"                <li><code>.FY.</code> - Fiscal Year </li>\n"
+"                <li><code>.ABBR.</code> - Company Abbreviation </li>\n"
 "            </ul>\n"
 "        </li>\n"
 "    </ul>\n"
@@ -352,45 +348,6 @@ msgid ""
 "</div>\n"
 "<br>\n"
 msgstr ""
-"<div class=\"well\">\n"
-"    பெட்டியில் உள்ள தொடர்களின் பட்டியலைத் திருத்தவும். விதிகள்:\n"
-"    <ul>\n"
-"        <li>ஒவ்வொரு தொடர் முன்னொட்டும் புதிய வரியில் இருக்க வேண்டும்.</li>\n"
-"        <li>அனுமதிக்கப்பட்ட சிறப்பு எழுத்துக்கள் \"/\" மற்றும் \"-\"</li>\n"
-"        <li>\n"
-"            விருப்பமாக, புள்ளி (.)\n"
-"            தொடர்ந்து ஹாஷ்கள் (#) பயன்படுத்தி தொடரில் உள்ள இலக்கங்களின் எண்ணிக்கையை அமைக்கவும். உதாரணமாக, \".####\" என்பது தொடரில்\n"
-"            நான்கு இலக்கங்கள் இருக்கும் என்பதைக் குறிக்கிறது. இயல்புநிலை ஐந்து இலக்கங்கள்.\n"
-"        </li>\n"
-"        <li>\n"
-"            தொடர் பெயரில் மாறிகளை (.) புள்ளிகளுக்கு இடையில்\n"
-"            வைத்து பயன்படுத்தலாம்\n"
-"            <br>\n"
-"            ஆதரிக்கப்படும் மாறிகள்:\n"
-"            <ul>\n"
-"                <li><code>.YYYY.</code> - 4 இலக்கங்களில் ஆண்டு</li>\n"
-"                <li><code>.YY.</code> - 2 இலக்கங்களில் ஆண்டு</li>\n"
-"                <li><code>.MM.</code> - மாதம்</li>\n"
-"                <li><code>.DD.</code> - மாதத்தின் நாள்</li>\n"
-"                <li><code>.WW.</code> - ஆண்டின் வாரம்</li>\n"
-"                <li>\n"
-"                    <code>.{fieldname}.</code> - ஆவணத்தில் உள்ள புலப்பெயர் எ.கா.\n"
-"                    <code>branch</code>\n"
-"                </li>\n"
-"                <li><code>.FY.</code> - நிதி ஆண்டு (ERPNext நிறுவப்பட்டிருக்க வேண்டும்)</li>\n"
-"                <li><code>.ABBR.</code> - நிறுவனச் சுருக்கம் (ERPNext நிறுவப்பட்டிருக்க வேண்டும்)</li>\n"
-"            </ul>\n"
-"        </li>\n"
-"    </ul>\n"
-"    எடுத்துக்காட்டுகள்:\n"
-"    <ul>\n"
-"        <li>INV-</li>\n"
-"        <li>INV-10-</li>\n"
-"        <li>INVK-</li>\n"
-"        <li>INV-.YYYY.-.{branch}.-.MM.-.####</li>\n"
-"    </ul>\n"
-"</div>\n"
-"<br>\n"
 
 #. Content of the 'Custom HTML Help' (HTML) field in DocType 'Print Format'
 #: frappe/printing/doctype/print_format/print_format.json
@@ -862,8 +819,10 @@ msgstr "ஒரு DocType-ன் பெயர் ஒரு எழுத்தி
 
 #. Description of a DocType
 #: frappe/integrations/doctype/oauth_settings/oauth_settings.json
-msgid "A Frappe Framework instance can function as an OAuth Client, Resource, or Authorization server. This DocType contains settings related to all three."
-msgstr "ஒரு Frappe Framework நிகழ்வு OAuth Client, வளம் அல்லது அங்கீகார சேவையகமாக செயல்பட முடியும். இந்த DocType மூன்றுக்கும் தொடர்புடைய அமைப்புகளைக் கொண்டுள்ளது."
+msgid ""
+"This site can function as an OAuth Client, Resource, or Authorization server."
+" This DocType contains settings related to all three."
+msgstr ""
 
 #. Success message of the request-data Web Form
 #: frappe/website/web_form/request_data/request_data.json
@@ -9838,8 +9797,10 @@ msgstr "விருப்பங்களின் பட்டியலை உ�
 #. Description of the 'Static Parameters' (Table) field in DocType 'SMS
 #. Settings'
 #: frappe/core/doctype/sms_settings/sms_settings.json
-msgid "Enter static url parameters here (Eg. sender=ERPNext, username=ERPNext, password=1234 etc.)"
-msgstr "நிலையான URL அளவுருக்களை இங்கே உள்ளிடவும் (எ.கா. sender=ERPNext, username=ERPNext, password=1234 போன்றவை)"
+msgid ""
+"Enter static url parameters here (Eg. sender=MyCompany, username=MyCompany, "
+"password=1234 etc.)"
+msgstr ""
 
 #: frappe/public/js/form_builder/components/FieldProperties.vue:66
 msgid "Enter the fieldname of the currency field or a cached value (e.g. Company:company:default_currency)."
@@ -9927,8 +9888,12 @@ msgid "Error Message"
 msgstr "பிழை செய்தி"
 
 #: frappe/public/js/frappe/form/print_utils.js:190
-msgid "Error connecting to QZ Tray Application...<br><br> You need to have QZ Tray application installed and running, to use the Raw Print feature.<br><br><a target=\"_blank\" href=\"https://qz.io/download/\">Click here to Download and install QZ Tray</a>.<br> <a target=\"_blank\" href=\"https://erpnext.com/docs/user/manual/en/setting-up/print/raw-printing\">Click here to learn more about Raw Printing</a>."
-msgstr "QZ Tray பயன்பாட்டுடன் இணைப்பதில் பிழை...<br><br> Raw Print அம்சத்தைப் பயன்படுத்த QZ Tray பயன்பாடு நிறுவப்பட்டு இயங்கிக் கொண்டிருக்க வேண்டும்.<br><br><a target=\"_blank\" href=\"https://qz.io/download/\">QZ Tray ஐப் பதிவிறக்கம் செய்து நிறுவ இங்கே கிளிக் செய்யவும்</a>.<br> <a target=\"_blank\" href=\"https://erpnext.com/docs/user/manual/en/setting-up/print/raw-printing\">Raw Printing பற்றி மேலும் அறிய இங்கே கிளிக் செய்யவும்</a>."
+msgid ""
+"Error connecting to QZ Tray Application...<br><br> You need to have QZ Tray "
+"application installed and running, to use the Raw Print feature.<br><br><a "
+"target=\"_blank\" href=\"https://qz.io/download/\">Click here to Download and"
+" install QZ Tray</a>.."
+msgstr ""
 
 #: frappe/email/doctype/email_domain/email_domain.py:32
 msgid "Error connecting via IMAP/POP3: {e}"
@@ -10531,10 +10496,6 @@ msgstr "செய்தியை வழங்க இயலவில்லை: {}
 #: frappe/email/doctype/notification/notification.py:141
 msgid "Failed to render subject: {}"
 msgstr "பொருளை வழங்க இயலவில்லை: {}"
-
-#: frappe/integrations/frappe_providers/frappecloud_billing.py:103
-msgid "Failed to request login to Frappe Cloud"
-msgstr "Frappe Cloud இல் உள்நுழைவைக் கோர இயலவில்லை"
 
 #: frappe/email/doctype/email_account/email_account.py:236
 msgid "Failed to retrieve the list of IMAP folders from the server. Please ensure the mailbox is accessible and the account has permission to list folders."
@@ -11464,11 +11425,6 @@ msgstr "உதாரணமாக: ஆவண அடையாள எண்ணை �
 msgid "For example: {} Open"
 msgstr "உதாரணமாக: {} திறந்த"
 
-#. Description of the 'Client script' (Code) field in DocType 'Web Form'
-#: frappe/website/doctype/web_form/web_form.json
-msgid "For help see <a href=\"https://frappeframework.com/docs/user/en/guides/portal-development/web-forms\" target=\"_blank\">Client Script API and Examples</a>"
-msgstr "உதவிக்கு <a href=\"https://frappeframework.com/docs/user/en/guides/portal-development/web-forms\" target=\"_blank\">Client Script API மற்றும் எடுத்துக்காட்டுகள்</a> பார்க்கவும்"
-
 #: frappe/integrations/doctype/google_settings/google_settings.js:7
 msgid "For more information, {0}."
 msgstr "மேலும் தகவலுக்கு, {0}."
@@ -11635,45 +11591,29 @@ msgstr "கட்டமைப்பு"
 msgid "Frappe"
 msgstr "Frappe"
 
-#: frappe/public/js/frappe/ui/toolbar/about.js:28
-msgid "Frappe Blog"
-msgstr "Frappe வலைப்பதிவு"
-
-#: frappe/public/js/frappe/ui/toolbar/about.js:34
-msgid "Frappe Forum"
-msgstr "Frappe மன்றம்"
-
-#: frappe/public/js/frappe/ui/toolbar/about.js:8
-msgid "Frappe Framework"
-msgstr "Frappe கட்டமைப்பு"
-
-#: frappe/public/js/frappe/ui/theme_switcher.js:59
-msgid "Frappe Light"
-msgstr "Frappe ஒளி"
-
 #. Option for the 'Service' (Select) field in DocType 'Email Account'
 #: frappe/email/doctype/email_account/email_account.json
 msgid "Frappe Mail"
 msgstr "Frappe மின்னஞ்சல்"
 
 #: frappe/email/doctype/email_account/email_account.py:643
-msgid "Frappe Mail OAuth Error"
-msgstr "Frappe மின்னஞ்சல் OAuth பிழை"
+msgid "Mail API OAuth Error"
+msgstr "ClickNBalance மின்னஞ்சல் OAuth பிழை"
 
 #. Label of the frappe_mail_site (Data) field in DocType 'Email Account'
 #: frappe/email/doctype/email_account/email_account.json
-msgid "Frappe Mail Site"
-msgstr "Frappe மின்னஞ்சல் தளம்"
+msgid "Mail API Site"
+msgstr "ClickNBalance மின்னஞ்சல் தளம்"
 
 #. Label of a standard help item
 #. Type: Route
 #: frappe/hooks.py
-msgid "Frappe Support"
-msgstr "Frappe ஆதரவு"
+msgid "Support"
+msgstr "ClickNBalance ஆதரவு"
 
 #: frappe/website/doctype/web_page/web_page.js:97
-msgid "Frappe page builder using components"
-msgstr "கூறுகளைப் பயன்படுத்தி Frappe பக்க உருவாக்கி"
+msgid "Page builder using components"
+msgstr ""
 
 #: frappe/public/js/frappe/file_uploader/ImageCropper.vue:112
 msgctxt "Image Cropper"
@@ -12320,8 +12260,10 @@ msgstr "<span style='font-weight:600;'>{0}</b> மூலம் குழுவ�
 
 #. Description of the 'Policy' (Data) field in DocType 'Security Settings'
 #: frappe/core/doctype/security_settings/security_settings.json
-msgid "Guidelines and policies on vulnerability reporting. Defaults to `https://frappe.io/security`"
-msgstr "பாதிப்பு அறிக்கையிடல் பற்றிய வழிகாட்டுதல்கள் மற்றும் கொள்கைகள். இயல்புநிலை `https://frappe.io/security`"
+msgid ""
+"Guidelines and policies on vulnerability reporting. Defaults to the security "
+"policy of ClickNBalance"
+msgstr ""
 
 #. Option for the 'Method' (Select) field in DocType 'Recorder'
 #: frappe/core/doctype/recorder/recorder.json
@@ -13215,8 +13157,8 @@ msgid "If the user has any role checked, then the user becomes a \"System User\"
 msgstr "பயனருக்கு ஏதேனும் பங்கு தேர்வுசெய்யப்பட்டிருந்தால், பயனர் \"System User\" ஆகிறார். \"System User\" டெஸ்க்டாப்பை அணுக முடியும்"
 
 #: frappe/core/page/permission_manager/permission_manager_help.html:105
-msgid "If these instructions where not helpful, please add in your suggestions on GitHub Issues."
-msgstr "இந்த வழிமுறைகள் பயனுள்ளதாக இல்லாவிட்டால், உங்கள் பரிந்துரைகளை GitHub Issues இல் சேர்க்கவும்."
+msgid "If these instructions were not helpful, write to support@inovixlabs.com."
+msgstr ""
 
 #: frappe/core/doctype/user/user.py:1181
 msgid "If this email is registered with us, we have sent password reset instructions to it. Please check your inbox."
@@ -16155,10 +16097,6 @@ msgstr "உள்நுழைவு டோக்கன் தேவை"
 msgid "Login with Email Link"
 msgstr "மின்னஞ்சல் இணைப்பு மூலம் உள்நுழையுங்கள்"
 
-#: frappe/www/login.html:120
-msgid "Login with Frappe Cloud"
-msgstr "Frappe Cloud மூலம் உள்நுழையுங்கள்"
-
 #: frappe/www/login.html:52
 msgid "Login with LDAP"
 msgstr "LDAP மூலம் உள்நுழையுங்கள்"
@@ -17699,13 +17637,11 @@ msgstr "புதிய பணியிடம்"
 #. DocType 'OAuth Settings'
 #: frappe/integrations/doctype/oauth_settings/oauth_settings.json
 msgid ""
-"New line separated list of allowed public client URLs (eg <code>https://frappe.io</code>), or <code>*</code> to accept all.\n"
+"New line separated list of allowed public client URLs (eg "
+"<code>https://example.com</code>), or <code>*</code> to accept all.\n"
 "<br>\n"
 "Public clients are restricted by default."
 msgstr ""
-"அனுமதிக்கப்பட்ட பொது கிளையன் URL-களின் புதிய வரியால் பிரிக்கப்பட்ட பட்டியல் (எ.கா. <code>https://frappe.io</code>), அல்லது அனைத்தையும் ஏற்க <code>*</code>.\n"
-"<br>\n"
-"பொது கிளையன்கள் இயல்புநிலையில் கட்டுப்படுத்தப்பட்டவை."
 
 #. Description of the 'Scopes Supported' (Small Text) field in DocType 'OAuth
 #. Settings'
@@ -20770,8 +20706,8 @@ msgid "Please use following links to download file backup."
 msgstr "கோப்பு காப்புப்பிரதியைப் பதிவிறக்க பின்வரும் இணைப்புகளைப் பயன்படுத்தவும்."
 
 #: frappe/utils/password.py:235
-msgid "Please visit https://frappecloud.com/docs/sites/migrate-an-existing-site#encryption-key for more information."
-msgstr "மேலும் தகவலுக்கு https://frappecloud.com/docs/sites/migrate-an-existing-site#encryption-key ஐ பார்வையிடவும்."
+msgid "For help, write to support@inovixlabs.com."
+msgstr ""
 
 #. Label of the public_policy (Data) field in DocType 'Security Settings'
 #: frappe/core/doctype/security_settings/security_settings.json
@@ -21935,10 +21871,6 @@ msgstr "பெறுநரால் படிக்கப்பட்ட நே�
 #: frappe/desk/doctype/note/note.js:10
 msgid "Read mode"
 msgstr "படிக்கும் முறை"
-
-#: frappe/utils/safe_exec.py:99
-msgid "Read the documentation to know more"
-msgstr "மேலும் அறிய ஆவணத்தைப் படிக்கவும்"
 
 #: frappe/utils/safe_exec.py:494
 msgid "Read-Only queries are allowed"
@@ -26432,10 +26364,6 @@ msgstr "தொடங்கப்பட்டது"
 msgid "Started At"
 msgstr "தொடங்கிய நேரம்"
 
-#: frappe/desk/page/setup_wizard/setup_wizard.js:305
-msgid "Starting Frappe ..."
-msgstr "Frappe தொடங்குகிறது ..."
-
 #. Label of the starts_on (Datetime) field in DocType 'Event'
 #: frappe/desk/doctype/event/event.json
 msgid "Starts on"
@@ -26672,8 +26600,8 @@ msgstr "துணை நாணயம். எ.கா. \"Cent\""
 #. Description of the 'Subdomain' (Small Text) field in DocType 'Website
 #. Settings'
 #: frappe/website/doctype/website_settings/website_settings.json
-msgid "Sub-domain provided by erpnext.com"
-msgstr "erpnext.com வழங்கிய துணை-டொமைன்"
+msgid "Sub-domain of this site"
+msgstr ""
 
 #. Label of the subdomain (Small Text) field in DocType 'Website Settings'
 #: frappe/website/doctype/website_settings/website_settings.json
@@ -26768,10 +26696,6 @@ msgstr "சமர்ப்பிக்கவும்"
 #: frappe/core/doctype/data_import/data_import.json
 msgid "Submit After Import"
 msgstr "இறக்குமதிக்குப் பிறகு சமர்ப்பிக்கவும்"
-
-#: frappe/core/page/permission_manager/permission_manager_help.html:106
-msgid "Submit an Issue"
-msgstr "சிக்கலைச் சமர்ப்பிக்கவும்"
 
 #: frappe/website/doctype/web_form/templates/web_form.html:172
 msgctxt "Button in web form"
@@ -27002,10 +26926,6 @@ msgstr "தீம் மாற்று"
 #: frappe/templates/includes/navbar/navbar_login.html:17
 msgid "Switch To Desk"
 msgstr "டெஸ்க்கிற்கு மாறவும்"
-
-#: frappe/public/js/frappe/ui/sidebar/sidebar.js:121
-msgid "Switch to Frappe CRM"
-msgstr "Frappe CRM க்கு மாறு"
 
 #: frappe/public/js/frappe/ui/sidebar/sidebar.js:141
 msgid "Switch to Helpdesk"
@@ -29661,10 +29581,6 @@ msgstr "மொழிபெயர்ப்புகளைப் புதுப�
 msgid "Update Value"
 msgstr "புதுப்பிப்பு மதிப்பு"
 
-#: frappe/utils/change_log.py:381
-msgid "Update from Frappe Cloud"
-msgstr "Frappe Cloud இலிருந்து புதுப்பிக்கவும்"
-
 #: frappe/public/js/frappe/list/bulk_operations.js:387
 msgid "Update {0} records"
 msgstr "{0} பதிவுகளைப் புதுப்பிக்கவும்"
@@ -30323,8 +30239,8 @@ msgstr "புலத்தை சரிபார்"
 #. Label of the validate_frappe_mail_settings (Button) field in DocType 'Email
 #. Account'
 #: frappe/email/doctype/email_account/email_account.json
-msgid "Validate Frappe Mail Settings"
-msgstr "Frappe அஞ்சல் அமைப்புகளை சரிபார்"
+msgid "Validate Mail API Settings"
+msgstr "ClickNBalance அஞ்சல் அமைப்புகளை சரிபார்"
 
 #. Label of the validate_ssl_certificate (Check) field in DocType 'Email
 #. Account'
@@ -31045,8 +30961,10 @@ msgstr "இணையதள வருகைகள்"
 
 #. Description of the 'Contact' (Table) field in DocType 'Security Settings'
 #: frappe/core/doctype/security_settings/security_settings.json
-msgid "Website, email or phone where vulnerabilities can be reported. Defaults to `https://security.frappe.io`"
-msgstr "பாதிப்புகளைப் புகாரளிக்கக்கூடிய இணையதளம், மின்னஞ்சல் அல்லது தொலைபேசி. இயல்புநிலை `https://security.frappe.io`"
+msgid ""
+"Website, email or phone where vulnerabilities can be reported. Defaults to "
+"support@inovixlabs.com"
+msgstr ""
 
 #. Option for the 'SocketIO Transport Mode' (Select) field in DocType 'System
 #. Health Report'
@@ -31143,10 +31061,6 @@ msgstr "வரவேற்பு பணிப்பகுதி"
 #: frappe/core/doctype/user/user.py:472
 msgid "Welcome email sent"
 msgstr "வரவேற்பு மின்னஞ்சல் அனுப்பப்பட்டது"
-
-#: frappe/public/js/frappe/ui/user_onboarding/user_onboarding.bundle.js:17
-msgid "Welcome to Frappe!"
-msgstr "Frappe க்கு வரவேற்கிறோம்!"
 
 #: frappe/public/js/frappe/views/workspace/workspace.js:688
 msgid "Welcome to the {0} workspace"

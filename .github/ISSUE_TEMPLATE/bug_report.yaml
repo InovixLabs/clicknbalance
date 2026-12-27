@@ -33,9 +33,8 @@ body:
         - stock
         - buying
         - selling
-        - ecommerce
         - manufacturing
-        - HR
+        - HR and payroll
         - projects
         - support
         - CRM
@@ -44,9 +43,6 @@ body:
         - quality
         - regional
         - portal
-        - agriculture
-        - education
-        - non-profit
         - other
     validations:
       required: true
@@ -55,10 +51,8 @@ body:
     id: exact-version
     attributes:
       label: Version
-      description: Share exact version number of Frappe and ClickNBalance you are using.
-      placeholder: |
-        Frappe version -
-        ClickNBalance version -
+      description: Share the exact version of ClickNBalance you are using (Help > About).
+      placeholder: ClickNBalance version -
     validations:
       required: true
 
@@ -67,8 +61,8 @@ body:
     attributes:
       label: Installation method
       options:
+        - hosted by InovixLabs
         - docker
-        - easy-install
         - manual install
     validations:
       required: false
@@ -83,4 +77,4 @@ body:
   - type: markdown
     attributes:
       value: |
-        By submitting this issue, you agree to follow our [Code of Conduct](https://github.com/frappe/erpnext/blob/develop/CODE_OF_CONDUCT.md)
+        By submitting this issue, you agree to follow our [Code of Conduct](https://github.com/InovixLabs/clicknbalance/blob/develop/CODE_OF_CONDUCT.md)

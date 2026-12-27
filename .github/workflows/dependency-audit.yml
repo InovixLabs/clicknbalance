@@ -11,8 +11,8 @@ permissions:
   issues: write
 
 env:
-  # GitHub users or teams to cc on the issue, separated by spaces, e.g. "@user1 @frappe/team"
-  NOTIFY: "@diptanilsaha"
+  # GitHub users or teams to cc on the issue, separated by spaces, e.g. "@user1 @org/team"
+  NOTIFY: ""
 
 jobs:
   pip-audit:
@@ -28,10 +28,6 @@ jobs:
         include:
           - branch: develop
             python-version: '3.14'
-          - branch: version-16-hotfix
-            python-version: '3.14'
-          - branch: version-15-hotfix
-            python-version: '3.10'
 
     steps:
       # The helper comes from the branch this workflow runs on; the audited branch goes to a subdirectory

@@ -3,8 +3,8 @@
 
 """Keeps other companies' names and support pages out of what customers see.
 
-The framework is updated separately, so some of these tests fail on purpose when an update adds a text or a link.
-Reword it in `erpnext/translations/en.csv` or in `erpnext/setup/branding.py`.
+They fail when a change, for example one taken over from ERPNext or Frappe by hand, brings such a name or link back.
+Reword the text where it is written. `core/frappe/tests/test_independence.py` does the same for the framework's code.
 """
 
 import csv
@@ -16,7 +16,6 @@ from unittest.mock import patch
 
 import frappe
 from babel.messages.pofile import read_po
-from werkzeug.wrappers import Response
 
 from erpnext.setup import branding, developer_tools
 from erpnext.tests.utils import ERPNextTestSuite
@@ -81,32 +80,38 @@ class TestSettings(ERPNextTestSuite):
 	def test_connected_programs_do_not_see_the_framework(self):
 		from frappe.integrations.oauth2 import _get_authorization_server_metadata
 
-		response = Response(json.dumps(_get_authorization_server_metadata()), mimetype="application/json")
-		branding.clean_response(response, request_to("/.well-known/oauth-authorization-server"))
-		self.assertNotRegex(response.get_data(as_text=True), NAMES)
-		self.assertEqual(json.loads(response.get_data())["service_documentation"], branding.SOURCE_URL)
+		metadata = _get_authorization_server_metadata()
+		self.assertNotRegex(json.dumps(metadata, default=str), NAMES)
+		self.assertEqual(metadata["service_documentation"], branding.SOURCE_URL)
 
 	def test_sender_name(self):
-		from frappe.email.email_body import EMail
+		from frappe.email.doctype.email_account.email_account import EmailAccount
 
-		def sender(value):
-			email = EMail(sender=value, recipients=["a@example.com"], email_account=frappe._dict(name="Test"))
-			email.make()
-			return str(email.msg_root["From"])
-
-		self.assertEqual(sender("Frappe <no-reply@example.com>"), "ClickNBalance <no-reply@example.com>")
-		self.assertEqual(sender("Acme Ltd <sales@example.com>"), "Acme Ltd <sales@example.com>")
+		with patch.dict(frappe.conf, {"mail_login": "no-reply@example.com", "mail_server": "localhost"}):
+			frappe.conf.pop("email_sender_name", None)
+			self.assertEqual(EmailAccount.get_account_details_from_site_config()["name"], "ClickNBalance")
 
 
 class TestTexts(ERPNextTestSuite):
-	def test_every_framework_text_is_reworded(self):
+	def test_translatable_texts(self):
 		with open(APP / "translations" / "en.csv", encoding="utf-8") as file:
 			ours = {row[0].replace("\\n", "\n"): row[1] for row in csv.reader(file)}
 		self.assertEqual([text for text in ours.values() if NAMES.search(text)], [])
 
-		with open(frappe.get_app_path("frappe", "locale", "main.pot"), "rb") as file:
-			texts = [m.id if isinstance(m.id, str) else m.id[0] for m in read_po(file) if m.id]
-		self.assertEqual([text for text in texts if NAMES.search(text) and text not in ours], [])
+		for app in ("frappe", "erpnext"):
+			with open(frappe.get_app_path(app, "locale", "main.pot"), "rb") as file:
+				found = []
+				for message in read_po(file):
+					text = message.id if isinstance(message.id, str) else message.id[0]
+					in_patches = all("/patches/" in path for path, _line in message.locations)
+					if (
+						NAMES.search(text)
+						and text not in ours
+						and text not in STORED_NAMES
+						and not in_patches
+					):
+						found.append(text)
+			self.assertEqual(found, [])
 
 	def test_our_own_texts(self):
 		found = []
@@ -139,24 +144,10 @@ class TestTexts(ERPNextTestSuite):
 		self.assertEqual(found, [])
 
 	def test_pages_say_nothing_about_the_framework(self):
-		page = Response(b"<html>" + b"".join(branding.PAGE_MARKS) + b"</html>", mimetype="text/html")
-		branding.clean_response(page, request_to("/login"))
-		self.assertEqual(page.get_data(), b"<html></html>")
-
-		# the marks have to be the ones in the framework's template
-		template = Path(frappe.get_app_path("frappe", "templates", "base.html")).read_bytes()
-		for mark in branding.PAGE_MARKS:
-			self.assertIn(mark, template)
-
-	def test_support_in_the_menu_of_the_start_screen(self):
-		"""`desktop.js` finds the entry by its icon."""
+		page = Path(frappe.get_app_path("frappe", "templates", "base.html")).read_text(encoding="utf-8")
+		self.assertNotRegex(page, NAMES)
 		script = Path(frappe.get_app_path("frappe", "desk", "page", "desktop", "desktop.js")).read_text()
-		self.assertRegex(script, r'icon: "life-buoy",\s+label: "Frappe Support"')
-		names = [match[0] for match in NAMES.finditer(script.replace("frappe.cloudSettings", ""))]
-		self.assertEqual(names, ["Frappe", "frappe.io"])
-		page = frappe.get_doc("Page", "desktop")
-		page.load_assets()
-		self.assertIn("erpnext.branding.write_to_support", page.script)
+		self.assertNotRegex(script, NAMES)
 
 
 class TestDeveloperTools(ERPNextTestSuite):

@@ -153,10 +153,7 @@ frappe.Application = class Application {
 			setTimeout(() => {
 				// One prompt per boot, in order: whichever has something to say takes the
 				// turn, and the rest of the notices follow whenever it closes.
-				const rest = () => {
-					this.show_change_log();
-					this.show_update_available();
-				};
+				const rest = () => this.show_change_log();
 				const prompts = [
 					frappe.ui.maybe_show_new_navigation_prompt,
 					frappe.ui.maybe_show_legacy_gravatar_cleanup_prompt,
@@ -530,11 +527,6 @@ frappe.Application = class Application {
 			});
 			me.show_notes();
 		};
-	}
-
-	show_update_available() {
-		if (!frappe.boot.has_app_updates || !frappe.boot.setup_complete) return;
-		frappe.xcall("frappe.utils.change_log.show_update_popup");
 	}
 
 	add_browser_class() {

@@ -105,6 +105,6 @@ docstring-code-format = true
 
 
 [project.urls]
-Homepage = "https://github.com/InovixLabs/erpnext"
-Repository = "https://github.com/InovixLabs/erpnext.git"
-"Bug Reports" = "https://github.com/InovixLabs/erpnext/issues"
+Homepage = "https://github.com/InovixLabs/clicknbalance"
+Repository = "https://github.com/InovixLabs/clicknbalance.git"
+"Bug Reports" = "https://github.com/InovixLabs/clicknbalance/issues"

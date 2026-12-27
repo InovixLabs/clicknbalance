@@ -10,7 +10,6 @@ from requests_oauthlib import OAuth2Session
 
 import frappe
 from frappe import _
-from frappe.integrations.frappe_providers.email_oauth import FRAPPE_CLOUD_RELAY, relay_refresh
 from frappe.integrations.utils import make_get_request
 from frappe.model.document import Document
 from frappe.utils.synchronization import filelock
@@ -164,19 +163,15 @@ class ConnectedApp(Document):
 					if not token_cache.is_expired():
 						return token_cache
 
-					if (self.token_uri or "").startswith(FRAPPE_CLOUD_RELAY):
-						token = relay_refresh(self, token_cache)
-					else:
-						oauth_session = self.get_oauth2_session(user)
-						token = oauth_session.refresh_token(
-							body=f"redirect_uri={self.redirect_uri}",
-							token_url=self.token_uri,
-						)
+					oauth_session = self.get_oauth2_session(user)
+					token = oauth_session.refresh_token(
+						body=f"redirect_uri={self.redirect_uri}",
+						token_url=self.token_uri,
+					)
 					token_cache.update_data(token)
 			except Exception as e:
 				self.log_error("Token Refresh Error")
-				# Central passes on the provider's error code as the message
-				if isinstance(e, InvalidGrantError) or str(e) == "invalid_grant":
+				if isinstance(e, InvalidGrantError):
 					# in a job, so neither the caller's rollback nor another worker's row lock gets in the way
 					frappe.enqueue(  # not after commit: a rolled-back caller would drop the job  # nosemgrep
 						"frappe.integrations.doctype.connected_app.connected_app.delete_token_cache",

@@ -8,7 +8,7 @@ app_icon = "fa fa-th"
 app_color = "#e74c3c"
 app_email = "support@inovixlabs.com"
 app_license = "GNU General Public License (v3)"
-source_link = "https://github.com/InovixLabs/erpnext"
+source_link = "https://github.com/InovixLabs/clicknbalance"
 app_logo_url = "/assets/erpnext/images/clicknbalance-icon.svg"
 app_home = "/desk/home"
 
@@ -118,7 +118,7 @@ doctype_list_js = {
 	],
 }
 
-page_js = {"print": "public/js/print.js", "desktop": "public/js/desktop.js"}
+page_js = {"print": "public/js/print.js"}
 
 # HR and Payroll add to these doctypes
 override_doctype_class = {
@@ -141,7 +141,6 @@ extend_doctype_class = {
 	"Address": "erpnext.accounts.custom.address.ERPNextAddress",
 	# modules that are off in Module Settings are hidden from every user
 	"User": "erpnext.setup.module_switches.ModuleSwitchUser",
-	"Security Settings": "erpnext.setup.branding.BrandedSecuritySettings",
 }
 
 override_whitelisted_methods = {
@@ -799,12 +798,10 @@ before_request = [
 	"erpnext.setup.developer_tools.leave_hidden_page",
 ]
 after_request = [
-	"erpnext.setup.branding.clean_response",
 	"erpnext.setup.developer_tools.remove_launcher",
 ]
 
 make_email_body_message = [
-	"erpnext.setup.branding.set_sender_name",
 	"erpnext.setup.email_replies.set_reply_address",
 ]
 
@@ -1030,7 +1027,6 @@ extend_bootinfo = [
 	"erpnext.setup.module_switches.add_to_boot",
 	"erpnext.startup.optional_apps.hide_unavailable_pages",
 	"erpnext.setup.site_plan.add_to_boot",
-	"erpnext.setup.branding.add_to_boot",
 	"erpnext.setup.developer_tools.add_to_boot",
 ]
 

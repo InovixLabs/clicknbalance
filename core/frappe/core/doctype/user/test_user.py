@@ -1711,12 +1711,6 @@ class TestNeedsPasswordSetup(IntegrationTestCase):
 	def test_also_when_email_login_links_are_on(self):
 		self.assertTrue(needs_password_setup(self.user.name))
 
-	def test_also_on_frappe_cloud_v2(self):
-		with patch.dict(
-			frappe.conf, {"pilot_endpoint": "https://pilot.example.com", "pilot_auth_token": "t"}
-		):
-			self.assertTrue(needs_password_setup(self.user.name))
-
 	@IntegrationTestCase.change_settings("System Settings", disable_user_pass_login=1)
 	def test_not_when_password_login_is_off(self):
 		self.assertFalse(needs_password_setup(self.user.name))

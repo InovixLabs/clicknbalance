@@ -138,6 +138,9 @@ def generate_pot(target_app: str | None = None):
 		def directory_filter(dirpath: str | os.PathLike[str]) -> bool:
 			if is_gitignored(str(dirpath)):
 				return False
+			if Path(dirpath, "pyproject.toml").exists() and not os.path.samefile(dirpath, app_path):
+				# another project inside the repository of the app, with texts of its own
+				return False
 
 			subdir = os.path.basename(dirpath)
 			return not (subdir.startswith(".") or subdir.startswith("_"))

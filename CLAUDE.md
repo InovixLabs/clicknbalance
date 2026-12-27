@@ -2,7 +2,11 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-This is ClickNBalance, a rebrand of ERPNext: user-facing text says ClickNBalance, while the app, package and module paths stay `erpnext`. It is a Frappe Framework app (Python ≥3.14 backend, Frappe desk JS frontend), targeting `frappe>=17.0.0-dev,<18`. It does not run standalone: it lives at `apps/erpnext` inside a Frappe **bench** and every command below runs from the bench root against a site.
+This is ClickNBalance, a rebrand of ERPNext: user-facing text says ClickNBalance, while the app, package and module paths stay `erpnext`. The framework it runs on is part of this repository too: `core/`, called ClickNBalance Core, with the package name `frappe`. We maintain both ourselves; nothing is taken over from upstream automatically.
+
+**Read `MAINTAINING.md` first**: where things are, which old names must stay and why, how to update and publish. Before changing `core/`, read `core/AGENTS.md`.
+
+The app (Python ≥3.14 backend, desk JS frontend) does not run standalone: it lives at `apps/erpnext` inside a **bench**, with a copy of `core/` at `apps/frappe`, and every command below runs from the bench root against a site. Change the framework in `core/`, then `tools/core.sh update <bench>`; never edit `apps/frappe`.
 
 ## Commands
 
@@ -21,6 +25,9 @@ yarn test:js
 pre-commit run --all-files
 python .github/helper/postgres_compat.py <files>   # flags MySQL-only SQL; patches/ excluded
 
+# After changing core/
+<this repository>/tools/core.sh update <bench>
+
 # After changing DocType JSON, patches, or hooks
 bench --site <site> migrate
 bench build --app erpnext
@@ -28,7 +35,7 @@ bench build --app erpnext
 
 Frontend sub-projects (installed via root `yarn` postinstall):
 - `banking/` — React 19 + Vite SPA for bank reconciliation; `yarn dev` (root) runs its dev server, build outputs to `erpnext/public/banking` and copies the entry to `erpnext/www/banking.html`.
-- `islands/` — Vue components mounted into desk pages (`project_costing`, `project_overview`), built via `@framework/ui/vite/island` from frappe's `ui` package (`link:../../frappe/ui`, so frappe must sit beside erpnext in `apps/`).
+- `islands/` — Vue components mounted into desk pages (`project_costing`, `project_overview`), built via `@framework/ui/vite/island` from the framework's `ui` package (`link:../../frappe/ui`, so `frappe` must sit beside this folder, as it does in `apps/`).
 
 ## Style
 

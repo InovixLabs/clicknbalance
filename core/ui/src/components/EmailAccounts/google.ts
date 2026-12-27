@@ -28,7 +28,7 @@ export function adminSteps(clientId?: string | null): AdminStep[] {
       title: __("Configure a new app"),
       description: clientId
         ? __("Click Configure new app, then search for this client ID.")
-        : __("Click Configure new app, then search for Frappe."),
+        : __("Click Configure new app, then search for ClickNBalance."),
       clientId,
     },
     {
@@ -48,7 +48,7 @@ export function adminRequest(clientId?: string | null): string {
   ]);
   return [
     __(
-      "Please allow Frappe to access Gmail for our team (one-time, about 2 minutes):",
+      "Please allow ClickNBalance to access Gmail for our team (one-time, about 2 minutes):",
     ),
     ...lines,
   ].join("\n");

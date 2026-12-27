@@ -1,18 +1,12 @@
-"""Basic telemetry for improving apps.
-
-WARNING: Everything in this file should be treated "internal" and is subjected to change or get
-removed without any warning.
+"""The calls with which the framework and add-on apps report usage. ClickNBalance sends nobody usage data, so
+they do nothing. Errors are reported only to the Sentry server a site's operator sets up (`frappe.utils.sentry`).
 """
-
-from contextlib import suppress
 
 import frappe
 from frappe.utils import getdate
 from frappe.utils.caching import site_cache
 
-# pulse provider
-from .pulse.client import boot_config as pulse_boot_config
-from .pulse.client import capture as pulse_capture
+# add-on apps (e.g. Insights) import this name to ask if usage reports are on; the answer is always no
 from .pulse.client import is_enabled as is_pulse_enabled
 
 
@@ -20,28 +14,13 @@ def add_bootinfo(bootinfo):
 	bootinfo.telemetry_site_age = site_age()
 	bootinfo.telemetry_provider = []
 
-	if is_pulse_enabled():
-		bootinfo.enable_telemetry = True
-		bootinfo.telemetry_provider.append("pulse")
-		bootinfo.telemetry = pulse_boot_config()
-
 
 def capture(event, app, **kwargs):
-	if is_pulse_enabled():
-		pulse_capture(event, app=app, **kwargs)
+	pass
 
 
 def capture_doc(doc, action):
-	with suppress(Exception):
-		age = site_age()
-		if not age or age > 15:
-			return
-
-		app = frappe.local.module_app.get(frappe.scrub(doc.meta.module), "frappe")
-		if doc.get("__islocal") or not doc.get("name"):
-			capture("document_created", app, properties={"doctype": doc.doctype, "action": "Insert"})
-		else:
-			capture("document_modified", app, properties={"doctype": doc.doctype, "action": action})
+	pass
 
 
 @site_cache(ttl=60 * 60 * 12)

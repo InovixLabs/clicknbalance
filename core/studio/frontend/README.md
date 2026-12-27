@@ -1,50 +1,25 @@
-<div align="center">
+# Studio
 
-<img src="https://github.com/user-attachments/assets/5f1cd3ee-9985-4385-8ac1-a984f1e66979" height="80" lt="Frappe Studio Logo">
-
-<h1>Frappe Studio</h1>
-
-**Visual App Builder for the Frappe Framework**
-
-<div>
-    <picture>
-        <img width="1402" alt="Frappe Studio Screenshot" src="https://github.com/user-attachments/assets/2177dba2-2d4d-4c4b-95bd-bdd6c875278e">
-    </picture>
-</div>
-</div>
-
-⚠️ **WARNING**: This project is in a very early development stage. Expect breaking changes, incomplete features, and bugs. Not recommended for production use yet.
-
-Watch a demo [here](https://www.youtube.com/live/BMjG0Dn39DM?si=jmaeUWtfYy4TS3ap&t=15360)
-
-### Vision
-
-Frappe Studio aims to improve how developers build applications with the Frappe Framework.
+The visual app builder of ClickNBalance Core.
 
 ### Current Features
 
 - Drag & drop layout builder with frappe-ui components
-- Wire Frappe Framework data sources in the app using minimum configurations
+- Wire data sources of the framework in the app using minimum configurations
 - Edit props and slots for any component with the powerful editor
 - Faster layout creation with form and CRUD utilities
 - Write page scripts (mirroring vue <script setup>) to add reactive state, computed values, watchers & handlers, usable across props, styles and events
 - Use custom Vue components from the studio folder of your app in your bench
 - Export apps to your app's source and build them for production, served by Studio at their own route
 
-### Under the Hood
-
-- [Frappe Framework](https://github.com/frappe/frappe): A full-stack web application framework.
-- [Frappe UI](https://github.com/frappe/frappe-ui): A Vue-based UI library, to provide a modern user interface.
-
-
 ## Installation
 
-Studio ships with the Frappe Framework (`develop`, v17). There is nothing to install: every site on a bench has it.
+Studio is part of ClickNBalance Core. There is nothing to install: every site on a bench has it.
 
 ### Local Setup
 
-1. [Setup Bench](https://docs.frappe.io/framework/user/en/installation). The editor build needs Node `>=24`.
-2. In the frappe-bench directory, run `bench start` and keep it running. `bench build` builds the editor along with frappe's other assets.
+1. Set up a bench, see the [README](../../../README.md). The editor build needs Node `>=24`.
+2. In the frappe-bench directory, run `bench start` and keep it running. `bench build` builds the editor along with the framework's other assets.
 3. Open the site as a user with write access to Studio App and Studio Page (Administrator, say):
 
 	```bash
@@ -55,7 +30,7 @@ Studio ships with the Frappe Framework (`develop`, v17). There is nothing to ins
 
 **For Frontend Development & Exported Apps**
 
-You need this setup to work on Studio's frontend, and to build standard (exported) apps, whose pages and scripts live in your Frappe app's `studio` folder — the editor loads them off disk through the vite dev server.
+You need this setup to work on Studio's frontend, and to build standard (exported) apps, whose pages and scripts live in your app's `studio` folder — the editor loads them off disk through the vite dev server.
 
 1. Enable developer mode, allow the dev server's requests, and install dev dependencies:
 	```bash
@@ -98,26 +73,6 @@ Upgrading a site that already has Studio apps:
 - [An exported app's pages and components move to frappe-ui v1](docs/migrate-exported-studio-apps-to-frappe-ui-v1.md)
 - [An exported app's global components become app components](docs/migrate-global-components-to-app-components.md)
 
-### Using with AI Agents
+### Using with AI agents
 
-Install the Studio app building skill in your coding agent (Claude Code, Codex, Cursor and similar tools):
-
-```sh
-npx skills add https://github.com/frappe/frappe/tree/develop/skills/studio-app-building
-```
-
-The skill teaches the agent how to build and edit Studio apps: block trees, data bindings, page scripts, routing and design.
-
-<h2></h2>
-
-<br>
-<br>
-<div align="center">
-	<a href="https://frappe.io" target="_blank">
-		<picture>
-			<source media="(prefers-color-scheme: dark)" srcset="https://frappe.io/files/Frappe-white.png">
-			<img src="https://frappe.io/files/Frappe-black.png" alt="Frappe Technologies" height="28"/>
-		</picture>
-	</a>
-</div>
-
+[skills/studio-app-building](../../skills/studio-app-building/SKILL.md) teaches a coding agent how to build and edit Studio apps: block trees, data bindings, page scripts, routing and design.

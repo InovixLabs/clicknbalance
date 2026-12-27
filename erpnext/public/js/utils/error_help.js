@@ -1,4 +1,4 @@
-// Copyright (c) 2026, ClickNBalance and contributors
+// Copyright (c) 2026, InovixLabs
 // For license information, please see license.txt
 
 // Adds the cause and the fix of a known error under the message, from the Error Guide.

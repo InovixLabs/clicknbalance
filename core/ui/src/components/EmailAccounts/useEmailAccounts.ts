@@ -1,10 +1,9 @@
 import { reactive, watch } from "vue";
-import { call, createListResource, createResource } from "frappe-ui";
+import { call, createListResource } from "frappe-ui";
 import {
   authKind,
   isConnectedResult,
   mailboxAddress,
-  markSignInStarted,
   missingDefaults,
   newAccount,
   takeSignInStarted,
@@ -13,6 +12,7 @@ import type {
   EmailAccount,
   EmailAccountDoc,
   EmailAccountsController,
+  OneClickService,
   SignInReturn,
 } from "./types";
 
@@ -47,16 +47,12 @@ const FIELDS = [
   "api_secret",
 ];
 
-/**
- * The services this site signs in in one click now, as `OneClickService`s; empty off Frappe Cloud V2.
- * Every caller shares one resource, refetched on each call.
- */
+/** Mailboxes are set up with their own form: there is no service that signs in in one click. */
 export function useOneClick() {
-  return createResource({
-    url: "frappe.integrations.frappe_providers.email_oauth.get_one_click_services",
-    cache: "one_click_email_services",
-    auto: true,
-    initialData: {},
+  return reactive({
+    data: {} as Record<string, OneClickService>,
+    loading: false,
+    promise: null as Promise<unknown> | null,
   });
 }
 
@@ -96,17 +92,6 @@ export function useEmailAccounts(doctype: string): EmailAccountsController {
     SIGN_IN_PARAMS.forEach((param) => url.searchParams.delete(param));
     window.history.replaceState(window.history.state, "", url);
     return signIn;
-  }
-
-  function initiate(args: Record<string, string>): Promise<string | null> {
-    return call(
-      "frappe.integrations.frappe_providers.email_oauth.initiate_mailbox_connect",
-      {
-        ...args,
-        redirect_to: here(),
-        target_doctype: doctype,
-      },
-    );
   }
 
   async function load() {
@@ -198,20 +183,11 @@ export function useEmailAccounts(doctype: string): EmailAccountsController {
       await load();
     },
 
-    async connect(service, email) {
-      const url = await initiate({ service, ...(email && { email }) });
-      if (!url) return false;
-      markSignInStarted();
-      window.location.assign(url);
-      return true;
+    async connect() {
+      return false;
     },
 
     async reconnect(account) {
-      if (account.authKind === "oauth") {
-        const url = await initiate({ email_account: account.name });
-        window.location.assign(url!);
-        return;
-      }
       // run_doc_method also returns the doc, so `call` hands back the whole response
       const { message } = await call<{ message: string }>(
         "frappe.handler.run_doc_method",

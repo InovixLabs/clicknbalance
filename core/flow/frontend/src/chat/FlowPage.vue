@@ -306,7 +306,7 @@ watch(
 	async (none) => {
 		if (none || apps.value.length) return;
 		const installed = await transport.call("frappe.apps.get_apps").catch(() => []);
-		apps.value = [{ title: "Desk", route: "/desk", logo: "/assets/frappe/images/frappe-framework-logo.svg" }, ...installed];
+		apps.value = [{ title: "Desk", route: "/desk", logo: "/assets/frappe/images/clicknbalance-icon.svg" }, ...installed];
 	},
 	{ immediate: true }
 );

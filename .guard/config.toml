@@ -1,8 +1,5 @@
 disabled_labels = ["conflicts"]
 
-[context]
-repos = ["frappe/frappe"]
-
 [[rules]]
 id = "tests-only-when-warranted"
 rule = "Ask for a test only when the change needs one. Ask when the change adds or changes Python behaviour that a test can check: a bug fix with a reproducible scenario, new server-side logic, or a change to GL, stock or payment ledger values. Do not ask for tests for JS, Vue, HTML, CSS or DocType JSON changes, because ClickNBalance has no frontend tests. Do not ask for tests for label or translation changes, refactors that keep the same behaviour, or one-line guards where the test only repeats the code. When you ask for a test, name the scenario it must cover."

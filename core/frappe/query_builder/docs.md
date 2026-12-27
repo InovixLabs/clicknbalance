@@ -20,10 +20,6 @@ These file handle any custom function which needs to be either added or handled 
 
 The inherent terms or specefic classes of pypika builder are handled and declared here all the parameterization goes through this module (custom parameterization is also implemeted here).
 
-### Raw Query Generation Examples
-
-Check out some examples [here](https://frappeframework.com/docs/v14/user/en/api/query-builder)
-
 <H2 align="center">Query</H2>
 
 ## Goal

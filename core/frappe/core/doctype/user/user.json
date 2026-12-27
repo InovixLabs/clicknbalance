@@ -5,7 +5,6 @@
  "creation": "2022-01-10 17:29:51.672911",
  "description": "Someone who can log in to your site.",
  "doctype": "DocType",
- "documentation": "https://docs.frappe.io/framework/user/en/basics/users-and-permissions",
  "engine": "InnoDB",
  "field_order": [
   "user_details_tab",
@@ -620,7 +619,7 @@
    "unique": 1
   },
   {
-   "description": "<a href=\"https://docs.frappe.io/framework/user/en/api/rest#1-token-based-authentication\" target=\"_blank\" rel=\"noopener noreferrer\">\n  Click here to learn about token-based authentication\n</a>",
+   "description": "Programs can sign in with this key and secret.",
    "fieldname": "generate_keys",
    "fieldtype": "Button",
    "label": "Generate Keys",

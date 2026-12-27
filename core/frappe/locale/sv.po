@@ -152,8 +152,8 @@ msgid "${values.doctype_name} has been added to queue for optimization"
 msgstr "${values.doctype_name} har lagts till i kö för optimering"
 
 #: frappe/public/js/frappe/ui/toolbar/about.js:82
-msgid "&copy; Frappe Technologies Pvt. Ltd. and contributors"
-msgstr "&copy; Frappe Technologies Pvt. Ltd. och bidragsgivare"
+msgid "See the legal notices for copyrights"
+msgstr ""
 
 #. Label of the head_html (Code) field in DocType 'Website Settings'
 #: frappe/website/doctype/website_settings/website_settings.json:264
@@ -488,12 +488,8 @@ msgstr "<="
 
 #. Description of the 'Generate Keys' (Button) field in DocType 'User'
 #: frappe/core/doctype/user/user.json:621
-msgid "<a href=\"https://docs.frappe.io/framework/user/en/api/rest#1-token-based-authentication\" target=\"_blank\" rel=\"noopener noreferrer\">\n"
-"  Click here to learn about token-based authentication\n"
-"</a>"
-msgstr "<a href=\"https://docs.frappe.io/framework/user/en/api/rest#1-token-based-authentication\" target=\"_blank\" rel=\"noopener noreferrer\">\n"
-"  Klicka här för att läsa mer om tokenbaserad autentisering\n"
-"</a>"
+msgid "Programs can sign in with this key and secret."
+msgstr ""
 
 #: frappe/desk/page/workspace_restore/workspace_restore.js:150
 #, python-brace-format
@@ -548,14 +544,16 @@ msgstr "<div class=\"section-head import-log-title\">Importlogg</div>"
 #. Settings'
 #: frappe/core/doctype/document_naming_settings/document_naming_settings.json:41
 #, python-brace-format
-msgid "<div class=\"well\">\n"
+msgid ""
+"<div class=\"well\">\n"
 "    Edit list of Series in the box. Rules:\n"
 "    <ul>\n"
 "        <li>Each Series Prefix on a new line.</li>\n"
 "        <li>Allowed special characters are \"/\" and \"-\"</li>\n"
 "        <li>\n"
 "            Optionally, set the number of digits in the series using dot (.)\n"
-"            followed by hashes (#). For example, \".####\" means that the series\n"
+"            followed by hashes (#). For example, \".####\" means that the "
+"series\n"
 "            will have four digits. Default is five digits.\n"
 "        </li>\n"
 "        <li>\n"
@@ -570,11 +568,12 @@ msgid "<div class=\"well\">\n"
 "                <li><code>.DD.</code> - Day of month</li>\n"
 "                <li><code>.WW.</code> - Week of the year</li>\n"
 "                <li>\n"
-"                    <code>.{fieldname}.</code> - fieldname on the document e.g.\n"
+"                    <code>.{fieldname}.</code> - fieldname on the document "
+"e.g.\n"
 "                    <code>branch</code>\n"
 "                </li>\n"
-"                <li><code>.FY.</code> - Fiscal Year (requires ERPNext to be installed)</li>\n"
-"                <li><code>.ABBR.</code> - Company Abbreviation (requires ERPNext to be installed)</li>\n"
+"                <li><code>.FY.</code> - Fiscal Year </li>\n"
+"                <li><code>.ABBR.</code> - Company Abbreviation </li>\n"
 "            </ul>\n"
 "        </li>\n"
 "    </ul>\n"
@@ -587,45 +586,7 @@ msgid "<div class=\"well\">\n"
 "    </ul>\n"
 "</div>\n"
 "<br>\n"
-msgstr "<div class=\"well\">\n"
-"    Redigera lista över Namngivning Serier i ruta. Regler:\n"
-"    <ul>\n"
-"        <li>Varje Namngivning Serie Prefix på ny linje.</li>\n"
-"        <li>Tillåtna specialtecken är \"/\" och \"-\"</li>\n"
-"        <li>\n"
-"            Alternativt, ange antal siffror i Namngivning Serie med punkt (.)\n"
-"            följt av hasch (#). Till exempel, \". ####\" betyder att Namngivning Serie\n"
-"            kommer att ha fyra siffror. Standard är fem siffror.\n"
-"        </li>\n"
-"        <li>\n"
-"            Du kan också använda variabler i Namngivning Serie namn genom att sätta dem\n"
-"            mellan (.) punkter\n"
-"            <br>\n"
-"            Variabler som stöds:\n"
-"            <ul>\n"
-"                <li><code>.YYYY.</code> - År med 4 siffror</li>\n"
-"                <li><code>.YY.</code> - År med 2 siffror</li>\n"
-"                <li><code>.MM.</code> - Månad</li>\n"
-"                <li><code>.DD.</code> - Dag</li>\n"
-"                <li><code>.WW.</code> - Vecka</li>\n"
-"                <li>\n"
-"                    <code>.{fieldname}.</code> - fältnamn på dokument t.ex.\n"
-"                    <code>branch</code>\n"
-"                </li>\n"
-"                <li><code>.FY.</code> - Bokföring År (erfordrar Affärssystem installation)</li>\n"
-"                <li><code>.ABBR.</code> - Bolag förkortning (erfordrar Affärssystem installation)</li>\n"
-"            </ul>\n"
-"        </li>\n"
-"    </ul>\n"
-"    Exempel:\n"
-"    <ul>\n"
-"        <li>INV-</li>\n"
-"        <li>INV-10-</li>\n"
-"        <li>INVK-</li>\n"
-"        <li>INV-.YYYY.-.{branch}.-.MM.-.####</li>\n"
-"    </ul>\n"
-"</div>\n"
-"<br>\n"
+msgstr ""
 
 #. Content of the 'Custom HTML Help' (HTML) field in DocType 'Print Format'
 #: frappe/printing/doctype/print_format/print_format.json:234
@@ -1046,12 +1007,16 @@ msgstr "DokumentTyp namn ska börja med bokstav och kan bara bestå av bokstäve
 
 #. Description of a DocType
 #: frappe/integrations/doctype/oauth_settings/oauth_settings.json:5
-msgid "A Frappe Framework instance can function as an OAuth Client, Resource, or Authorization server. This DocType contains settings related to all three."
-msgstr "System instans kan fungera som en OAuth Klient, Resurs eller Behörighet Server. Denna DokumentTyp innehåller inställningar som rör alla tre."
+msgid ""
+"This site can function as an OAuth Client, Resource, or Authorization server."
+" This DocType contains settings related to all three."
+msgstr ""
 
 #: frappe/core/doctype/page/page.py:102
-msgid "A Frappe UI page has to be Standard. Its Vue source lives in the app's page folder."
-msgstr "Frappe UI sida måste vara Standard. Dess Vue källa finns i appens sidomapp."
+msgid ""
+"An island page has to be Standard. Its Vue source lives in the app's page "
+"folder."
+msgstr ""
 
 #. Description of the 'Settings DocType' (Link) field in DocType 'DocType
 #. Settings Map Item'
@@ -1966,11 +1931,6 @@ msgstr "Lägg till Filter"
 #: frappe/public/js/frappe/widgets/widget_dialog.js:809
 msgid "Add Filters"
 msgstr "Lägg till Filtrar"
-
-#: frappe/email/doctype/email_account/email_account_list.js:308
-#: ui/src/components/EmailAccounts/GmailConnect.vue:226
-msgid "Add Frappe as an app"
-msgstr "Lägg till Frappe som en app"
 
 #. Label of the add_shade (Check) field in DocType 'Web Page Block'
 #: frappe/website/doctype/web_page_block/web_page_block.json:58
@@ -3690,7 +3650,7 @@ msgstr "App Titel"
 
 #: frappe/installer.py:496
 msgid "App frappe cannot be disabled"
-msgstr "Frappe app kan inte inaktiveras"
+msgstr "ClickNBalance app kan inte inaktiveras"
 
 #: frappe/integrations/frappe_providers/cloud_marketplace.py:120
 msgid "App name is required."
@@ -7274,11 +7234,6 @@ msgstr "Rensa filter för att visa alla poster."
 msgid "Clearing end date, as it cannot be in the past for published pages."
 msgstr "Rensar slut datum, eftersom det kan inte vara före publicering datum."
 
-#: frappe/email/doctype/email_account/email_account_list.js:372
-#: ui/src/components/EmailAccounts/GmailConnect.vue:252
-msgid "Click Configure new app and search for Frappe"
-msgstr "Klicka på Konfigurera ny app och sök efter Frappe"
-
 #: frappe/email/doctype/email_account/email_account_list.js:309
 #: ui/src/components/EmailAccounts/GmailConnect.vue:227
 msgid "Click Configure new app and search for this client ID."
@@ -7979,8 +7934,8 @@ msgid "Compact (narrow layouts)"
 msgstr "Kompakt (smala utformningar)"
 
 #: frappe/public/js/frappe/ui/naming_series.js:116
-msgid "Company Abbreviation (requires ERPNext to be installed)"
-msgstr "Bolag Förkortning (erfordrar installerad system)"
+msgid "Company Abbreviation"
+msgstr ""
 
 #. Name of a DocType
 #: frappe/website/doctype/company_history/company_history.json:33
@@ -14540,8 +14495,10 @@ msgstr "Ange en lista med alternativ, varje på en ny rad."
 #. Description of the 'Static Parameters' (Table) field in DocType 'SMS
 #. Settings'
 #: frappe/core/doctype/sms_settings/sms_settings.json:49
-msgid "Enter static url parameters here (Eg. sender=ERPNext, username=ERPNext, password=1234 etc.)"
-msgstr "Ange statiska url parametrar här (T.ex.. Avsändare = System, användarnamn = System, lösenord = 1234 osv.)"
+msgid ""
+"Enter static url parameters here (Eg. sender=MyCompany, username=MyCompany, "
+"password=1234 etc.)"
+msgstr ""
 
 #: frappe/public/js/form_builder/components/FieldProperties.vue:113
 msgid "Enter the fieldname of the currency field or a cached value (e.g. Company:company:default_currency)."
@@ -14698,8 +14655,12 @@ msgid "Error Summary"
 msgstr "Fel Översikt"
 
 #: frappe/public/js/frappe/form/print_utils.js:198
-msgid "Error connecting to QZ Tray Application...<br><br> You need to have QZ Tray application installed and running, to use the Raw Print feature.<br><br><a target=\"_blank\" href=\"https://qz.io/download/\">Click here to Download and install QZ Tray</a>.<br> <a target=\"_blank\" href=\"https://erpnext.com/docs/user/manual/en/setting-up/print/raw-printing\">Click here to learn more about Raw Printing</a>."
-msgstr "Fel vid anslutning till QZ Aktivitet Fält... <br><br> Du måste ha QZ Aktivitet Fält App installerad och igång för att kunna använda Direkt Utskrift funktion. <br><br> <a href=\"https://qz.io/download/\" target=\"_blank\">Klicka här för att ladda ner och installera QZ App</a> . <br> <a href=\"https://erpnext.com/docs/user/manual/en/setting-up/print/raw-printing\" target=\"_blank\">Klicka här för att lära dig mer om Direkt Utskrift</a>."
+msgid ""
+"Error connecting to QZ Tray Application...<br><br> You need to have QZ Tray "
+"application installed and running, to use the Raw Print feature.<br><br><a "
+"target=\"_blank\" href=\"https://qz.io/download/\">Click here to Download and"
+" install QZ Tray</a>.."
+msgstr ""
 
 #: frappe/email/doctype/email_domain/email_domain.py:32
 #, python-brace-format
@@ -15574,10 +15535,6 @@ msgstr "Misslyckades med att återge ämne: {}"
 #, python-brace-format
 msgid "Failed to render template: {0}"
 msgstr "Misslyckades med att återge mall: {0}"
-
-#: frappe/integrations/frappe_providers/frappecloud_billing.py:151
-msgid "Failed to request login to Frappe Cloud"
-msgstr "Misslyckades med att begära inloggning till Frappe Cloud"
 
 #: frappe/email/doctype/email_account/email_account.py:245
 msgid "Failed to retrieve the list of IMAP folders from the server. Please ensure the mailbox is accessible and the account has permission to list folders."
@@ -16610,8 +16567,8 @@ msgid "First set the name and save the record."
 msgstr "Ange Namn och spara Post."
 
 #: frappe/public/js/frappe/ui/naming_series.js:115
-msgid "Fiscal Year (requires ERPNext to be installed)"
-msgstr "Bokföring År (erfordrar installerad System)"
+msgid "Fiscal Year"
+msgstr ""
 
 #: frappe/public/js/frappe/ui/print_preview_bar.js:14
 #: frappe/public/js/workflow_builder/WorkflowBuilder.vue:304
@@ -17220,13 +17177,13 @@ msgstr "Till exempel: {} Öppna"
 
 #. Description of the 'Custom CSS' (Code) field in DocType 'Web Form'
 #: frappe/website/doctype/web_form/web_form.json:260
-msgid "For help see <a href=\"https://docs.frappe.io/framework/user/en/web-form/customization#custom-css\" target=\"_blank\" rel=\"noopener noreferrer\">Web Form Custom CSS</a>"
-msgstr "För hjälp, se <a href=\"https://docs.frappe.io/framework/user/en/web-form/customization#custom-css\" target=\"_blank\" rel=\"noopener noreferrer\">”Anpassad CSS för webbformulär”</a>"
+msgid "CSS for this form only."
+msgstr ""
 
 #. Description of the 'Client script' (Code) field in DocType 'Web Form'
 #: frappe/website/doctype/web_form/web_form.json:220
-msgid "For help see <a href=\"https://frappeframework.com/docs/user/en/guides/portal-development/web-forms\" target=\"_blank\" rel=\"noopener noreferrer\">Client Script API and Examples</a>"
-msgstr "För mer information <a href=\"https://frappeframework.com/docs/user/en/guides/portal-development/web-forms\" target=\"_blank\" rel=\"noopener noreferrer\">Klient Skript API och exempel</a>"
+msgid "JavaScript for this form only."
+msgstr ""
 
 #: frappe/core/doctype/system_settings/system_settings.js:130
 #, python-brace-format
@@ -17460,15 +17417,15 @@ msgstr "Frappe"
 #. Label of the frappe_app (Select) field in DocType 'Studio Page'
 #: frappe/studio/doctype/studio_app/studio_app.json:73
 #: frappe/studio/doctype/studio_page/studio_page.json:150
-msgid "Frappe App (for export)"
-msgstr "Frappe App (för export)"
+msgid "App (for export)"
+msgstr "App (för export)"
 
 #: frappe/studio/doctype/studio_app/studio_app.py:420
-msgid "Frappe App must be set to export the Studio App."
-msgstr "Frappe App måste vara angiven på att exportera Studio-appen."
+msgid "App must be set to export the Studio App."
+msgstr "App måste vara angiven på att exportera Studio-appen."
 
 #: frappe/public/js/frappe/ui/toolbar/about.js:39
-msgid "Frappe Framework Version"
+msgid "Framework Version"
 msgstr "Ramverk Version"
 
 #. Option for the 'Service' (Select) field in DocType 'Email Account'
@@ -17477,23 +17434,17 @@ msgid "Frappe Mail"
 msgstr "Frappe Mail"
 
 #: frappe/email/doctype/email_account/email_account.py:650
-msgid "Frappe Mail OAuth Error"
-msgstr "Frappe Mail OAuth fel"
+msgid "Mail API OAuth Error"
+msgstr "Mail API OAuth fel"
 
 #. Label of the frappe_mail_site (Data) field in DocType 'Email Account'
 #: frappe/email/doctype/email_account/email_account.json:653
-msgid "Frappe Mail Site"
-msgstr "Frappe Mail Site"
+msgid "Mail API Site"
+msgstr "Mail API Site"
 
 #: ui/src/components/EmailAccounts/AccountFields.vue:26
-msgid "Frappe Mail site"
-msgstr "Frappe Mail webbplats"
-
-#. Label of a standard help item
-#. Type: Route
-#: frappe/hooks.py frappe/public/js/frappe/ui/toolbar/about.js:52
-msgid "Frappe Support"
-msgstr "Frappe Support"
+msgid "Mail API site"
+msgstr "Mail API webbplats"
 
 #. Option for the 'Type' (Select) field in DocType 'Page'
 #: frappe/core/doctype/page/page.json:61
@@ -17501,16 +17452,26 @@ msgid "Frappe UI"
 msgstr "Frappe UI"
 
 #: frappe/public/js/frappe/legacy_gravatar_cleanup.js:18
-msgid "Frappe no longer uses Gravatar because it can disclose hashed email addresses to a third-party service. To fully stop this behavior, existing Gravatar image URLs must be deleted."
-msgstr "Frappe använder inte längre Gravatar eftersom det kan avslöja hashade e-post adresser till tredjepart tjänst. För att helt stoppa detta beteende måste befintliga Gravatar bild-URL: er tas bort."
+msgid ""
+"ClickNBalance no longer uses Gravatar because it can disclose hashed email "
+"addresses to a third-party service. To fully stop this behavior, existing "
+"Gravatar image URLs must be deleted."
+msgstr ""
+"ClickNBalance använder inte längre Gravatar eftersom det kan avslöja hashade "
+"e-post adresser till tredjepart tjänst. För att helt stoppa detta beteende "
+"måste befintliga Gravatar bild-URL: er tas bort."
 
 #: frappe/website/doctype/web_page/web_page.js:97
-msgid "Frappe page builder using components"
-msgstr "Frappe Redigerare som använder komponenter"
+msgid "Page builder using components"
+msgstr ""
 
 #: frappe/email/doctype/email_account/email_account_list.js:448
-msgid "Frappe wasn't allowed to read and send your email. Sign in again and allow access to your mail."
-msgstr "Frappe fick inte läsa och skicka din e-post. Logga in igen och ge åtkomst till din e-post."
+msgid ""
+"ClickNBalance wasn't allowed to read and send your email. Sign in again and "
+"allow access to your mail."
+msgstr ""
+"ClickNBalance fick inte läsa och skicka din e-post. Logga in igen och ge "
+"åtkomst till din e-post."
 
 #: frappe/public/js/frappe/file_uploader/ImageCropper.vue:112
 msgctxt "Image Cropper"
@@ -18422,8 +18383,10 @@ msgstr "Gäster får inte ladda upp filer för {0} Doctype"
 
 #. Description of the 'Policy' (Data) field in DocType 'Security Settings'
 #: frappe/core/doctype/security_settings/security_settings.json:41
-msgid "Guidelines and policies on vulnerability reporting. Defaults to `https://frappe.io/security`"
-msgstr "Riktlinjer och principer för rapportering av sårbarheter. Standardinställning är `https://frappe.io/security`."
+msgid ""
+"Guidelines and policies on vulnerability reporting. Defaults to the security "
+"policy of ClickNBalance"
+msgstr ""
 
 #. Option for the 'Method' (Select) field in DocType 'Recorder'
 #: frappe/core/doctype/recorder/recorder.json:106
@@ -19468,11 +19431,6 @@ msgstr "Om inaktiverad, kommer denna roll tas bort från alla Användare."
 msgid "If enabled,  user can login from any IP Address using Two Factor Auth, this can also be set for all users in System Settings"
 msgstr "Om aktiverad kan Användare logga in från vilken IP adress som helst med hjälp av Två Faktor Autentisering. Detta kan också anges för alla Användare i System Inställningar"
 
-#. Description of the 'Is standard' (Check) field in DocType 'Web Form'
-#: frappe/website/doctype/web_form/web_form.json:107
-msgid "If enabled, Frappe exports the form to the module folder."
-msgstr "Om aktiverad exporteras formulär till modul mapp."
-
 #. Description of the 'Anonymous responses' (Check) field in DocType 'Web Form'
 #: frappe/website/doctype/web_form/web_form.json:393
 msgid "If enabled, all responses on the web form will be submitted anonymously"
@@ -19592,8 +19550,8 @@ msgid "If the user has any role checked, then the user becomes a \"System User\"
 msgstr "Om användare har någon roll vald, blir Användare \"Systemanvändare\". \"Systemanvändare\" har tillgång till Skrivbord"
 
 #: frappe/core/page/permission_manager/permission_manager_help.html:105
-msgid "If these instructions where not helpful, please add in your suggestions on GitHub Issues."
-msgstr "Om dessa instruktioner inte var till hjälp, lägg till dina förslag om GitHub problem."
+msgid "If these instructions were not helpful, write to support@inovixlabs.com."
+msgstr ""
 
 #. Success message of the request-data Web Form
 #: frappe/website/web_form/request_data/request_data.json:37
@@ -26379,12 +26337,12 @@ msgstr "Ny artikel"
 #. Description of the 'Allowed Public Client Origins' (Small Text) field in
 #. DocType 'OAuth Settings'
 #: frappe/integrations/doctype/oauth_settings/oauth_settings.json:136
-msgid "New line separated list of allowed public client URLs (eg <code>https://frappe.io</code>), or <code>*</code> to accept all.\n"
+msgid ""
+"New line separated list of allowed public client URLs (eg "
+"<code>https://example.com</code>), or <code>*</code> to accept all.\n"
 "<br>\n"
 "Public clients are restricted by default."
-msgstr "Ny radseparerad lista över tillåtna URL:er för allmänna klienter (t.ex. <code>https://frappe.io</code>), eller <code>*</code> för att acceptera alla.\n"
-"<br>\n"
-"Allmänna klienter är begränsade som standard."
+msgstr ""
 
 #. Description of the 'Scopes Supported' (Small Text) field in DocType 'OAuth
 #. Settings'
@@ -28570,8 +28528,17 @@ msgstr "Ett Filter"
 
 #. Description of a DocType
 #: frappe/desk/doctype/dock/dock.json:5
-msgid "One layer of one app's dock. Three of them share this table, told apart by `app`, `user` and `standard`: the app's own dock, which an app ships as an exported document and a developer authors; the site's arrangement of it, curated by a Workspace Manager and applying to everyone; and one person's own, applied last and winning. A dock belongs to an app, so arranging ERPNext's rail does not touch frappe's -- and a layer is addressed by app plus user rather than by user alone. Same shape at all three, because the rows are identical and the parent is what says whose they are; see `Custom Sidebar`, which layers a sidebar the same way in a table of its own."
-msgstr "Ett lager i app dock. Tre av dem delar på denna tabell, åtskilda genom `app`, `user` och `standard`: appens egen dock, som app levererar som ett exporterat dokument och som en utvecklare skapar; webbplatsens arrangemang av den, kuraterad av en Workspace Manager och som gäller för alla; samt en enskild persons egen, som tillämpas sist och har företräde. En dock tillhör app, så när man ordnar ERPNext: s rail påverkar det inte frappes – och ett lager adresseras av app plus användare snarare än av enbart användare. Samma utformning i alla tre fallen, eftersom raderna är identiska och det är överordnade elementet som avgör vem de tillhör; se `Custom Sidebar`, som lägger upp en sidofält på samma sätt i en egen tabell."
+msgid ""
+"One layer of one app's dock. Three of them share this table, told apart by "
+"`app`, `user` and `standard`: the app's own dock, which an app ships as an "
+"exported document and a developer authors; the site's arrangement of it, "
+"curated by a Workspace Manager and applying to everyone; and one person's "
+"own, applied last and winning. A dock belongs to an app, so arranging the "
+"rail of one app does not touch another's -- and a layer is addressed by app "
+"plus user rather than by user alone. Same shape at all three, because the "
+"rows are identical and the parent is what says whose they are; see `Custom "
+"Sidebar`, which layers a sidebar the same way in a table of its own."
+msgstr ""
 
 #: frappe/core/page/component_explorer/component_explorer.js:346
 msgid "One line: extra values show as +N"
@@ -28729,8 +28696,10 @@ msgid "Only meaningful on a `Custom Sidebar`, where a row is either a reference 
 msgstr "Endast meningsfullt på en `Anpassad Sidofält`, där rad antingen är referens till ett basobjekt eller ett objekt som webbplats eller användare har lagt till."
 
 #: frappe/email/doctype/email_account/email_account_list.js:455
-msgid "Only members of this site's Frappe Cloud team can connect a mailbox. Log in to Frappe Cloud in this browser, then try again."
-msgstr "Endast medlemmar i denna webbplats Frappe Cloud team kan ansluta en brevlåda. Logga in i Frappe Cloud i från webbläsare, försök sedan igen."
+msgid ""
+"This way of connecting a mailbox is not available. Set the mailbox up "
+"manually."
+msgstr ""
 
 #: frappe/contacts/doctype/contact/contact.py:184
 #: frappe/contacts/doctype/contact/contact.py:211
@@ -30657,8 +30626,12 @@ msgstr "Justera filtren för att inkludera viss data"
 
 #: frappe/email/doctype/email_account/email_account_list.js:364
 #: ui/src/components/EmailAccounts/GmailConnect.vue:242
-msgid "Please allow Frappe to access Gmail for our team (one-time, about 2 minutes):"
-msgstr "Vänligen tillåt Frappe åtkomst till Gmail för vårt team (en gång, cirka 2 minuter):"
+msgid ""
+"Please allow ClickNBalance to access Gmail for our team (one-time, about 2 "
+"minutes):"
+msgstr ""
+"Vänligen tillåt ClickNBalance åtkomst till Gmail för vårt team (en gång, "
+"cirka 2 minuter):"
 
 #: frappe/core/doctype/user/user.py:1397
 msgid "Please ask your administrator to verify your sign-up"
@@ -31109,8 +31082,8 @@ msgid "Please use following links to download file backup."
 msgstr "Använd följande länkar för att ladda ner säkerhetskopior."
 
 #: frappe/utils/password.py:301
-msgid "Please visit https://frappecloud.com/docs/sites/migrate-an-existing-site#encryption-key for more information."
-msgstr "Besök https://frappecloud.com/docs/sites/migrate-an-existing-site#encryption-key för mer information."
+msgid "For help, write to support@inovixlabs.com."
+msgstr ""
 
 #: frappe/desk/doctype/workspace/workspace.js:25
 #, python-brace-format
@@ -32664,10 +32637,6 @@ msgstr "Läs miljövariabler som {0} i deras Server Skript"
 #: frappe/desk/doctype/note/note.js:10
 msgid "Read mode"
 msgstr "Läs läge "
-
-#: frappe/utils/safe_exec.py:119
-msgid "Read the documentation to know more"
-msgstr "Läs dokumentation för att reda på mer"
 
 #: frappe/public/js/frappe/new_navigation_nudge.js:56
 msgid "Read the migration guide"
@@ -40106,8 +40075,8 @@ msgstr "Under valuta. För t.ex. 'Öre'"
 #. Description of the 'Subdomain' (Small Text) field in DocType 'Website
 #. Settings'
 #: frappe/website/doctype/website_settings/website_settings.json:241
-msgid "Sub-domain provided by erpnext.com"
-msgstr "Underdomän tillhandahålls av erpnext.com"
+msgid "Sub-domain of this site"
+msgstr ""
 
 #. Label of the subdomain (Small Text) field in DocType 'Website Settings'
 #: frappe/website/doctype/website_settings/website_settings.json:244
@@ -40221,10 +40190,6 @@ msgstr "Godkänn efter Import"
 #, python-brace-format
 msgid "Submit a {0} to finish this step."
 msgstr "Godkänn {0} för att slutföra detta steg."
-
-#: frappe/core/page/permission_manager/permission_manager_help.html:106
-msgid "Submit an Issue"
-msgstr "Registrera Ärende"
 
 #: frappe/website/doctype/web_form/templates/web_form.html:176
 msgctxt "Button in web form"
@@ -44957,10 +44922,6 @@ msgstr "Uppdatera Översättningar"
 msgid "Update Value"
 msgstr "Uppdatera Värde"
 
-#: frappe/utils/change_log.py:418
-msgid "Update from Frappe Cloud"
-msgstr "Uppdatera från Frappe Cloud"
-
 #: frappe/public/js/frappe/list/bulk_operations.js:413
 #, python-brace-format
 msgid "Update {0} records"
@@ -45858,8 +45819,8 @@ msgstr "Validera Filter"
 #. Label of the validate_frappe_mail_settings (Button) field in DocType 'Email
 #. Account'
 #: frappe/email/doctype/email_account/email_account.json:678
-msgid "Validate Frappe Mail Settings"
-msgstr "Validera Frappe Mail Inställningar"
+msgid "Validate Mail API Settings"
+msgstr "Validera Mail API Inställningar"
 
 #. Label of the validate_ssl_certificate (Check) field in DocType 'Email
 #. Account'
@@ -46413,10 +46374,6 @@ msgstr "Besök"
 msgid "Visit Desktop"
 msgstr "Visa Skrivbord"
 
-#: frappe/public/js/frappe/ui/toolbar/about.js:56
-msgid "Visit Frappe Support Portal"
-msgstr "Besök Support Portal"
-
 #: frappe/website/doctype/website_route_meta/website_route_meta.js:7
 msgid "Visit Web Page"
 msgstr "Besök Webbplats"
@@ -46907,8 +46864,10 @@ msgstr "Webbplats Besök"
 
 #. Description of the 'Contact' (Table) field in DocType 'Security Settings'
 #: frappe/core/doctype/security_settings/security_settings.json:27
-msgid "Website, email or phone where vulnerabilities can be reported. Defaults to `https://security.frappe.io`"
-msgstr "Webbplats, e-post eller telefon där sårbarheter kan rapporteras. Standardinställning är `https://security.frappe.io`."
+msgid ""
+"Website, email or phone where vulnerabilities can be reported. Defaults to "
+"support@inovixlabs.com"
+msgstr ""
 
 #. Option for the 'SocketIO Transport Mode' (Select) field in DocType 'System
 #. Health Report'
@@ -48597,13 +48556,13 @@ msgid "Your CSV file is being generated and will appear in the Attachments secti
 msgstr "CSV fil håller på att skapas och kommer att visas i Bilaga avsnitt när den är klar. Dessutom kommer meddelande att skickas när filen är tillgänglig för nedladdning."
 
 #: frappe/email/doctype/email_account/email_account_list.js:418
-msgid "Your Google Workspace admin hasn't allowed Frappe yet."
-msgstr "Din Google Workspace administratör har inte tillåtit Frappe än."
+msgid "Your Google Workspace admin hasn't allowed ClickNBalance yet."
+msgstr "Din Google Workspace administratör har inte tillåtit ClickNBalance än."
 
 #: frappe/email/doctype/email_account/email_account_list.js:336
 #: ui/src/components/EmailAccounts/GmailConnect.vue:60
-msgid "Your Google Workspace admin must allow Frappe first"
-msgstr "Din Google Workspace administratör måste först tillåta Frappe"
+msgid "Your Google Workspace admin must allow ClickNBalance first"
+msgstr "Din Google Workspace administratör måste först tillåta ClickNBalance"
 
 #: frappe/public/js/frappe/list/list_filter/list_filter_menu.js:49
 #: frappe/public/js/frappe/list/list_view_select.js:279
@@ -48611,8 +48570,8 @@ msgid "Your Layouts"
 msgstr "Dina Utformningar"
 
 #: frappe/email/doctype/email_account/email_account_list.js:402
-msgid "Your Microsoft 365 admin must approve Frappe first."
-msgstr "Din Microsoft 365 administratör måste först godkänna Frappe."
+msgid "Your Microsoft 365 admin must approve ClickNBalance first."
+msgstr "Din Microsoft 365 administratör måste först godkänna ClickNBalance."
 
 #: frappe/templates/includes/comments/comments.html:21
 #: frappe/templates/includes/comments/comments.html:22
@@ -48633,8 +48592,8 @@ msgid "Your account has been deleted"
 msgstr "Ditt konto är borttagen"
 
 #: frappe/email/doctype/email_account/email_account_list.js:439
-msgid "Your admin must approve Frappe first."
-msgstr "Din administratör måste godkänna Frappe först."
+msgid "Your admin must approve ClickNBalance first."
+msgstr "Din administratör måste godkänna ClickNBalance först."
 
 #: frappe/desk/form/assign_to.py:313
 #, python-brace-format
@@ -49158,12 +49117,8 @@ msgstr "hittade"
 #. Label of the frappectl_section (Section Break) field in DocType 'System
 #. Settings'
 #: frappe/core/doctype/system_settings/system_settings.json:901
-msgid "frappectl"
-msgstr "frappectl"
-
-#: frappe/core/doctype/system_settings/system_settings.js:119
-msgid "frappectl is a command-line client for Frappe sites, built for people and AI agents."
-msgstr "frappectl är kommandorad klient för Frappe webbplatser, utvecklad för både människor och AI agenter."
+msgid "Other Programs"
+msgstr ""
 
 #. Option for the 'Indicator Color' (Select) field in DocType 'Custom
 #. Workspace'
@@ -51461,11 +51416,6 @@ msgstr "{0} bör indexeras eftersom den hänvisas till i översikt anslutningar"
 msgid "{0} should not be same as {1}"
 msgstr "{0} bör inte vara samma som {1}"
 
-#: frappe/integrations/frappe_providers/email_oauth.py:132
-#, python-brace-format
-msgid "{0} sign-in is only available on Frappe Cloud"
-msgstr "{0} inloggning är endast tillgänglig på Frappe Cloud"
-
 #: frappe/integrations/frappe_providers/email_oauth.py:162
 #, python-brace-format
 msgid "{0} sign-in isn't available right now"
@@ -51759,8 +51709,8 @@ msgstr "{0}."
 
 #: frappe/core/doctype/page/page.py:110
 #, python-brace-format
-msgid "{0}.js will no longer run. A Frappe UI page is drawn by its island."
-msgstr "{0}.js kommer inte längre att exekveras.Frappe UI sida ritas av sin ö."
+msgid "{0}.js will no longer run. An island page is drawn by its island."
+msgstr ""
 
 #: frappe/utils/print_format.py:334 frappe/utils/print_format.py:372
 #, python-brace-format

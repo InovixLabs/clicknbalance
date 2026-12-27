@@ -13,6 +13,7 @@ import frappe.share
 import frappe.twofactor
 from frappe import STANDARD_USERS, _, msgprint, throw
 from frappe.apps import get_default_path
+from frappe.branding import PRODUCT
 from frappe.core.doctype.user_type.user_type import user_linked_with_permission_on_doctype
 from frappe.database import savepoint
 from frappe.desk.doctype.notification_settings.notification_settings import (
@@ -620,7 +621,7 @@ class User(Document):
 			dict(
 				link=link,
 				site_url=get_url(),
-				app_name=get_brand_name() or "Frappe",
+				app_name=get_brand_name() or PRODUCT,
 			),
 			custom_template=welcome_email_template,
 			wrapper=None if welcome_email_template else "templates/emails/auth_email.html",

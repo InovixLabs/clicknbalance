@@ -1,8 +1,8 @@
 # Code Review Guide
 
-What maintainers check when they review a pull request to `frappe/frappe`. For reviewers, contributors and AI agents.
+What maintainers check when they review a pull request to ClickNBalance Core. For reviewers, contributors and AI agents.
 
-Contributor-side rules live in the [Pull Request Checklist](https://github.com/frappe/erpnext/wiki/Pull-Request-Checklist) and [Coding Standards](https://github.com/frappe/erpnext/wiki/Coding-Standards).
+Rules for the author are in [AGENTS.md](AGENTS.md) and [CONTRIBUTING.md](../.github/CONTRIBUTING.md).
 
 ## Before reviewing
 
@@ -21,7 +21,7 @@ Check these first. Ask for the missing piece before reading the code.
 
 - Does this belong in the framework? App-specific fields, doctypes, roles or conditions belong in the app. The framework provides the hook; the app provides the behaviour.
 - Non-framework features (print backends, spam filters, third-party integrations) go in a separate app.
-- A new framework API ships together with at least one real use inside Frappe. No is temporary, yes is forever.
+- A new framework API ships together with at least one real use inside the framework. No is temporary, yes is forever.
 - Ask what problem the PR solves before judging how it solves it. Feature work and large refactors need agreement first.
 - No new setting for behaviour one app or one user wants. Ship the sane default, or make it per-DocType through Customize Form. Make it configurable only when users would legitimately disagree.
 - Do not extend surfaces the project is moving away from.
@@ -47,7 +47,7 @@ Check these first. Ask for the missing piece before reading the code.
 
 ### Backward compatibility
 
-- Break established behaviour only when the cost of not breaking it is clearly higher. List who depends on it across frappe, erpnext, hrms and the other apps.
+- Break established behaviour only when the cost of not breaking it is clearly higher. List who depends on it across the framework, ClickNBalance and the add-ons.
 - Public functions, paths and parameters get a `deprecation_warning`, one major for apps to migrate, then removal.
 - Defaults never flip. New behaviour is opt-in.
 - Never repurpose or retype a field. Add a new one, migrate, hide the old one. New arguments go last with a default.

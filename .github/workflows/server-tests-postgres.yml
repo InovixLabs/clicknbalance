@@ -1,9 +1,6 @@
 name: Server (Postgres)
 
 on:
-  schedule:
-    # 03:00 AM IST daily (21:30 UTC the previous day)
-    - cron: "30 21 * * *"
   pull_request:
     # 'labeled' so adding the 'postgres' label to an already-open PR re-triggers the run.
     types: [opened, reopened, synchronize, labeled]
@@ -12,7 +9,6 @@ on:
       - '**.md'
       - '**.html'
       - '.coderabbit.yml'
-      - '.mergify.yml'
       - '**/locale/main.pot'
   workflow_dispatch:
 
@@ -36,7 +32,7 @@ jobs:
   setup:
     name: Build & reinstall (setup)
     runs-on: ubuntu-latest
-    # Runs on the daily schedule (and workflow_dispatch). On PRs it runs ONLY when the PR carries
+    # Runs when started by hand. On PRs it runs ONLY when the PR carries
     # the 'postgres' label — the test job needs setup, so it's skipped too when this is.
     if: >-
       (github.event.action != 'labeled' || github.event.label.name == 'postgres')
@@ -85,7 +81,7 @@ jobs:
 
       # Warm-bench cache (the big one): install.sh saves the built base bench — frappe + env +
       # node_modules + assets — here as frappe-bench-base-*.tar.zst. Later runs restore it and only
-      # fast-forward to the live develop SHA + rebuild the delta, so the bench BUILD is near-free and
+      # copy core/ over it + rebuild the delta, so the bench BUILD is near-free and
       # only the test_site reinstall (per-run DB, uncacheable) stays slow — matching the self-hosted
       # box. The first run after a deps change populates it; every run after that is fast.
       - name: Cache warm bench (base build)
@@ -108,9 +104,6 @@ jobs:
         env:
           DB: postgres
           TYPE: server
-          FRAPPE_BRANCH: develop
-          # Anonymous git to github.com gets throttled to a 401; authenticate the clones.
-          CI_GITHUB_TOKEN: ${{ github.token }}
           BENCH_CACHE_DIR: /home/runner/bench-cache
 
       - name: Warm up test data

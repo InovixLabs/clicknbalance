@@ -634,7 +634,7 @@ class TestFlowSessionServerConfig(IntegrationTestCase):
 		self.assertEqual(config["api_base"], "https://llm.example.com/v1")
 		# Auto by default: the reviewer answers the gates, with a brief about records, not files
 		self.assertEqual(config["approval_mode"], "auto")
-		self.assertIn("Frappe site", config["review_instructions"])
+		self.assertIn("ClickNBalance site", config["review_instructions"])
 		self.assertEqual(self.config(approval_mode="Ask")["approval_mode"], "ask")
 		self.assertEqual(self.config(approval_mode="Auto-approve")["approval_mode"], "auto_approve")
 		prompt = config["system_prompt"]

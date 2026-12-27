@@ -224,7 +224,7 @@ function sidebarTemplate(): BlockOptions {
 			{
 				componentName: "SidebarHeader",
 				componentProps: {
-					title: "Frappe",
+					title: "ClickNBalance",
 					subtitle: "Jane Doe",
 					menuItems: [
 						{

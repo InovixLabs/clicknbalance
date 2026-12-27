@@ -2,7 +2,7 @@
 	<section class="flex flex-col gap-3 rounded-5 border border-outline-gray-2 p-3">
 		<div class="flex flex-col gap-1">
 			<h4 class="text-p-base-medium text-ink-gray-8">
-				{{ __("Your Google Workspace admin must allow Frappe first") }}
+				{{ __("Your Google Workspace admin must allow ClickNBalance first") }}
 			</h4>
 			<p class="text-p-base text-ink-gray-6">
 				{{ __("A one-time step. Send these to your admin, or do them yourself.") }}

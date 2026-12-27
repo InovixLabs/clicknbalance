@@ -9,6 +9,7 @@ import frappe.utils
 from frappe import _
 from frappe.apps import get_default_path
 from frappe.auth import LoginManager
+from frappe.branding import PRODUCT
 from frappe.core.doctype.navbar_settings.navbar_settings import get_app_logo
 from frappe.rate_limiter import rate_limit
 from frappe.twofactor import (
@@ -52,7 +53,7 @@ def get_context(context):
 	context["disable_user_pass_login"] = cint(frappe.get_system_settings("disable_user_pass_login"))
 	context["logo"] = get_app_logo()
 	context["app_name"] = (
-		frappe.get_website_settings("app_name") or frappe.get_system_settings("app_name") or _("Frappe")
+		frappe.get_website_settings("app_name") or frappe.get_system_settings("app_name") or PRODUCT
 	)
 
 	signup_form_template = frappe.get_hooks("signup_form_template")
@@ -174,7 +175,7 @@ def _send_login_link(email: str, lang: str, redirect_to: str | None = None):
 		link = _generate_temporary_login_link(email, expiry, redirect_to)
 
 		app_name = (
-			frappe.get_website_settings("app_name") or frappe.get_system_settings("app_name") or _("Frappe")
+			frappe.get_website_settings("app_name") or frappe.get_system_settings("app_name") or PRODUCT
 		)
 
 		subject = _("Login To {0}").format(app_name)

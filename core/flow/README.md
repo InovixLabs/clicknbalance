@@ -1,17 +1,15 @@
 <div align="center">
     <img src="../frappe/public/images/flow.png" alt="Flow Logo" height="80px" width="80px"/>
     <h2>Flow</h2>
-    <p>AI agents for Frappe.</p>
+    <p>AI agents for ClickNBalance.</p>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
 </div>
 
-<img src="./.github/screenshot.png" alt="A Flow conversation building a Web Form" />
-
 ---
 
-Flow puts an AI assistant inside your Frappe site. It knows your DocTypes, respects your permissions, and can operate your site in plain English — creating records, sending emails, building DocTypes, creating agents and tools, and setting up RAG chatbots.
+Flow puts an AI assistant inside your site. It knows your DocTypes, respects your permissions, and can operate your site in plain English — creating records, sending emails, building DocTypes, creating agents and tools, and setting up RAG chatbots.
 
 **Set up a support agent:**
 > *"Create an agent that resolves customer support issues. It should use the Support Ticket doctype and these files as its knowledge: [attach files]"*
@@ -65,7 +63,7 @@ from frappe.flow import Agent
 agent = Agent(
 	name="Todo Assistant",
 	model="Claude Sonnet 4.6",  # a Flow Model
-	instructions="You help with Frappe tasks.",
+	instructions="You help with everyday tasks.",
 	tools=[get_open_todos],
 )
 
@@ -123,17 +121,17 @@ session.chat("Close the ones due before last Friday.")
 
 ## Setup
 
-Flow ships with Frappe. Add a `Flow Provider` with your API key and a `Flow Model` with a model ID such as `anthropic/claude-sonnet-4-6`, and open `/flow` to start. For local providers like Ollama or LM Studio, set `Base URL` on the provider or model.
+Flow is part of ClickNBalance Core. Add a `Flow Provider` with your API key and a `Flow Model` with a model ID such as `anthropic/claude-sonnet-4-6`, and open `/flow` to start. For local providers like Ollama or LM Studio, set `Base URL` on the provider or model.
 
 ### Flow agent harness
 
-Conversations run on the flow agent harness, a daemon from the [`frappe-flow`](https://pypi.org/project/frappe-flow/) package that is shared by every site on the bench. Creating a site starts it; `bench flow-server setup|start|stop|restart|status` manage it by hand, and nothing restarts it after a crash or a reboot. Its log is at `<bench>/logs/flow-server.log`.
+Conversations run on the flow agent harness, a daemon (the package `frappe-flow` in [`harness/`](harness/)) that is shared by every site on the bench. Creating a site starts it; `bench flow-server setup|start|stop|restart|status` manage it by hand, and nothing restarts it after a crash or a reboot. Its log is at `<bench>/logs/flow-server.log`.
 
-To run it under Supervisor, set `"flow_server_manager": "supervisor"` in `common_site_config.json` and add `bench flow-server serve` as a Supervisor program with `autorestart=true` that logs to `logs/flow-server.log`. Flow leaves starting and stopping to Supervisor: restart that program after updating Frappe or adding extensions.
+To run it under Supervisor, set `"flow_server_manager": "supervisor"` in `common_site_config.json` and add `bench flow-server serve` as a Supervisor program with `autorestart=true` that logs to `logs/flow-server.log`. Flow leaves starting and stopping to Supervisor: restart that program after updating ClickNBalance or adding extensions.
 
 ## Code layout
 
-Flow's server code is in [`frappe/flow`](../frappe/flow), and its realtime relay in [`realtime/flow_handlers.js`](../realtime/flow_handlers.js) and [`frappe/realtime/flow_handlers.py`](../frappe/realtime/flow_handlers.py). This folder holds the `/flow` page ([`frontend/`](frontend/)) and the flow agent harness ([`harness/`](harness/)), published on PyPI as [`frappe-flow`](https://pypi.org/project/frappe-flow/). For development, install the checkout into the bench:
+Flow's server code is in [`frappe/flow`](../frappe/flow), and its realtime relay in [`realtime/flow_handlers.js`](../realtime/flow_handlers.js) and [`frappe/realtime/flow_handlers.py`](../frappe/realtime/flow_handlers.py). This folder holds the `/flow` page ([`frontend/`](frontend/)) and the flow agent harness ([`harness/`](harness/)). An installation uses the harness from this folder. To install it again after a change:
 
 ```bash
 bench pip install -e apps/frappe/flow/harness

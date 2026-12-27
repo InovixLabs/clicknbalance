@@ -464,28 +464,12 @@ const getEventMenu = (event: ComponentEvent) => {
 }
 
 function getScriptDescription(eventName: string): string {
-	let docsLink = ""
 	const isEmitted = componentEvents.value.includes(eventName)
-	// only a built-in component has a page in the frappe-ui docs
-	const isAppComponent = props.block?.isStudioComponent || props.block?.isCustomVueComponent
-	if (props.block && isEmitted && !isAppComponent) {
-		const componentSlug = props.block.componentName.toLowerCase()
-		docsLink = `https://ui.frappe.io/docs/components/${componentSlug}#emit-events`
-	}
 	let docs = `Define a ${getCodeBlock(
 		"handleEvent",
 	)} function to access event arguments with named parameters:<br><br>`
 
-	if (docsLink) {
-		docs += `
-			<b>Example:</b> The ${getCodeBlock("change")} event on DatePicker emits the selected date:<br>
-			${getCodeBlock(
-				"function handleEvent(date) { myVar.value = date }",
-			)} <br><br>Refer to the <a class="underline" href="${docsLink}" target="_blank">${[
-				props.block?.componentName,
-			]} documentation</a> to see what arguments are emitted for ${eventName} event
-		`
-	} else if (isEmitted) {
+	if (isEmitted) {
 		docs += `
 			<b>Example:</b> The component calls ${getCodeBlock(`emit("${eventName}", value)`)}:<br>
 			${getCodeBlock("function handleEvent(value) { myVar.value = value }")}

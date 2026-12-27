@@ -13,7 +13,7 @@ from flow_harness.tools.tool import ToolContext, ToolResult, tool
 
 MAX_RESULTS = 10
 TIMEOUT = 20.0
-USER_AGENT = "Mozilla/5.0 (compatible; Frappe Flow)"
+USER_AGENT = "Mozilla/5.0 (compatible; Flow)"
 
 # title, url, snippet
 Result = tuple[str, str, str]

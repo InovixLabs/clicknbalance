@@ -152,8 +152,8 @@ msgid "${values.doctype_name} has been added to queue for optimization"
 msgstr "${values.doctype_name} 已加入最佳化佇列"
 
 #: frappe/public/js/frappe/ui/toolbar/about.js:82
-msgid "&copy; Frappe Technologies Pvt. Ltd. and contributors"
-msgstr "&copy; Frappe Technologies Pvt. Ltd. 與貢獻者"
+msgid "See the legal notices for copyrights"
+msgstr ""
 
 #. Label of the head_html (Code) field in DocType 'Website Settings'
 #: frappe/website/doctype/website_settings/website_settings.json:264
@@ -489,12 +489,8 @@ msgstr "<="
 
 #. Description of the 'Generate Keys' (Button) field in DocType 'User'
 #: frappe/core/doctype/user/user.json:621
-msgid "<a href=\"https://docs.frappe.io/framework/user/en/api/rest#1-token-based-authentication\" target=\"_blank\" rel=\"noopener noreferrer\">\n"
-"  Click here to learn about token-based authentication\n"
-"</a>"
-msgstr "<a href=\"https://docs.frappe.io/framework/user/en/api/rest#1-token-based-authentication\" target=\"_blank\" rel=\"noopener noreferrer\">\n"
-"  點此了解以權杖為基礎的驗證\n"
-"</a>"
+msgid "Programs can sign in with this key and secret."
+msgstr ""
 
 #: frappe/desk/page/workspace_restore/workspace_restore.js:150
 #, python-brace-format
@@ -549,14 +545,16 @@ msgstr "<div class=\"section-head import-log-title\">匯入記錄</div>"
 #. Settings'
 #: frappe/core/doctype/document_naming_settings/document_naming_settings.json:41
 #, python-brace-format
-msgid "<div class=\"well\">\n"
+msgid ""
+"<div class=\"well\">\n"
 "    Edit list of Series in the box. Rules:\n"
 "    <ul>\n"
 "        <li>Each Series Prefix on a new line.</li>\n"
 "        <li>Allowed special characters are \"/\" and \"-\"</li>\n"
 "        <li>\n"
 "            Optionally, set the number of digits in the series using dot (.)\n"
-"            followed by hashes (#). For example, \".####\" means that the series\n"
+"            followed by hashes (#). For example, \".####\" means that the "
+"series\n"
 "            will have four digits. Default is five digits.\n"
 "        </li>\n"
 "        <li>\n"
@@ -571,11 +569,12 @@ msgid "<div class=\"well\">\n"
 "                <li><code>.DD.</code> - Day of month</li>\n"
 "                <li><code>.WW.</code> - Week of the year</li>\n"
 "                <li>\n"
-"                    <code>.{fieldname}.</code> - fieldname on the document e.g.\n"
+"                    <code>.{fieldname}.</code> - fieldname on the document "
+"e.g.\n"
 "                    <code>branch</code>\n"
 "                </li>\n"
-"                <li><code>.FY.</code> - Fiscal Year (requires ERPNext to be installed)</li>\n"
-"                <li><code>.ABBR.</code> - Company Abbreviation (requires ERPNext to be installed)</li>\n"
+"                <li><code>.FY.</code> - Fiscal Year </li>\n"
+"                <li><code>.ABBR.</code> - Company Abbreviation </li>\n"
 "            </ul>\n"
 "        </li>\n"
 "    </ul>\n"
@@ -588,43 +587,7 @@ msgid "<div class=\"well\">\n"
 "    </ul>\n"
 "</div>\n"
 "<br>\n"
-msgstr "<div class=\"well\">\n"
-"    在方塊中編輯序列清單。規則：\n"
-"    <ul>\n"
-"        <li>每個序列前綴獨立一行。</li>\n"
-"        <li>允許的特殊字元為「/」與「-」</li>\n"
-"        <li>\n"
-"            您可選擇以句點（.）後接井字號（#）來設定序列的位數。\n"
-"            例如「.####」代表該序列將有四位數。預設為五位數。\n"
-"        </li>\n"
-"        <li>\n"
-"            您也可在序列名稱中使用變數，方法是將其置於（.）句點之間\n"
-"            <br>\n"
-"            支援的變數：\n"
-"            <ul>\n"
-"                <li><code>.YYYY.</code> - 4 位數的年份</li>\n"
-"                <li><code>.YY.</code> - 2 位數的年份</li>\n"
-"                <li><code>.MM.</code> - 月</li>\n"
-"                <li><code>.DD.</code> - 每月日期</li>\n"
-"                <li><code>.WW.</code> - 一年中的第幾週</li>\n"
-"                <li>\n"
-"                    <code>.{fieldname}.</code> - 文件上的欄位名稱，例如\n"
-"                    <code>branch</code>\n"
-"                </li>\n"
-"                <li><code>.FY.</code> - 會計年度（需安裝 ERPNext）</li>\n"
-"                <li><code>.ABBR.</code> - 公司縮寫（需安裝 ERPNext）</li>\n"
-"            </ul>\n"
-"        </li>\n"
-"    </ul>\n"
-"    範例：\n"
-"    <ul>\n"
-"        <li>INV-</li>\n"
-"        <li>INV-10-</li>\n"
-"        <li>INVK-</li>\n"
-"        <li>INV-.YYYY.-.{branch}.-.MM.-.####</li>\n"
-"    </ul>\n"
-"</div>\n"
-"<br>\n"
+msgstr ""
 
 #. Content of the 'Custom HTML Help' (HTML) field in DocType 'Print Format'
 #: frappe/printing/doctype/print_format/print_format.json:234
@@ -1045,12 +1008,16 @@ msgstr "DocType 名稱必須以字母開頭，且只能由字母、數字、空�
 
 #. Description of a DocType
 #: frappe/integrations/doctype/oauth_settings/oauth_settings.json:5
-msgid "A Frappe Framework instance can function as an OAuth Client, Resource, or Authorization server. This DocType contains settings related to all three."
-msgstr "Frappe Framework 執行個體可作為 OAuth 用戶端、資源伺服器或授權伺服器。此 DocType 包含這三者的相關設定。"
+msgid ""
+"This site can function as an OAuth Client, Resource, or Authorization server."
+" This DocType contains settings related to all three."
+msgstr ""
 
 #: frappe/core/doctype/page/page.py:102
-msgid "A Frappe UI page has to be Standard. Its Vue source lives in the app's page folder."
-msgstr "Frappe UI 頁面必須為標準頁面。其 Vue 原始碼位於應用程式的 page 資料夾中。"
+msgid ""
+"An island page has to be Standard. Its Vue source lives in the app's page "
+"folder."
+msgstr ""
 
 #. Description of the 'Settings DocType' (Link) field in DocType 'DocType
 #. Settings Map Item'
@@ -1965,11 +1932,6 @@ msgstr "新增篩選條件"
 #: frappe/public/js/frappe/widgets/widget_dialog.js:809
 msgid "Add Filters"
 msgstr "新增篩選條件"
-
-#: frappe/email/doctype/email_account/email_account_list.js:308
-#: ui/src/components/EmailAccounts/GmailConnect.vue:226
-msgid "Add Frappe as an app"
-msgstr ""
 
 #. Label of the add_shade (Check) field in DocType 'Web Page Block'
 #: frappe/website/doctype/web_page_block/web_page_block.json:58
@@ -7273,11 +7235,6 @@ msgstr "清除篩選條件以查看所有記錄。"
 msgid "Clearing end date, as it cannot be in the past for published pages."
 msgstr "正在清除結束日期，因為已發佈頁面的結束日期不得為過去。"
 
-#: frappe/email/doctype/email_account/email_account_list.js:372
-#: ui/src/components/EmailAccounts/GmailConnect.vue:252
-msgid "Click Configure new app and search for Frappe"
-msgstr ""
-
 #: frappe/email/doctype/email_account/email_account_list.js:309
 #: ui/src/components/EmailAccounts/GmailConnect.vue:227
 msgid "Click Configure new app and search for this client ID."
@@ -7978,8 +7935,8 @@ msgid "Compact (narrow layouts)"
 msgstr ""
 
 #: frappe/public/js/frappe/ui/naming_series.js:116
-msgid "Company Abbreviation (requires ERPNext to be installed)"
-msgstr "公司縮寫（需安裝 ERPNext）"
+msgid "Company Abbreviation"
+msgstr ""
 
 #. Name of a DocType
 #: frappe/website/doctype/company_history/company_history.json:33
@@ -14537,8 +14494,10 @@ msgstr "輸入選項清單，每個選項獨立一行。"
 #. Description of the 'Static Parameters' (Table) field in DocType 'SMS
 #. Settings'
 #: frappe/core/doctype/sms_settings/sms_settings.json:49
-msgid "Enter static url parameters here (Eg. sender=ERPNext, username=ERPNext, password=1234 etc.)"
-msgstr "在此輸入固定的網址參數（例如 sender=ERPNext、username=ERPNext、password=1234 等）"
+msgid ""
+"Enter static url parameters here (Eg. sender=MyCompany, username=MyCompany, "
+"password=1234 etc.)"
+msgstr ""
 
 #: frappe/public/js/form_builder/components/FieldProperties.vue:113
 msgid "Enter the fieldname of the currency field or a cached value (e.g. Company:company:default_currency)."
@@ -14695,8 +14654,12 @@ msgid "Error Summary"
 msgstr ""
 
 #: frappe/public/js/frappe/form/print_utils.js:198
-msgid "Error connecting to QZ Tray Application...<br><br> You need to have QZ Tray application installed and running, to use the Raw Print feature.<br><br><a target=\"_blank\" href=\"https://qz.io/download/\">Click here to Download and install QZ Tray</a>.<br> <a target=\"_blank\" href=\"https://erpnext.com/docs/user/manual/en/setting-up/print/raw-printing\">Click here to learn more about Raw Printing</a>."
-msgstr "連線至 QZ Tray 應用程式時發生錯誤……<br><br> 若要使用原始列印功能，您必須已安裝並執行 QZ Tray 應用程式。<br><br><a target=\"_blank\" href=\"https://qz.io/download/\">點此下載並安裝 QZ Tray</a>。<br> <a target=\"_blank\" href=\"https://erpnext.com/docs/user/manual/en/setting-up/print/raw-printing\">點此進一步了解原始列印</a>。"
+msgid ""
+"Error connecting to QZ Tray Application...<br><br> You need to have QZ Tray "
+"application installed and running, to use the Raw Print feature.<br><br><a "
+"target=\"_blank\" href=\"https://qz.io/download/\">Click here to Download and"
+" install QZ Tray</a>.."
+msgstr ""
 
 #: frappe/email/doctype/email_domain/email_domain.py:32
 #, python-brace-format
@@ -15571,10 +15534,6 @@ msgstr "轉譯主旨失敗：{}"
 #, python-brace-format
 msgid "Failed to render template: {0}"
 msgstr "轉譯範本失敗：{0}"
-
-#: frappe/integrations/frappe_providers/frappecloud_billing.py:151
-msgid "Failed to request login to Frappe Cloud"
-msgstr "請求登入 Frappe Cloud 失敗"
 
 #: frappe/email/doctype/email_account/email_account.py:245
 msgid "Failed to retrieve the list of IMAP folders from the server. Please ensure the mailbox is accessible and the account has permission to list folders."
@@ -16607,8 +16566,8 @@ msgid "First set the name and save the record."
 msgstr "請先設定名稱並儲存記錄。"
 
 #: frappe/public/js/frappe/ui/naming_series.js:115
-msgid "Fiscal Year (requires ERPNext to be installed)"
-msgstr "會計年度（需安裝 ERPNext）"
+msgid "Fiscal Year"
+msgstr ""
 
 #: frappe/public/js/frappe/ui/print_preview_bar.js:14
 #: frappe/public/js/workflow_builder/WorkflowBuilder.vue:304
@@ -17217,13 +17176,13 @@ msgstr "例如：{} 開啟"
 
 #. Description of the 'Custom CSS' (Code) field in DocType 'Web Form'
 #: frappe/website/doctype/web_form/web_form.json:260
-msgid "For help see <a href=\"https://docs.frappe.io/framework/user/en/web-form/customization#custom-css\" target=\"_blank\" rel=\"noopener noreferrer\">Web Form Custom CSS</a>"
+msgid "CSS for this form only."
 msgstr ""
 
 #. Description of the 'Client script' (Code) field in DocType 'Web Form'
 #: frappe/website/doctype/web_form/web_form.json:220
-msgid "For help see <a href=\"https://frappeframework.com/docs/user/en/guides/portal-development/web-forms\" target=\"_blank\" rel=\"noopener noreferrer\">Client Script API and Examples</a>"
-msgstr "如需協助，請參閱<a href=\"https://frappeframework.com/docs/user/en/guides/portal-development/web-forms\" target=\"_blank\" rel=\"noopener noreferrer\">用戶端指令碼 API 與範例</a>"
+msgid "JavaScript for this form only."
+msgstr ""
 
 #: frappe/core/doctype/system_settings/system_settings.js:130
 #, python-brace-format
@@ -17457,16 +17416,16 @@ msgstr "Frappe"
 #. Label of the frappe_app (Select) field in DocType 'Studio Page'
 #: frappe/studio/doctype/studio_app/studio_app.json:73
 #: frappe/studio/doctype/studio_page/studio_page.json:150
-msgid "Frappe App (for export)"
+msgid "App (for export)"
 msgstr ""
 
 #: frappe/studio/doctype/studio_app/studio_app.py:420
-msgid "Frappe App must be set to export the Studio App."
+msgid "App must be set to export the Studio App."
 msgstr ""
 
 #: frappe/public/js/frappe/ui/toolbar/about.js:39
-msgid "Frappe Framework Version"
-msgstr "Frappe Framework 版本"
+msgid "Framework Version"
+msgstr "Framework 版本"
 
 #. Option for the 'Service' (Select) field in DocType 'Email Account'
 #: frappe/email/doctype/email_account/email_account.json:182
@@ -17474,23 +17433,17 @@ msgid "Frappe Mail"
 msgstr "Frappe Mail"
 
 #: frappe/email/doctype/email_account/email_account.py:650
-msgid "Frappe Mail OAuth Error"
-msgstr "Frappe Mail OAuth 錯誤"
+msgid "Mail API OAuth Error"
+msgstr "Mail API OAuth 錯誤"
 
 #. Label of the frappe_mail_site (Data) field in DocType 'Email Account'
 #: frappe/email/doctype/email_account/email_account.json:653
-msgid "Frappe Mail Site"
-msgstr "Frappe Mail 站台"
+msgid "Mail API Site"
+msgstr "Mail API 站台"
 
 #: ui/src/components/EmailAccounts/AccountFields.vue:26
-msgid "Frappe Mail site"
+msgid "Mail API site"
 msgstr ""
-
-#. Label of a standard help item
-#. Type: Route
-#: frappe/hooks.py frappe/public/js/frappe/ui/toolbar/about.js:52
-msgid "Frappe Support"
-msgstr "Frappe 支援"
 
 #. Option for the 'Type' (Select) field in DocType 'Page'
 #: frappe/core/doctype/page/page.json:61
@@ -17498,15 +17451,22 @@ msgid "Frappe UI"
 msgstr "Frappe UI"
 
 #: frappe/public/js/frappe/legacy_gravatar_cleanup.js:18
-msgid "Frappe no longer uses Gravatar because it can disclose hashed email addresses to a third-party service. To fully stop this behavior, existing Gravatar image URLs must be deleted."
-msgstr "Frappe 不再使用 Gravatar，因為它可能將雜湊過的電子郵件地址洩漏給第三方服務。若要完全停止此行為，必須刪除既有的 Gravatar 圖片網址。"
+msgid ""
+"ClickNBalance no longer uses Gravatar because it can disclose hashed email "
+"addresses to a third-party service. To fully stop this behavior, existing "
+"Gravatar image URLs must be deleted."
+msgstr ""
+"ClickNBalance 不再使用 Gravatar，因為它可能將雜湊過的電子郵件地址洩漏給第三方服務。若要完全停止此行為，必須刪除既有的 "
+"Gravatar 圖片網址。"
 
 #: frappe/website/doctype/web_page/web_page.js:97
-msgid "Frappe page builder using components"
-msgstr "使用元件的 Frappe 頁面建置器"
+msgid "Page builder using components"
+msgstr ""
 
 #: frappe/email/doctype/email_account/email_account_list.js:448
-msgid "Frappe wasn't allowed to read and send your email. Sign in again and allow access to your mail."
+msgid ""
+"ClickNBalance wasn't allowed to read and send your email. Sign in again and "
+"allow access to your mail."
 msgstr ""
 
 #: frappe/public/js/frappe/file_uploader/ImageCropper.vue:112
@@ -18419,8 +18379,10 @@ msgstr "不允許訪客為 {0} doctype 上傳檔案"
 
 #. Description of the 'Policy' (Data) field in DocType 'Security Settings'
 #: frappe/core/doctype/security_settings/security_settings.json:41
-msgid "Guidelines and policies on vulnerability reporting. Defaults to `https://frappe.io/security`"
-msgstr "有關漏洞通報的準則與政策。預設為 `https://frappe.io/security`"
+msgid ""
+"Guidelines and policies on vulnerability reporting. Defaults to the security "
+"policy of ClickNBalance"
+msgstr ""
 
 #. Option for the 'Method' (Select) field in DocType 'Recorder'
 #: frappe/core/doctype/recorder/recorder.json:106
@@ -19465,11 +19427,6 @@ msgstr "若停用，此角色將自所有使用者移除。"
 msgid "If enabled,  user can login from any IP Address using Two Factor Auth, this can also be set for all users in System Settings"
 msgstr "若啟用，使用者可使用雙重驗證從任何 IP 位址登入，此設定亦可在系統設定中對所有使用者套用"
 
-#. Description of the 'Is standard' (Check) field in DocType 'Web Form'
-#: frappe/website/doctype/web_form/web_form.json:107
-msgid "If enabled, Frappe exports the form to the module folder."
-msgstr ""
-
 #. Description of the 'Anonymous responses' (Check) field in DocType 'Web Form'
 #: frappe/website/doctype/web_form/web_form.json:393
 msgid "If enabled, all responses on the web form will be submitted anonymously"
@@ -19589,8 +19546,8 @@ msgid "If the user has any role checked, then the user becomes a \"System User\"
 msgstr "若使用者勾選了任何角色，該使用者即成為「系統使用者」。「系統使用者」可存取桌面"
 
 #: frappe/core/page/permission_manager/permission_manager_help.html:105
-msgid "If these instructions where not helpful, please add in your suggestions on GitHub Issues."
-msgstr "若這些說明沒有幫助，請在 GitHub Issues 上提出您的建議。"
+msgid "If these instructions were not helpful, write to support@inovixlabs.com."
+msgstr ""
 
 #. Success message of the request-data Web Form
 #: frappe/website/web_form/request_data/request_data.json:37
@@ -26376,12 +26333,12 @@ msgstr ""
 #. Description of the 'Allowed Public Client Origins' (Small Text) field in
 #. DocType 'OAuth Settings'
 #: frappe/integrations/doctype/oauth_settings/oauth_settings.json:136
-msgid "New line separated list of allowed public client URLs (eg <code>https://frappe.io</code>), or <code>*</code> to accept all.\n"
+msgid ""
+"New line separated list of allowed public client URLs (eg "
+"<code>https://example.com</code>), or <code>*</code> to accept all.\n"
 "<br>\n"
 "Public clients are restricted by default."
-msgstr "以換行分隔的允許公開用戶端網址清單（例如 <code>https://frappe.io</code>），或以 <code>*</code> 接受全部。\n"
-"<br>\n"
-"公開用戶端預設受限。"
+msgstr ""
 
 #. Description of the 'Scopes Supported' (Small Text) field in DocType 'OAuth
 #. Settings'
@@ -28567,8 +28524,17 @@ msgstr ""
 
 #. Description of a DocType
 #: frappe/desk/doctype/dock/dock.json:5
-msgid "One layer of one app's dock. Three of them share this table, told apart by `app`, `user` and `standard`: the app's own dock, which an app ships as an exported document and a developer authors; the site's arrangement of it, curated by a Workspace Manager and applying to everyone; and one person's own, applied last and winning. A dock belongs to an app, so arranging ERPNext's rail does not touch frappe's -- and a layer is addressed by app plus user rather than by user alone. Same shape at all three, because the rows are identical and the parent is what says whose they are; see `Custom Sidebar`, which layers a sidebar the same way in a table of its own."
-msgstr "某個應用程式 Dock 的其中一層。三層共用此資料表，以 `app`、`user` 與 `standard` 區分：應用程式自己的 Dock，由應用程式以匯出單據的形式隨附、並由開發者撰寫；站台對它的安排，由工作區管理員維護並適用於所有人；以及個人自己的安排，最後套用且優先生效。Dock 隸屬於應用程式，因此安排 ERPNext 的導覽列不會動到 frappe 的——而某一層是以應用程式加使用者定址，而非僅以使用者定址。三層形狀相同，因為各列相同，是由上層決定它們歸屬於誰；另請參閱 `Custom Sidebar`，它以自己的資料表用相同方式分層側邊欄。"
+msgid ""
+"One layer of one app's dock. Three of them share this table, told apart by "
+"`app`, `user` and `standard`: the app's own dock, which an app ships as an "
+"exported document and a developer authors; the site's arrangement of it, "
+"curated by a Workspace Manager and applying to everyone; and one person's "
+"own, applied last and winning. A dock belongs to an app, so arranging the "
+"rail of one app does not touch another's -- and a layer is addressed by app "
+"plus user rather than by user alone. Same shape at all three, because the "
+"rows are identical and the parent is what says whose they are; see `Custom "
+"Sidebar`, which layers a sidebar the same way in a table of its own."
+msgstr ""
 
 #: frappe/core/page/component_explorer/component_explorer.js:346
 msgid "One line: extra values show as +N"
@@ -28726,7 +28692,9 @@ msgid "Only meaningful on a `Custom Sidebar`, where a row is either a reference 
 msgstr "僅對 `Custom Sidebar` 有意義，其中一列不是對基礎項目的參照，就是站台或使用者新增的項目。"
 
 #: frappe/email/doctype/email_account/email_account_list.js:455
-msgid "Only members of this site's Frappe Cloud team can connect a mailbox. Log in to Frappe Cloud in this browser, then try again."
+msgid ""
+"This way of connecting a mailbox is not available. Set the mailbox up "
+"manually."
 msgstr ""
 
 #: frappe/contacts/doctype/contact/contact.py:184
@@ -30654,7 +30622,9 @@ msgstr "請調整篩選條件以納入部分資料"
 
 #: frappe/email/doctype/email_account/email_account_list.js:364
 #: ui/src/components/EmailAccounts/GmailConnect.vue:242
-msgid "Please allow Frappe to access Gmail for our team (one-time, about 2 minutes):"
+msgid ""
+"Please allow ClickNBalance to access Gmail for our team (one-time, about 2 "
+"minutes):"
 msgstr ""
 
 #: frappe/core/doctype/user/user.py:1397
@@ -31106,8 +31076,8 @@ msgid "Please use following links to download file backup."
 msgstr "請使用以下連結下載檔案備份。"
 
 #: frappe/utils/password.py:301
-msgid "Please visit https://frappecloud.com/docs/sites/migrate-an-existing-site#encryption-key for more information."
-msgstr "如需更多資訊，請造訪 https://frappecloud.com/docs/sites/migrate-an-existing-site#encryption-key。"
+msgid "For help, write to support@inovixlabs.com."
+msgstr ""
 
 #: frappe/desk/doctype/workspace/workspace.js:25
 #, python-brace-format
@@ -32661,10 +32631,6 @@ msgstr ""
 #: frappe/desk/doctype/note/note.js:10
 msgid "Read mode"
 msgstr "讀取模式"
-
-#: frappe/utils/safe_exec.py:119
-msgid "Read the documentation to know more"
-msgstr "閱讀說明文件以了解更多"
 
 #: frappe/public/js/frappe/new_navigation_nudge.js:56
 msgid "Read the migration guide"
@@ -40103,8 +40069,8 @@ msgstr "輔幣。例如「分」"
 #. Description of the 'Subdomain' (Small Text) field in DocType 'Website
 #. Settings'
 #: frappe/website/doctype/website_settings/website_settings.json:241
-msgid "Sub-domain provided by erpnext.com"
-msgstr "由 erpnext.com 提供的子網域"
+msgid "Sub-domain of this site"
+msgstr ""
 
 #. Label of the subdomain (Small Text) field in DocType 'Website Settings'
 #: frappe/website/doctype/website_settings/website_settings.json:244
@@ -40218,10 +40184,6 @@ msgstr "匯入後送出"
 #, python-brace-format
 msgid "Submit a {0} to finish this step."
 msgstr ""
-
-#: frappe/core/page/permission_manager/permission_manager_help.html:106
-msgid "Submit an Issue"
-msgstr "提交問題"
 
 #: frappe/website/doctype/web_form/templates/web_form.html:176
 msgctxt "Button in web form"
@@ -44960,10 +44922,6 @@ msgstr "更新翻譯"
 msgid "Update Value"
 msgstr "更新值"
 
-#: frappe/utils/change_log.py:418
-msgid "Update from Frappe Cloud"
-msgstr "從 Frappe Cloud 更新"
-
 #: frappe/public/js/frappe/list/bulk_operations.js:413
 #, python-brace-format
 msgid "Update {0} records"
@@ -45860,8 +45818,8 @@ msgstr ""
 #. Label of the validate_frappe_mail_settings (Button) field in DocType 'Email
 #. Account'
 #: frappe/email/doctype/email_account/email_account.json:678
-msgid "Validate Frappe Mail Settings"
-msgstr "驗證 Frappe Mail 設定"
+msgid "Validate Mail API Settings"
+msgstr "驗證 Mail API 設定"
 
 #. Label of the validate_ssl_certificate (Check) field in DocType 'Email
 #. Account'
@@ -46415,10 +46373,6 @@ msgstr "造訪"
 msgid "Visit Desktop"
 msgstr "造訪桌面"
 
-#: frappe/public/js/frappe/ui/toolbar/about.js:56
-msgid "Visit Frappe Support Portal"
-msgstr "造訪 Frappe 支援入口"
-
 #: frappe/website/doctype/website_route_meta/website_route_meta.js:7
 msgid "Visit Web Page"
 msgstr "造訪網頁"
@@ -46909,8 +46863,10 @@ msgstr "網站造訪"
 
 #. Description of the 'Contact' (Table) field in DocType 'Security Settings'
 #: frappe/core/doctype/security_settings/security_settings.json:27
-msgid "Website, email or phone where vulnerabilities can be reported. Defaults to `https://security.frappe.io`"
-msgstr "可通報漏洞的網站、電子郵件或電話。預設為 `https://security.frappe.io`"
+msgid ""
+"Website, email or phone where vulnerabilities can be reported. Defaults to "
+"support@inovixlabs.com"
+msgstr ""
 
 #. Option for the 'SocketIO Transport Mode' (Select) field in DocType 'System
 #. Health Report'
@@ -48599,12 +48555,12 @@ msgid "Your CSV file is being generated and will appear in the Attachments secti
 msgstr "您的 CSV 檔案正在產生中，就緒後將出現在「附件」區段。此外，當檔案可供下載時您將收到通知。"
 
 #: frappe/email/doctype/email_account/email_account_list.js:418
-msgid "Your Google Workspace admin hasn't allowed Frappe yet."
+msgid "Your Google Workspace admin hasn't allowed ClickNBalance yet."
 msgstr ""
 
 #: frappe/email/doctype/email_account/email_account_list.js:336
 #: ui/src/components/EmailAccounts/GmailConnect.vue:60
-msgid "Your Google Workspace admin must allow Frappe first"
+msgid "Your Google Workspace admin must allow ClickNBalance first"
 msgstr ""
 
 #: frappe/public/js/frappe/list/list_filter/list_filter_menu.js:49
@@ -48613,7 +48569,7 @@ msgid "Your Layouts"
 msgstr "您的版面配置"
 
 #: frappe/email/doctype/email_account/email_account_list.js:402
-msgid "Your Microsoft 365 admin must approve Frappe first."
+msgid "Your Microsoft 365 admin must approve ClickNBalance first."
 msgstr ""
 
 #: frappe/templates/includes/comments/comments.html:21
@@ -48635,7 +48591,7 @@ msgid "Your account has been deleted"
 msgstr "您的帳號已刪除"
 
 #: frappe/email/doctype/email_account/email_account_list.js:439
-msgid "Your admin must approve Frappe first."
+msgid "Your admin must approve ClickNBalance first."
 msgstr ""
 
 #: frappe/desk/form/assign_to.py:313
@@ -49160,11 +49116,7 @@ msgstr "找到"
 #. Label of the frappectl_section (Section Break) field in DocType 'System
 #. Settings'
 #: frappe/core/doctype/system_settings/system_settings.json:901
-msgid "frappectl"
-msgstr ""
-
-#: frappe/core/doctype/system_settings/system_settings.js:119
-msgid "frappectl is a command-line client for Frappe sites, built for people and AI agents."
+msgid "Other Programs"
 msgstr ""
 
 #. Option for the 'Indicator Color' (Select) field in DocType 'Custom
@@ -51463,11 +51415,6 @@ msgstr "{0} 應建立索引，因為它在儀表板連線中被參照"
 msgid "{0} should not be same as {1}"
 msgstr "{0} 不應與 {1} 相同"
 
-#: frappe/integrations/frappe_providers/email_oauth.py:132
-#, python-brace-format
-msgid "{0} sign-in is only available on Frappe Cloud"
-msgstr ""
-
 #: frappe/integrations/frappe_providers/email_oauth.py:162
 #, python-brace-format
 msgid "{0} sign-in isn't available right now"
@@ -51761,8 +51708,8 @@ msgstr "{0}。"
 
 #: frappe/core/doctype/page/page.py:110
 #, python-brace-format
-msgid "{0}.js will no longer run. A Frappe UI page is drawn by its island."
-msgstr "{0}.js 將不再執行。Frappe UI 頁面是由其島嶼繪製。"
+msgid "{0}.js will no longer run. An island page is drawn by its island."
+msgstr ""
 
 #: frappe/utils/print_format.py:334 frappe/utils/print_format.py:372
 #, python-brace-format

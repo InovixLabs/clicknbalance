@@ -3,15 +3,15 @@ import os
 from . import __version__ as app_version
 
 app_name = "frappe"
-app_title = "Frappe Framework"
-app_publisher = "Frappe Technologies"
+app_title = "ClickNBalance Core"
+app_publisher = "InovixLabs"
 app_description = "Full stack web framework with Python, Javascript, MariaDB, Redis, Node"
 app_license = "MIT"
-app_logo_url = "/assets/frappe/images/frappe-framework-logo.svg"
+app_logo_url = "/assets/frappe/images/clicknbalance-icon.svg"
 develop_version = "17.x.x-develop"
 app_home = "/desk/build"
 
-app_email = "developers@frappe.io"
+app_email = "support@inovixlabs.com"
 
 before_install = "frappe.utils.install.before_install"
 after_install = [
@@ -40,7 +40,6 @@ page_js = {"setup-wizard": "public/js/frappe/setup_wizard.js"}
 # website
 app_include_js = [
 	"libs.bundle.js",
-	"billing.bundle.js",
 	"desk.bundle.js",
 	"list.bundle.js",
 	"form.bundle.js",
@@ -322,7 +321,6 @@ scheduler_events = {
 			"frappe.deferred_insert.save_to_db",
 			"frappe.automation.doctype.reminder.reminder.send_reminders",
 			"frappe.model.utils.link_count.update_link_count",
-			"frappe.utils.telemetry.pulse.client.send_queued_events",
 		],
 		# 10 minutes
 		"0/10 * * * *": [
@@ -345,7 +343,6 @@ scheduler_events = {
 	],
 	"hourly": [
 		"frappe.automation_engine.scheduler.process_date_based",
-		"frappe.integrations.frappe_providers.trial_feedback.retry_pending_feedback",
 	],
 	# Maintenance queue happen roughly once an hour but don't align with wall-clock time of *:00
 	# Use these for when you don't care about when the job runs but just need some guarantee for
@@ -382,7 +379,6 @@ scheduler_events = {
 	],
 	"weekly_long": [
 		"frappe.desk.form.document_follow.send_weekly_updates",
-		"frappe.utils.change_log.check_for_update",
 	],
 	"monthly": [
 		"frappe.email.doctype.auto_email_report.auto_email_report.send_monthly",
@@ -602,6 +598,7 @@ after_job = [
 ]
 
 extend_bootinfo = [
+	"frappe.branding.add_to_boot",
 	"frappe.utils.telemetry.add_bootinfo",
 	"frappe.core.doctype.user_permission.user_permission.send_user_permissions",
 	"frappe.flow.boot.boot_session",
@@ -624,12 +621,6 @@ standard_help_items = [
 		"item_label": "System Health",
 		"item_type": "Route",
 		"route": "/desk/system-health-report",
-		"is_standard": 1,
-	},
-	{
-		"item_label": "Frappe Support",
-		"item_type": "Route",
-		"route": "https://frappe.io/support",
 		"is_standard": 1,
 	},
 ]
@@ -669,7 +660,6 @@ persistent_cache_keys = [
 	"rl:*",
 	"concurrency:*",
 	"2fa_used_totp:*",
-	"pulse-client:*",
 ]
 
 user_invitation = {

@@ -103,7 +103,7 @@ frappe.pages["component-explorer"].on_page_load = function (wrapper) {
 									label: "Acme Industries",
 									value: "CUST-0001",
 									description: "CUST-0001, Mumbai",
-									image: "/assets/frappe/images/frappe-framework-logo.svg",
+									image: "/assets/frappe/images/clicknbalance-icon.svg",
 									badge: { label: "Commercial", theme: "green" },
 								},
 								{
@@ -222,8 +222,8 @@ frappe.pages["component-explorer"].on_page_load = function (wrapper) {
 						{
 							placeholder: __("Long values"),
 							filters: [
-								"Company: Frappe Technologies Private Limited (Mumbai Head Office and Regional Branches)",
-								"Cost Center: Main - Frappe Technologies Private Limited - Mumbai - FT",
+								"Company: Example Trading Limited (Mumbai Head Office and Regional Branches)",
+								"Cost Center: Main - Example Trading Limited - Mumbai - ET",
 							],
 							options: ["Acme Industries", "Pacific Traders"],
 						},
@@ -241,8 +241,8 @@ frappe.pages["component-explorer"].on_page_load = function (wrapper) {
 						{
 							placeholder: __("Select company"),
 							hide_search: true,
-							value: "Frappe Technologies",
-							options: ["Frappe Technologies", "Frappe Cloud LLC", "Frappe UK Ltd"],
+							value: "Example Trading",
+							options: ["Example Trading", "Example Retail LLC", "Example UK Ltd"],
 						},
 					],
 				},
@@ -412,7 +412,7 @@ frappe.pages["component-explorer"].on_page_load = function (wrapper) {
 										},
 										{
 											label: "Documentation",
-											href: "https://docs.frappe.io/framework",
+											href: "https://example.com/docs",
 											target: "_blank",
 											icon_right: "external-link",
 										},
@@ -576,7 +576,7 @@ frappe.pages["component-explorer"].on_page_load = function (wrapper) {
 								{
 									label: "Documentation",
 									icon: "book-open",
-									href: "https://docs.frappe.io",
+									href: "https://example.com/docs",
 								},
 							],
 						},
@@ -2023,7 +2023,7 @@ frappe.pages["component-explorer"].on_page_load = function (wrapper) {
 					title: __("Multiple actions (create button + docs link)"),
 					items: [
 						{
-							__code: 'frappe.ui.empty_state({\n  icon: "package",\n  title: "No items yet",\n  description: "Add an item, or read how stock works.",\n  actions: [\n    { label: "New Item", variant: "solid", icon: "plus", onclick: () => new_item() },\n    { label: "Documentation", href: "https://docs.erpnext.com/", icon: "external-link" },\n  ],\n})',
+							__code: 'frappe.ui.empty_state({\n  icon: "package",\n  title: "No items yet",\n  description: "Add an item, or read how stock works.",\n  actions: [\n    { label: "New Item", variant: "solid", icon: "plus", onclick: () => new_item() },\n    { label: "Documentation", href: "https://example.com/docs/", icon: "external-link" },\n  ],\n})',
 							icon: "package",
 							title: "No items yet",
 							description: "Add an item, or read how stock works.",
@@ -2036,7 +2036,7 @@ frappe.pages["component-explorer"].on_page_load = function (wrapper) {
 								},
 								{
 									label: "Documentation",
-									href: "https://docs.frappe.io/",
+									href: "https://example.com/docs/",
 									icon: "external-link",
 								},
 							],

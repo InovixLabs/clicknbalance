@@ -4,7 +4,6 @@
  "creation": "2014-09-01 14:08:48.624556",
  "doctype": "DocType",
  "document_type": "Document",
- "documentation": "https://docs.frappe.io/framework/user/en/web-form",
  "engine": "InnoDB",
  "field_order": [
   "form_builder_tab",
@@ -230,7 +229,7 @@
    "label": "Max attachment size"
   },
   {
-   "description": "For help see <a href=\"https://frappeframework.com/docs/user/en/guides/portal-development/web-forms\" target=\"_blank\" rel=\"noopener noreferrer\">Client Script API and Examples</a>",
+   "description": "JavaScript for this form only.",
    "fieldname": "client_script",
    "fieldtype": "Code",
    "label": "Client script",
@@ -270,7 +269,7 @@
    "max_height": "140px"
   },
   {
-   "description": "For help see <a href=\"https://docs.frappe.io/framework/user/en/web-form/customization#custom-css\" target=\"_blank\" rel=\"noopener noreferrer\">Web Form Custom CSS</a>",
+   "description": "CSS for this form only.",
    "fieldname": "custom_css",
    "fieldtype": "Code",
    "label": "Custom CSS",

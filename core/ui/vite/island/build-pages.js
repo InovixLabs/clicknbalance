@@ -43,7 +43,7 @@ if (!Object.keys(entries).length) {
 	const paths = benchPaths(benchRoot, "frappe", PAGE_ISLAND_SUBDIR);
 	await writeIslandAssets(paths, {});
 	fs.rmSync(paths.distDir, { recursive: true, force: true });
-	console.log("[island] no Frappe UI pages on this bench");
+	console.log("[island] no island pages on this bench");
 	process.exit(0);
 }
 

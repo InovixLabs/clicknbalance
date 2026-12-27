@@ -1,4 +1,4 @@
-// Copyright (c) 2026, ClickNBalance and contributors
+// Copyright (c) 2026, InovixLabs
 // For license information, please see license.txt
 
 const METHOD = "erpnext.accounts.doctype.journal_posting_tool.journal_posting_tool";

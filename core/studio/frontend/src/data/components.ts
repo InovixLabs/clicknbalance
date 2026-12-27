@@ -1165,7 +1165,7 @@ function getComponentGroups(list: FrappeUIComponent[]) {
 
 	const groups = [
 		{ label: "Core", components: list.filter((c) => !inFrappe(c) && !inFramework(c)) },
-		{ label: "Frappe UI", components: list.filter(inFrappe) },
+		{ label: "Standard", components: list.filter(inFrappe) },
 		{ label: "Framework UI", components: list.filter(inFramework) },
 	]
 	return groups.filter((group) => group.components.length)

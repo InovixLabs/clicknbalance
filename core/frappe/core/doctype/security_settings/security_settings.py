@@ -7,9 +7,11 @@ from zoneinfo import ZoneInfo
 import frappe
 import frappe.utils
 from frappe import _
+from frappe.branding import SUPPORT_EMAIL
 from frappe.model.document import Document
 from frappe.utils import (
 	get_system_timezone,
+	get_url,
 	now_datetime,
 	validate_email_address,
 	validate_phone_number,
@@ -56,13 +58,13 @@ class SecuritySettings(Document):
 
 	@property
 	def public_policy_section(self):
-		value = self.public_policy or "https://frappe.io/security"
+		value = self.public_policy or get_url("/security-policy")
 		return f"# Read our security policy before reporting an issue\nPolicy: {value}"
 
 	@property
 	def public_contacts_section(self):
 		contacts = [self.with_protocol(c.contact, c.type) for c in self.public_contacts] or [
-			"https://security.frappe.io"
+			f"mailto:{SUPPORT_EMAIL}"
 		]
 		value = "\n".join(f"Contact: {c}" for c in contacts)
 		return f"# Our security address\n{value}"

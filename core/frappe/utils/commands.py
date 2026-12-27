@@ -1,19 +1,3 @@
-import functools
-
-
-@functools.lru_cache(maxsize=1024)
-def get_first_party_apps():
-	"""Get list of all apps under orgs: frappe. erpnext from GitHub"""
-	import requests
-
-	apps = []
-	for org in ["frappe", "erpnext"]:
-		req = requests.get(f"https://api.github.com/users/{org}/repos", {"type": "sources", "per_page": 200})
-		if req.ok:
-			apps.extend([x["name"] for x in req.json()])
-	return apps
-
-
 def render_table(data):
 	from terminaltables import AsciiTable
 

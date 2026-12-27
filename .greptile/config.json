@@ -2,11 +2,6 @@
     "disabledLabels": [
         "conflicts"
     ],
-    "context": {
-        "repos": [
-            "frappe/frappe"
-        ]
-    },
     "rules": [
         {
             "id": "tests-only-when-warranted",

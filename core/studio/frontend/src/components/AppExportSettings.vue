@@ -1,11 +1,11 @@
 <template>
 	<div class="flex flex-col gap-3">
-		<SettingItem label="Enable App Export" description="Export app changes to an existing Frappe App">
+		<SettingItem label="Enable App Export" description="Export app changes to an existing app">
 			<Switch size="sm" v-model="enableExport" />
 		</SettingItem>
 		<SettingItem
 			v-if="enableExport"
-			label="Frappe App"
+			label="App"
 			:description="`Exported to ${targetApp || 'frappe_app'}/studio/${scrub(appName)}`"
 		>
 			<FormControl type="combobox" placeholder="Select App" v-model="targetApp" :options="targetAppOptions" />

@@ -1,4 +1,4 @@
-# Copyright (c) 2026, Inovix Labs and Contributors
+# Copyright (c) 2026, InovixLabs
 # See license.txt
 
 from unittest.mock import patch

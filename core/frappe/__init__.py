@@ -1,14 +1,11 @@
 # Copyright (c) 2022, Frappe Technologies Pvt. Ltd. and Contributors
 # License: MIT. See LICENSE
 """
-Frappe - Low Code Open Source Framework in Python and JS
+The framework ClickNBalance is built on: a full stack web framework in Python
+and JavaScript with MariaDB as the database.
 
-Frappe, pronounced fra-pay, is a full stack, batteries-included, web
-framework written in Python and Javascript with MariaDB as the database.
-It is the framework which powers ERPNext. It is pretty generic and can
-be used to build database driven apps.
-
-Read the documentation: https://frappeframework.com/docs
+It is maintained by InovixLabs and began as the Frappe Framework, see
+CHANGES.md at the top of the repository. The package keeps the name `frappe`.
 """
 
 import functools
@@ -143,7 +140,7 @@ def __getattr__(name: str):
 
 
 __version__ = "17.0.0-dev"
-__title__ = "Frappe Framework"
+__title__ = "ClickNBalance Core"
 
 if TYPE_CHECKING:  # pragma: no cover
 	from logging import Logger

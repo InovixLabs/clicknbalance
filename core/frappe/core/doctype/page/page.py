@@ -99,7 +99,7 @@ class Page(Document):
 
 		if self.standard != "Yes":
 			frappe.throw(
-				_("A Frappe UI page has to be Standard. Its Vue source lives in the app's page folder.")
+				_("An island page has to be Standard. Its Vue source lives in the app's page folder.")
 			)
 
 		# The page script stops running the moment the type changes, so a page
@@ -107,7 +107,7 @@ class Page(Document):
 		page_name = frappe.scrub(self.name)
 		if not self.is_new() and os.path.exists(os.path.join(self.get_folder_path(), f"{page_name}.js")):
 			frappe.msgprint(
-				_("{0}.js will no longer run. A Frappe UI page is drawn by its island.").format(
+				_("{0}.js will no longer run. An island page is drawn by its island.").format(
 					f"{page_name}.js"
 				),
 				indicator="orange",

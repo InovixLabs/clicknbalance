@@ -880,7 +880,6 @@ jobs:
 
 patches_template = """[pre_model_sync]
 # Patches added in this section will be executed before doctypes are migrated
-# Read docs to understand patches: https://docs.frappe.io/framework/user/en/database-migrations
 
 [post_model_sync]
 # Patches added in this section will be executed after doctypes are migrated
@@ -975,7 +974,7 @@ concurrency:
 
 jobs:
   linter:
-    name: 'Frappe Linter'
+    name: 'Linter'
     runs-on: ubuntu-latest
     if: github.event_name == 'pull_request'
 
@@ -987,13 +986,10 @@ jobs:
           cache: pip
       - uses: pre-commit/action@v3.0.0
 
-      - name: Download Semgrep rules
-        run: git clone --depth 1 https://github.com/frappe/semgrep-rules.git frappe-semgrep-rules
-
       - name: Run Semgrep rules
         run: |
           pip install semgrep
-          semgrep ci --config ./frappe-semgrep-rules/rules --config r/python.lang.correctness
+          semgrep ci --config r/python.lang.correctness
 
   deps-vulnerable-check:
     name: 'Vulnerable Dependency Check'
@@ -1029,7 +1025,7 @@ readme_template = """### {app_title}
 
 ### Installation
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+You can install this app using the bench CLI:
 
 ```bash
 cd $PATH_TO_YOUR_BENCH
@@ -1063,6 +1059,6 @@ readme_ci_section = """### CI
 This app can use GitHub Actions for CI. The following workflows are configured:
 
 - CI: Installs this app and runs unit tests on every push to `develop` branch.
-- Linters: Runs [Frappe Semgrep Rules](https://github.com/frappe/semgrep-rules) and [pip-audit](https://pypi.org/project/pip-audit/) on every pull request.
+- Linters: Runs Semgrep and [pip-audit](https://pypi.org/project/pip-audit/) on every pull request.
 
 """

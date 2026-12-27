@@ -114,7 +114,7 @@ function handleSave() {
 const createStudioApp = () => {
 	const { app_title, route, app_name } = activeApp.value
 	if (enableExport.value && !targetApp.value) {
-		error.value = "Select a Frappe App to export to, or disable app export."
+		error.value = "Select an app to export to, or disable app export."
 		return
 	}
 	studioApps.insert.submit(

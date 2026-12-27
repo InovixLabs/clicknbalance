@@ -11,6 +11,7 @@ from poplib import error_proto
 
 import frappe
 from frappe import _, are_emails_muted, safe_encode
+from frappe.branding import PRODUCT
 from frappe.core.api.file import get_max_file_size
 from frappe.desk.doctype.notification_log.notification_log import enqueue_create_notification
 from frappe.desk.form import assign_to
@@ -371,10 +372,6 @@ class EmailAccount(Document):
 			enable_outgoing=self.enable_outgoing,
 			used_oauth=self.auth_method == "OAuth",
 		)
-		if (before := self.get_doc_before_save()) and before.connected_app != self.connected_app:
-			from frappe.integrations.frappe_providers.email_oauth import delete_relay_app
-
-			delete_relay_app(before.connected_app)
 
 	def clear_cache(self):
 		super().clear_cache()
@@ -604,7 +601,7 @@ class EmailAccount(Document):
 				"conf_names": ("always_use_account_name_as_sender_name",),
 				"default": 0,
 			},
-			"name": {"conf_names": ("email_sender_name",), "default": "Frappe"},
+			"name": {"conf_names": ("email_sender_name",), "default": PRODUCT},
 			"auth_method": {"conf_names": ("auth_method"), "default": "Basic"},
 			"from_site_config": {"default": True},
 			"no_smtp_authentication": {
@@ -669,7 +666,7 @@ class EmailAccount(Document):
 				_("Please Authorize OAuth for Email Account {0}").format(
 					frappe.bold(self.email_account_name)
 				),
-				title=_("Frappe Mail OAuth Error"),
+				title=_("Mail API OAuth Error"),
 			)
 		else:
 			return FrappeMail(
@@ -896,13 +893,6 @@ class EmailAccount(Document):
 		).run()
 
 		remove_user_email_inbox(email_account=self.name)
-
-	def after_delete(self):
-		"""Frappe Cloud's mailbox connect makes one Connected App per mailbox; without the mailbox,
-		its refresh token would stay usable through Central."""
-		from frappe.integrations.frappe_providers.email_oauth import delete_relay_app
-
-		delete_relay_app(self.connected_app)
 
 	def after_rename(self, old, new, merge=False):
 		frappe.db.set_value("Email Account", new, "email_account_name", new)

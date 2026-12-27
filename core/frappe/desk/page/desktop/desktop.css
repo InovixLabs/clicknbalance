@@ -85,18 +85,6 @@ body.has-mobile-nav.desktop-page .desktop-navbar-title {
 body.desktop-page #brand-logo {
   width: auto;
 }
-body.desktop-page .desktop-cloud-settings {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-md);
-  color: var(--ink-gray-7);
-}
-body.desktop-page .desktop-cloud-settings:hover {
-  background: var(--surface-gray-2);
-}
 body.desktop-page .desktop-container {
   display: flex;
   align-items: center;

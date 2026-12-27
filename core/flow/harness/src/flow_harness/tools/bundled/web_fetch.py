@@ -15,7 +15,7 @@ MAX_REDIRECTS = 5
 TIMEOUT = 30.0
 # a page with scripts and less text than this was most likely drawn in the browser
 MIN_TEXT_CHARS = 200
-USER_AGENT = "Mozilla/5.0 (compatible; Frappe Flow)"
+USER_AGENT = "Mozilla/5.0 (compatible; Flow)"
 TEXT_TYPES = frozenset({"application/json", "application/xml", "application/javascript"})
 HTML_TYPES = frozenset({"text/html", "application/xhtml+xml"})
 DROP_TAGS = ["head", "script", "style", "noscript", "template", "svg", "iframe", "nav", "footer"]

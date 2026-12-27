@@ -1,4 +1,4 @@
-// Copyright (c) 2026, ClickNBalance and contributors
+// Copyright (c) 2026, InovixLabs
 // For license information, please see license.txt
 
 frappe.query_reports["Change History"] = {

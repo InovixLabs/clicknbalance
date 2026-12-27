@@ -321,9 +321,7 @@ def decrypt(txt, encryption_key=None, key: str | None = None):
 				"If you have recently restored the site, you may need to copy the site_config.json containing the original encryption key."
 			)
 			+ "<br><br>"
-			+ _(
-				"Please visit https://frappecloud.com/docs/sites/migrate-an-existing-site#encryption-key for more information."
-			),
+			+ _("For help, write to support@inovixlabs.com."),
 		)
 
 

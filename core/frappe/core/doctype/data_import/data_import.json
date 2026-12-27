@@ -4,7 +4,6 @@
  "autoname": "{reference_doctype} Import-.#####",
  "creation": "2019-08-04 14:16:08.318714",
  "doctype": "DocType",
- "documentation": "https://docs.frappe.io/erpnext/user/manual/en/data-import",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [

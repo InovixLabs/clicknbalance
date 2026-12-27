@@ -4,6 +4,7 @@
 // ../../island/decisions/0013-framework-builds-page-islands.md.
 
 import { spawnSync } from "node:child_process";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -58,7 +59,8 @@ export function installToolchain(root = TOOLCHAIN_ROOT) {
  * @param {string[]} dirs  the folders the island sources sit in
  */
 export function toolchainResolver(dirs) {
-	const roots = dirs.map((dir) => dir + path.sep);
+	// an app can be a link in `apps`, and vite reports importers by their real path
+	const roots = dirs.flatMap((dir) => [dir, realpath(dir)]).map((dir) => dir + path.sep);
 	let toolchainImporter;
 
 	return {
@@ -72,4 +74,8 @@ export function toolchainResolver(dirs) {
 			return this.resolve(source, toolchainImporter, { skipSelf: true });
 		},
 	};
+}
+
+function realpath(dir) {
+	return fs.existsSync(dir) ? fs.realpathSync(dir) : dir;
 }

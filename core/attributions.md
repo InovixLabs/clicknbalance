@@ -1,6 +1,15 @@
 ## 3rd-Party Software Report
 
-The following 3rd-party software packages may be used by or distributed with <https://github.com/frappe/frappe>.
+The following 3rd-party software packages may be used by or distributed with ClickNBalance Core, which is itself based on
+the Frappe Framework, <https://github.com/frappe/frappe>, MIT License, (c) Frappe Technologies Pvt. Ltd. (see [LICENSE](LICENSE)).
+
+### In `libraries/`
+
+- frappe-ui 1.0.2 - MIT License, (c) Frappe Technologies Pvt. Ltd., <https://github.com/frappe/frappe-ui>
+- PyPika 0.51.1, with changes by Frappe - Apache License 2.0, (c) Kayak Germany, GmbH, <https://github.com/kayak/pypika>
+- gunicorn 23.0.0, with changes by Frappe - MIT License, (c) Benoit Chesneau and Paul J. Davis, <https://gunicorn.org>
+
+### Others
 
 - Bootstrap: MIT License, (c) Twitter Inc, <https://getbootstrap.com>
 - JQuery: MIT License, (c) JQuery Foundation, <http://jquery.org/license>

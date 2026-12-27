@@ -1,4 +1,5 @@
-exclude: 'node_modules|.git'
+# core/ has a configuration of its own: run pre-commit there for changes to the framework
+exclude: 'node_modules|.git|^core/'
 default_stages: [pre-commit]
 fail_fast: false
 

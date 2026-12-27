@@ -1,4 +1,4 @@
-# Copyright (c) 2026, Inovix Labs and contributors
+# Copyright (c) 2026, InovixLabs
 # For license information, please see license.txt
 
 from contextlib import contextmanager

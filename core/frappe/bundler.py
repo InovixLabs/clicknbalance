@@ -206,7 +206,7 @@ def build_page_islands(built_apps: list[str] | None = None):
 	if frappe.commands.popen(command, cwd=frappe.get_app_source_path("frappe"), env=get_node_env()):
 		click.secho(
 			f"The page-island build failed ({command}). "
-			"Every Frappe UI page shows its unbuilt state until this passes.",
+			"Every island page shows its unbuilt state until this passes.",
 			fg="red",
 		)
 

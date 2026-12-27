@@ -209,7 +209,7 @@ export const COMPONENT_FAMILIES: FrappeUIComponents = {
 		icon: LucideFrame,
 		group: "Sidebar",
 		initialState: {
-			title: "Frappe",
+			title: "ClickNBalance",
 			menuItems: [
 				{
 					label: "Log out",

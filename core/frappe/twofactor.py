@@ -10,6 +10,7 @@ import pyotp
 import frappe
 import frappe.defaults
 from frappe import _
+from frappe.branding import PRODUCT
 from frappe.permissions import ALL_USER_ROLE
 from frappe.sessions import clear_sessions
 from frappe.utils import cint, get_user_display_id
@@ -494,7 +495,7 @@ def reset_otp_secret(user: str):
 			title=_("Enable Two Factor Auth"),
 		)
 
-	otp_issuer = settings.otp_issuer_name or "Frappe Framework"
+	otp_issuer = settings.otp_issuer_name or PRODUCT
 	user_email = frappe.get_cached_value("User", user, "email")
 
 	clear_default(user + "_otplogin")

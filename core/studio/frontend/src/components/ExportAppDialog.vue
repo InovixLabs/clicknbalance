@@ -103,7 +103,7 @@ async function confirmChange() {
 		}
 		return ask("Disable App Export", segments)
 	}
-	return ask("Change Frappe App", [
+	return ask("Change App", [
 		"The export folder moves from ",
 		{ path: exportFolder(exportedTo.value) },
 		" to ",

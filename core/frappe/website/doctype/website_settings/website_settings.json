@@ -10,7 +10,6 @@
  "creation": "2013-04-30 12:58:46",
  "doctype": "DocType",
  "document_type": "Other",
- "documentation": "https://docs.frappe.io/erpnext/user/manual/en/website-settings",
  "engine": "InnoDB",
  "field_order": [
   "home_tab",
@@ -238,7 +237,7 @@
    "label": "FavIcon"
   },
   {
-   "description": "Sub-domain provided by erpnext.com",
+   "description": "Sub-domain of this site",
    "fieldname": "subdomain",
    "fieldtype": "Small Text",
    "label": "Subdomain",
@@ -396,7 +395,7 @@
    "label": "Navbar Template"
   },
   {
-   "default": "Frappe",
+   "default": "ClickNBalance",
    "fieldname": "app_name",
    "fieldtype": "Data",
    "label": "App Name"

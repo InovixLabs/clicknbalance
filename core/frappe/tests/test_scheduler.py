@@ -52,7 +52,6 @@ class TestScheduler(IntegrationTestCase):
 		enqueued_jobs = enqueue_events()
 
 		self.assertIn("frappe.desk.notifications.clear_notifications", enqueued_jobs)
-		self.assertIn("frappe.utils.change_log.check_for_update", enqueued_jobs)
 		self.assertIn(
 			"frappe.email.doctype.auto_email_report.auto_email_report.send_monthly",
 			enqueued_jobs,
@@ -65,7 +64,7 @@ class TestScheduler(IntegrationTestCase):
 			# 1st job is in the queue (or running), don't enqueue it again
 			self.assertFalse(job.enqueue())
 
-	@patch.object(frappe.utils.frappecloud, "on_frappecloud", return_value=True)
+	@patch("frappe.utils.frappecloud.on_frappecloud", return_value=True)
 	@patch.dict(frappe.conf, {"developer_mode": 0})
 	def test_is_dormant(self, _mock):
 		last_activity = frappe.db.get_value(
@@ -75,7 +74,7 @@ class TestScheduler(IntegrationTestCase):
 		self.assertTrue(is_dormant(check_time=add_days(last_activity, 5)))
 		self.assertFalse(is_dormant(check_time=last_activity))
 
-	@patch.object(frappe.utils.frappecloud, "on_frappecloud", return_value=True)
+	@patch("frappe.utils.frappecloud.on_frappecloud", return_value=True)
 	@patch.dict(frappe.conf, {"developer_mode": 0})
 	def test_once_a_day_for_dormant(self, _mocks):
 		last_activity = frappe.db.get_value(

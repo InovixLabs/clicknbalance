@@ -574,7 +574,7 @@ test("without a model the normal page shows the setup state and no composer, and
 	assert.ok(user.setup.textContent.includes("An admin needs to connect a provider first."));
 });
 
-test("the site key's notice links the processors, adds the key's provider once accepted and says why when it can't", async (t) => {
+test("the site key's notice adds the key's provider once accepted and says why when it can't", async (t) => {
 	const SiteKeyNotice = await loadComponent("chat/setup/SiteKeyNotice.vue");
 	const saved = { ...transport.answers };
 	t.after(() => Object.assign(transport.answers, saved));
@@ -590,10 +590,6 @@ test("the site key's notice links the processors, adds the key's provider once a
 	const settle = () => new Promise((resolve) => setTimeout(resolve));
 
 	assert.ok(el.textContent.includes("third-party inference provider"));
-	assert.equal(
-		el.querySelector("a").href,
-		"https://docs.frappe.io/legal/data-protection/data-processors#proposed-ai-processors"
-	);
 	reject.click();
 	assert.deepEqual(events, ["rejected"]);
 

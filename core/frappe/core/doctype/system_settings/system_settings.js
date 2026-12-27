@@ -114,10 +114,9 @@ frappe.ui.form.on("System Settings", {
 						),
 					]
 				),
-				__("For more information, see the {0}.", [help.docs_link_html()]),
 			].join("<br>")
 		);
 
-		frm.get_field("frappectl_help").html(help.frappectl_html());
+		frm.get_field("other_programs_help").html(help.other_programs_html());
 	},
 });

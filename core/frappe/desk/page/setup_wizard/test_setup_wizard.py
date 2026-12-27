@@ -299,13 +299,6 @@ class TestPrefilledSetup(IntegrationTestCase):
 	def test_a_site_without_a_saved_region_keeps_the_wizard(self):
 		self.assertIsNone(self.args())
 
-	@IntegrationTestCase.change_settings("System Settings", country=None)
-	def test_frappe_cloud_v2_saves_no_region(self):
-		with patch.dict(
-			frappe.conf, {"pilot_endpoint": "https://pilot.example.com", "pilot_auth_token": "t"}
-		):
-			self.assertIsNotNone(self.args())
-
 	@IntegrationTestCase.change_settings(
 		"System Settings", country="India", time_zone="Asia/Kolkata", currency="INR"
 	)

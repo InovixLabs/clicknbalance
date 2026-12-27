@@ -51,13 +51,9 @@ frappe.ui.form.on("Server Script", {
 			.xcall("frappe.core.doctype.server_script.server_script.enabled", undefined, "GET")
 			.then((enabled) => {
 				if (enabled === false) {
-					let docs_link =
-						"https://frappeframework.com/docs/user/en/desk/scripting/server-script";
-					let docs = `<a href=${docs_link}>${__("Official Documentation")}</a>`;
-
 					frm.dashboard.clear_comment();
 					let msg = __("Server Scripts feature is not available on this site.") + " ";
-					msg += __("To enable server scripts, read the {0}.", [docs]);
+					msg += __("Your system administrator can turn it on in the configuration of the server.");
 					frm.dashboard.add_comment(msg, "yellow", true);
 				}
 			});
@@ -95,7 +91,7 @@ if doc.allocated_to:
 </code></pre>
 
 <h5>Payment processing</h5>
-<p>Payment processing events have a special state. See the <a href="https://github.com/frappe/payments/blob/develop/payments/controllers/payment_controller.py">PaymentController in Frappe Payments</a> for details.</p>
+<p>Payment processing events have a special state. The controller of the payment gateway sets it.</p>
 <pre><code class="language-python">
 # retreive payment session state
 ps = doc.flags.payment_session

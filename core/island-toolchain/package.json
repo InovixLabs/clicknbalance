@@ -24,7 +24,7 @@
     "@vueuse/core": "^11.3.0",
     "autoprefixer": "^10.5.4",
     "dompurify": "^3.2.3",
-    "frappe-ui": "github:frappe/frappe-ui#85de151a6937f61fc4bf46ff71a3ae40eb0ac2f0",
+    "frappe-ui": "file:../libraries/frappe-ui",
     "highlight.js": "^11.11.1",
     "marked": "^15.0.4",
     "patch-package": "^8.0.0",

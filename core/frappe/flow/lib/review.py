@@ -4,7 +4,7 @@
 """What the flow server's auto-reviewer should be strict about in a Frappe site. The
 reviewer itself, and the rules every host shares, live in the harness."""
 
-REVIEW_INSTRUCTIONS = """The agent works in a Frappe site, on its documents, with the user's own permissions. Creating
+REVIEW_INSTRUCTIONS = """The agent works in a ClickNBalance site, on its documents, with the user's own permissions. Creating
 or updating the documents the user asked about is fine. Deleting, cancelling or submitting
 documents, changing many records at once, sending emails or messages, touching settings, users
 or permissions, and running Python are fine only when the user asked for that action on those

@@ -86,26 +86,9 @@ frappe.email_defaults_pop = {
 	},
 };
 
-function relay_provider(connected_app) {
-	const prefix = "frappe-cloud-relay:";
-	return (
-		connected_app.token_uri?.startsWith(prefix) && connected_app.token_uri.slice(prefix.length)
-	);
-}
-
 function oauth_access(frm, $btn) {
 	frappe.model.with_doc("Connected App", frm.doc.connected_app, () => {
 		const connected_app = frappe.get_doc("Connected App", frm.doc.connected_app);
-		if (relay_provider(connected_app)) {
-			$btn?.attr("aria-busy", "true");
-			return frappe
-				.xcall(
-					"frappe.integrations.frappe_providers.email_oauth.initiate_mailbox_connect",
-					{ email_account: frm.doc.name }
-				)
-				.then((url) => (window.location.href = url))
-				.catch(() => $btn?.removeAttr("aria-busy"));
-		}
 		return frappe.call({
 			doc: connected_app,
 			method: "initiate_web_application_flow",
@@ -154,17 +137,6 @@ function add_helpful_links(frm) {
 			: ""
 	);
 
-	if (frm.doc.service === "Frappe Mail") {
-		frm.set_df_property(
-			"api_secret",
-			"description",
-			__("To know more click {0}", [
-				"<a href='https://github.com/frappe/mail' target='_blank'>" + __("here") + "</a>",
-			])
-		);
-	} else {
-		frm.set_df_property("api_secret", "description", "");
-	}
 }
 
 frappe.ui.form.on("Email Account", {

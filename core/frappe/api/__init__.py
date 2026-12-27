@@ -12,7 +12,6 @@ from frappe import _
 from frappe.modules.utils import get_doctype_app_map
 from frappe.monitor import add_data_to_monitor
 from frappe.utils.response import build_response
-from frappe.utils.telemetry.pulse.app_heartbeat_event import capture_app_heartbeat
 
 
 class ApiVersion(StrEnum):
@@ -80,7 +79,6 @@ def handle(request: Request):
 				app_name = method.split(".", 1)[0]
 			if app_name:
 				add_data_to_monitor(app=app_name)
-				capture_app_heartbeat(app_name)
 
 	return data
 

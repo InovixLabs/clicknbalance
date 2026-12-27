@@ -15,6 +15,7 @@ from werkzeug.exceptions import NotFound
 import frappe
 import frappe.utils
 from frappe import oauth
+from frappe.branding import SOURCE_URL
 from frappe.core.doctype.navbar_settings.navbar_settings import get_app_logo
 from frappe.integrations.doctype.oauth_bearer_token.oauth_bearer_token import get_oauth_token_hash
 from frappe.integrations.utils import (
@@ -408,7 +409,7 @@ def _get_authorization_server_metadata():
 		response_modes_supported=["query"],
 		grant_types_supported=["authorization_code", "refresh_token"],
 		token_endpoint_auth_methods_supported=["none", "client_secret_basic", "client_secret_post"],
-		service_documentation="https://docs.frappe.io/framework/user/en/guides/integration/how_to_set_up_oauth#add-a-client-app",
+		service_documentation=SOURCE_URL,
 		revocation_endpoint=f"{issuer}{ENDPOINTS['revocation_endpoint']}",
 		revocation_endpoint_auth_methods_supported=["none", "client_secret_basic", "client_secret_post"],
 		introspection_endpoint=f"{issuer}{ENDPOINTS['introspection_endpoint']}",

@@ -12,7 +12,7 @@ from textwrap import dedent
 import click
 
 PYTHON_OPTIMIZE_ERROR = (
-	"Frappe cannot run with Python optimization enabled. "
+	"The framework cannot run with Python optimization enabled. "
 	"Unset PYTHONOPTIMIZE and do not use python -O or python -OO."
 )
 

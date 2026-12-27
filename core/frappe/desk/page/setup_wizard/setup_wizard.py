@@ -104,7 +104,7 @@ PREFILLED_SETUP_FAILED = "prefilled_setup_failed"
 
 
 def complete_prefilled_setup(login_manager=None):
-	"""On login, finish setup with the region Frappe Cloud saved at sign-up, so the site owner
+	"""On login, finish setup with the region saved at sign-up, so the site owner
 	skips the desk wizard. Only when an installed app asks for it with `setup_wizard_auto_complete`;
 	a site set up any other way keeps the wizard."""
 	args = get_prefilled_setup_args()
@@ -128,7 +128,6 @@ def complete_prefilled_setup(login_manager=None):
 
 def get_prefilled_setup_args() -> dict | None:
 	from frappe.core.doctype.installed_applications.installed_applications import has_non_admin_user
-	from frappe.integrations.frappe_providers.cloud_settings import is_v2_site
 
 	if frappe.is_setup_complete() or frappe.conf.skip_setup_wizard:
 		return None
@@ -143,8 +142,7 @@ def get_prefilled_setup_args() -> dict | None:
 
 	settings = frappe.get_single("System Settings")
 	prefilled = settings.country and settings.time_zone and settings.currency
-	# Frappe Cloud v2 creates the owner but saves no region.
-	if not has_non_admin_user() or not (prefilled or is_v2_site()):
+	if not has_non_admin_user() or not prefilled:
 		return None
 
 	return {
@@ -418,7 +416,7 @@ def update_system_settings(args):  # nosemgrep
 		"backup_limit": 3,  # Default for downloadable backups
 	}
 	if not args.get("country"):
-		# A site set up without a region (Frappe Cloud v2 saves none) still gets the site
+		# A site set up without a region still gets the site
 		# defaults, written directly: saving the doc would insist on a time zone and formats.
 		frappe.db.set_single_value("System Settings", defaults)
 		fill_required_system_settings(get_language_code(args.get("language")))

@@ -29,8 +29,8 @@
 			<template v-if="service.kind === 'frappe-mail'">
 				<FormControl
 					v-model="form.frappe_mail_site"
-					:label="__('Frappe Mail site')"
-					placeholder="https://frappemail.com"
+					:label="__('Mail API site')"
+					placeholder="https://mail.example.com"
 					:error="errorOn('frappe_mail_site')"
 					@focusout="leave('frappe_mail_site')"
 					required

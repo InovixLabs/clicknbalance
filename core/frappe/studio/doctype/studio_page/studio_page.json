@@ -147,7 +147,7 @@
    "fetch_from": "studio_app.frappe_app",
    "fieldname": "frappe_app",
    "fieldtype": "Select",
-   "label": "Frappe App (for export)",
+   "label": "App (for export)",
    "mandatory_depends_on": "is_standard",
    "read_only": 1
   }

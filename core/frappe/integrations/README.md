@@ -30,17 +30,6 @@ Additional features over `oauthlib` that have implemented in the Framework:
 - **Authorization Server Metadata Discovery**: allows a client to view the instance's auth server (itself) metadata such as auth end points. [RFC8414](https://datatracker.ietf.org/doc/html/rfc8414)
 - **Resource Server Metadata Discovery**: allows a client to view the instance's resource server metadata such as documentation, auth servers, etc. [RFC9728](https://datatracker.ietf.org/doc/html/rfc9728)
 
-### Additional Docs
-
-Documentation of various OAuth2 features:
-
-1. [How to setup OAuth 2?](https://docs.frappe.io/framework/user/en/guides/integration/how_to_set_up_oauth)
-2. [OAuth 2](https://docs.frappe.io/framework/user/en/guides/integration/rest_api/oauth-2)
-3. [Token Based Authentication](https://docs.frappe.io/framework/user/en/guides/integration/rest_api/token_based_authentication)
-4. [Using Frappe as OAuth Service](https://docs.frappe.io/framework/user/en/using_frappe_as_oauth_service)
-5. [Social Login Key](https://docs.frappe.io/framework/user/en/guides/integration/social_login_key)
-6. [Connected App](https://docs.frappe.io/framework/user/en/guides/app-development/connected-app)
-
 > [!WARNING]
 >
 > Some of these might be outdated, it is always recommended to check the code

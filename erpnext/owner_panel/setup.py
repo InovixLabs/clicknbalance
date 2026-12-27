@@ -1,4 +1,4 @@
-# Copyright (c) 2026, Inovix Labs and contributors
+# Copyright (c) 2026, InovixLabs
 # For license information, please see license.txt
 
 """Turns a site into the owner's site, and keeps what the panel needs there up to date."""

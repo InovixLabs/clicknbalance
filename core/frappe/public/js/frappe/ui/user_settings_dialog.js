@@ -912,16 +912,14 @@ function _connect_ai_tab() {
 			panel.body.append(
 				_section_heading(
 					__("MCP"),
-					__("Connect AI clients that support MCP. For more information, see the {0}.", [
-						help.docs_link_html(),
-					])
+					__("Connect AI clients that support MCP.")
 				)
 			);
 			panel.body.append(_mcp_instructions());
 
-			panel.body.append(_section_heading(__("frappectl")));
+			panel.body.append(_section_heading(__("Other Programs")));
 			panel.body.append(
-				`<div class="text-base text-ink-gray-8">${help.frappectl_html()}</div>`
+				`<div class="text-base text-ink-gray-8">${help.other_programs_html()}</div>`
 			);
 		},
 	};

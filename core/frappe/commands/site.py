@@ -107,7 +107,7 @@ def new_site(
 			bold=True,
 		)
 		click.secho(
-			"Please report issues with a full traceback here:\nhttps://github.com/frappe/frappe/issues\n",
+			"Please report issues with a full traceback to support@inovixlabs.com\n",
 			fg="cyan",
 		)
 
@@ -372,7 +372,7 @@ def restore_backup(
 
 	if is_partial(sql_file_path):
 		click.secho(
-			"Partial Backup file detected. You cannot use a partial file to restore a Frappe site.",
+			"Partial Backup file detected. You cannot use a partial file to restore a site.",
 			fg="red",
 		)
 		click.secho(
@@ -448,7 +448,7 @@ def partial_restore(context: CliCtxObj, sql_file_path, verbose, encryption_key=N
 		with decrypt_backup(sql_file_path, key):
 			if not is_partial(sql_file_path):
 				click.secho(
-					"Full backup file detected. Use `bench restore` to restore a Frappe Site.",
+					"Full backup file detected. Use `bench restore` to restore a site.",
 					fg="red",
 				)
 				sys.exit(1)
@@ -463,7 +463,7 @@ def partial_restore(context: CliCtxObj, sql_file_path, verbose, encryption_key=N
 	else:
 		if not is_partial(sql_file_path):
 			click.secho(
-				"Full backup file detected. Use `bench restore` to restore a Frappe Site.",
+				"Full backup file detected. Use `bench restore` to restore a site.",
 				fg="red",
 			)
 			sys.exit(1)
@@ -804,14 +804,6 @@ def migrate(context: CliCtxObj, skip_failing=False, skip_search_index=False, ski
 def build_search_index(context: CliCtxObj):
 	"""Kept for compatibility; website search indexing has been removed."""
 	get_site(context)
-
-
-@click.command("migrate-to")
-def migrate_to():
-	"Migrates site to the specified provider"
-	from frappe.integrations.frappe_providers import migrate_to
-
-	migrate_to()
 
 
 @click.command("run-patch")
@@ -1833,7 +1825,6 @@ commands = [
 	install_app,
 	list_apps,
 	migrate,
-	migrate_to,
 	new_site,
 	reinstall,
 	reload_doc,

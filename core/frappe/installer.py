@@ -186,39 +186,11 @@ def install_db(
 	frappe.flags.in_install_db = False
 
 
-def find_org(org_repo: str) -> tuple[str, str]:
-	"""find the org a repo is in
-
-	find_org()
-	ref -> https://github.com/frappe/bench/blob/develop/bench/utils/__init__.py#L390
-
-	:param org_repo:
-	:type org_repo: str
-
-	:raises InvalidRemoteException: if the org is not found
-
-	:return: organisation and repository
-	:rtype: Tuple[str, str]
-	"""
-	import requests
-
-	from frappe.exceptions import InvalidRemoteException
-
-	for org in ["frappe", "erpnext"]:
-		response = requests.head(f"https://api.github.com/repos/{org}/{org_repo}")
-		if response.status_code == 400:
-			response = requests.head(f"https://github.com/{org}/{org_repo}")
-		if response.ok:
-			return org, org_repo
-
-	raise InvalidRemoteException
-
-
 def fetch_details_from_tag(_tag: str) -> tuple[str, str, str]:
 	"""parse org, repo, tag from string
 
 	fetch_details_from_tag()
-	ref -> https://github.com/frappe/bench/blob/develop/bench/utils/__init__.py#L403
+	The organisation is empty when the string does not name one.
 
 	:param _tag: input string
 	:type _tag: str
@@ -237,7 +209,7 @@ def fetch_details_from_tag(_tag: str) -> tuple[str, str, str]:
 	try:
 		org, repo = org_repo
 	except Exception:
-		org, repo = find_org(org_repo[0])
+		org, repo = "", org_repo[0]
 
 	return org, repo, tag
 
@@ -246,7 +218,6 @@ def parse_app_name(name: str) -> str:
 	"""parse repo name from name
 
 	__setup_details_from_git()
-	ref -> https://github.com/frappe/bench/blob/develop/bench/app.py#L114
 
 
 	:param name: git tag
@@ -1271,7 +1242,7 @@ def is_downgrade(sql_file_path, verbose=False):
 	is_downgrade = backup_version > current_version
 
 	if verbose and is_downgrade:
-		print(f"Your site is currently on Frappe {current_version} and your backup is {backup_version}.")
+		print(f"Your site is currently on version {current_version} and your backup is {backup_version}.")
 
 	return is_downgrade
 

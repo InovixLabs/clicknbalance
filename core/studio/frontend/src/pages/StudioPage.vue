@@ -380,7 +380,7 @@ watch(
 usePageMeta(() => {
 	const page_title = store.activePage?.page_title
 	return {
-		title: page_title ? `${page_title} | Frappe Studio` : "Frappe Studio",
+		title: page_title ? `${page_title} | Studio` : "Studio",
 	}
 })
 </script>

@@ -4,7 +4,9 @@
 from datetime import UTC, datetime, timedelta
 
 import frappe
+from frappe.branding import SUPPORT_EMAIL
 from frappe.tests import IntegrationTestCase
+from frappe.utils import get_url
 
 
 class TestSecuritySettings(IntegrationTestCase):
@@ -16,7 +18,7 @@ class TestSecuritySettings(IntegrationTestCase):
 			}
 		)
 		section = doc.public_policy_section
-		self.assertIn("Policy: https://frappe.io/security", section)
+		self.assertIn(f"Policy: {get_url('/security-policy')}", section)
 
 	def test_public_policy_section_custom(self):
 		doc = frappe.get_doc(
@@ -49,7 +51,7 @@ class TestSecuritySettings(IntegrationTestCase):
 	def test_public_contacts_section_default(self):
 		doc = frappe.get_doc({"doctype": "Security Settings"})
 		section = doc.public_contacts_section
-		self.assertIn("https://security.frappe.io", section)
+		self.assertIn(f"mailto:{SUPPORT_EMAIL}", section)
 
 	def test_public_contacts_section_email(self):
 		doc = frappe.get_doc(

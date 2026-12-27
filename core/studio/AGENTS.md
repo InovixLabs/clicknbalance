@@ -2,7 +2,7 @@
 
 ## Overview
 
-Studio is a visual app builder for the Frappe Framework. It allows developers to build modern web applications using a drag & drop layout builder, wire Frappe Framework data sources, edit component props and slots, and create reactive apps with dynamic variables and scripts.
+Studio is a visual app builder for ClickNBalance Core. It allows developers to build modern web applications using a drag & drop layout builder, wire data sources of the framework, edit component props and slots, and create reactive apps with dynamic variables and scripts.
 
 Studio has two halves, and everything here applies to both: the editor, a Vue
 app at [frontend](frontend), and the `frappe.studio` package at
@@ -45,7 +45,7 @@ Building or editing a Studio app or page, rather than Studio itself: read
    - Match the existing editor UI as much as possible for adding new elements: subtle inputs, the same panel header height, small buttons, aligned labels and columns.
    - Generated boilerplate uses tabs, not spaces.
 5. **Backend Development:**
-   - Adhere to standard Frappe Framework conventions (Controller classes, hooks, `@frappe.whitelist()` methods).
+   - Adhere to the conventions of the framework (Controller classes, hooks, `@frappe.whitelist()` methods).
    - Migrations and schema changes are handled via DocTypes.
    - Data patches must be idempotent. Scope text replacements to the fields that need them, not the whole serialized tree.
    - DB patches do not update exported page files on disk. When a data change affects them, migrate the files too.

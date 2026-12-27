@@ -8,6 +8,20 @@
 #
 set -e
 
+# What erpnext and core/ need from PyPI, one requirement a line. Libraries that core/ brings along are left out.
+requirements() {
+    python - "$1" <<'PY'
+import pathlib, re, sys, tomllib
+
+for path in (pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[1], "core")):
+    project = tomllib.loads((path / "pyproject.toml").read_text())
+    own = {name.lower() for name in project.get("tool", {}).get("uv", {}).get("sources", {})}
+    for requirement in project["project"]["dependencies"]:
+        if re.match(r"[\w.-]+", requirement)[0].lower() not in own:
+            print(requirement)
+PY
+}
+
 # Writes a markdown report and sets the step output "vulnerable" to true or false. Fails if
 # pip-audit fails without finding vulnerabilities.
 audit() {
@@ -15,9 +29,10 @@ audit() {
     local report="$2"
 
     pip install pip-audit
+    requirements "$project" > "$RUNNER_TEMP/requirements.txt"
 
     # pip-audit exits with 1 for both vulnerabilities and errors, but writes the report only for vulnerabilities
-    if pip-audit --desc on -f markdown -o "$report" "$project"; then
+    if pip-audit --desc on -f markdown -o "$report" -r "$RUNNER_TEMP/requirements.txt"; then
         echo "vulnerable=false" >> "$GITHUB_OUTPUT"
     elif [ -s "$report" ]; then
         echo "vulnerable=true" >> "$GITHUB_OUTPUT"

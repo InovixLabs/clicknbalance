@@ -6,7 +6,6 @@
  "description": "Workflow state represents the current state of a document.",
  "doctype": "DocType",
  "document_type": "Setup",
- "documentation": "https://docs.frappe.io/erpnext/user/manual/en/workflow-state",
  "engine": "InnoDB",
  "field_order": [
   "workflow_state_name",

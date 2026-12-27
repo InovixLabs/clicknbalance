@@ -36,13 +36,12 @@ export const services: EmailService[] = [
   },
   {
     service: "Frappe Mail",
-    label: "Frappe Mail",
+    label: "Mail API",
     logo: LOGOS + "frappe-mail.svg",
     kind: "frappe-mail",
     get help() {
-      return __("Needs the API key and secret of your Frappe Mail account.");
+      return __("Needs the API key and secret of your account.");
     },
-    helpLink: "https://github.com/frappe/mail",
   },
   {
     service: "Yahoo Mail",
@@ -269,7 +268,7 @@ export function fieldErrors(
   if (oauth) return errors;
   if (service.kind === "frappe-mail") {
     if (!form.frappe_mail_site)
-      add("frappe_mail_site", __("Frappe Mail site is required"));
+      add("frappe_mail_site", __("Mail API site is required"));
     if (!form.api_key) add("api_key", __("API key is required"));
     if (!form.api_secret && !editing)
       add("api_secret", __("API secret is required"));
@@ -334,7 +333,7 @@ export function isReceiveOnlyResult(result?: string | null): boolean {
 export function oauthMessage(result: string, provider?: string | null): string {
   const providerMessages: Record<string, Record<string, string>> = {
     microsoft: {
-      admin_approval: __("Your Microsoft 365 admin must approve Frappe first."),
+      admin_approval: __("Your Microsoft 365 admin must approve ClickNBalance first."),
       smtp_disabled: __(
         "SMTP AUTH is turned off for this mailbox. Ask your Microsoft 365 admin to turn on Authenticated SMTP for it.",
       ),
@@ -346,7 +345,7 @@ export function oauthMessage(result: string, provider?: string | null): string {
       ),
     },
     google: {
-      admin_approval: __("Your Google Workspace admin hasn't allowed Frappe yet."),
+      admin_approval: __("Your Google Workspace admin hasn't allowed ClickNBalance yet."),
       imap_disabled: __(
         "IMAP is turned off for this mailbox. Turn it on in Gmail settings under Forwarding and POP/IMAP, or ask your Google Workspace admin.",
       ),
@@ -359,7 +358,7 @@ export function oauthMessage(result: string, provider?: string | null): string {
   };
   const messages: Record<string, string> = {
     cancelled: __("Sign-in was cancelled."),
-    admin_approval: __("Your admin must approve Frappe first."),
+    admin_approval: __("Your admin must approve ClickNBalance first."),
     expired: __("Sign-in took too long. Please try again."),
     smtp_disabled: __(
       "SMTP is turned off for this mailbox. Ask your admin to turn it on.",
@@ -371,14 +370,14 @@ export function oauthMessage(result: string, provider?: string | null): string {
       "IMAP is turned off for this mailbox. Turn it on in your mail settings or ask your admin.",
     ),
     missing_permission: __(
-      "Frappe wasn't allowed to read and send your email. Sign in again and allow access to your mail.",
+      "ClickNBalance wasn't allowed to read and send your email. Sign in again and allow access to your mail.",
     ),
     already_connected: __("This mailbox is already connected."),
     wrong_mailbox: __(
       "You signed in to a different mailbox. Sign in to this account's mailbox.",
     ),
     not_team_member: __(
-      "Only members of this site's Frappe Cloud team can connect a mailbox. Log in to Frappe Cloud in this browser, then try again.",
+      "This way of connecting a mailbox is not available. Set the mailbox up manually.",
     ),
   };
   return (

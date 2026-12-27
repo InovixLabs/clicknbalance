@@ -152,8 +152,8 @@ msgid "${values.doctype_name} has been added to queue for optimization"
 msgstr "${values.doctype_name} foi adicionado à fila para otimização"
 
 #: frappe/public/js/frappe/ui/toolbar/about.js:82
-msgid "&copy; Frappe Technologies Pvt. Ltd. and contributors"
-msgstr "&copy; Frappe Technologies Pvt. Ltd. e colaboradores"
+msgid "See the legal notices for copyrights"
+msgstr ""
 
 #. Label of the head_html (Code) field in DocType 'Website Settings'
 #: frappe/website/doctype/website_settings/website_settings.json:264
@@ -489,12 +489,8 @@ msgstr ""
 
 #. Description of the 'Generate Keys' (Button) field in DocType 'User'
 #: frappe/core/doctype/user/user.json:621
-msgid "<a href=\"https://docs.frappe.io/framework/user/en/api/rest#1-token-based-authentication\" target=\"_blank\" rel=\"noopener noreferrer\">\n"
-"  Click here to learn about token-based authentication\n"
-"</a>"
-msgstr "<a href=\"https://docs.frappe.io/framework/user/en/api/rest#1-token-based-authentication\" target=\"_blank\" rel=\"noopener noreferrer\">\n"
-"  Clique aqui para saber mais sobre autenticação baseada em token\n"
-"</a>"
+msgid "Programs can sign in with this key and secret."
+msgstr ""
 
 #: frappe/desk/page/workspace_restore/workspace_restore.js:150
 #, python-brace-format
@@ -549,14 +545,16 @@ msgstr ""
 #. Settings'
 #: frappe/core/doctype/document_naming_settings/document_naming_settings.json:41
 #, python-brace-format
-msgid "<div class=\"well\">\n"
+msgid ""
+"<div class=\"well\">\n"
 "    Edit list of Series in the box. Rules:\n"
 "    <ul>\n"
 "        <li>Each Series Prefix on a new line.</li>\n"
 "        <li>Allowed special characters are \"/\" and \"-\"</li>\n"
 "        <li>\n"
 "            Optionally, set the number of digits in the series using dot (.)\n"
-"            followed by hashes (#). For example, \".####\" means that the series\n"
+"            followed by hashes (#). For example, \".####\" means that the "
+"series\n"
 "            will have four digits. Default is five digits.\n"
 "        </li>\n"
 "        <li>\n"
@@ -571,11 +569,12 @@ msgid "<div class=\"well\">\n"
 "                <li><code>.DD.</code> - Day of month</li>\n"
 "                <li><code>.WW.</code> - Week of the year</li>\n"
 "                <li>\n"
-"                    <code>.{fieldname}.</code> - fieldname on the document e.g.\n"
+"                    <code>.{fieldname}.</code> - fieldname on the document "
+"e.g.\n"
 "                    <code>branch</code>\n"
 "                </li>\n"
-"                <li><code>.FY.</code> - Fiscal Year (requires ERPNext to be installed)</li>\n"
-"                <li><code>.ABBR.</code> - Company Abbreviation (requires ERPNext to be installed)</li>\n"
+"                <li><code>.FY.</code> - Fiscal Year </li>\n"
+"                <li><code>.ABBR.</code> - Company Abbreviation </li>\n"
 "            </ul>\n"
 "        </li>\n"
 "    </ul>\n"
@@ -588,45 +587,7 @@ msgid "<div class=\"well\">\n"
 "    </ul>\n"
 "</div>\n"
 "<br>\n"
-msgstr "<div class=\"well\">\n"
-"    Edite a lista de séries na caixa. Regras:\n"
-"    <ul>\n"
-"        <li>Cada prefixo de série em uma nova linha.</li>\n"
-"        <li>Os caracteres especiais permitidos são \"/\" e \"-\"</li>\n"
-"        <li>\n"
-"            Opcionalmente, defina o número de dígitos na série usando ponto (.)\n"
-"            seguido de cerquilhas (#). Por exemplo, \".####\" significa que a série\n"
-"            terá quatro dígitos. O padrão é cinco dígitos.\n"
-"        </li>\n"
-"        <li>\n"
-"            Você também pode usar variáveis no nome da série colocando-as\n"
-"            entre (.) pontos\n"
-"            <br>\n"
-"            Variáveis suportadas:\n"
-"            <ul>\n"
-"                <li><code>.YYYY.</code> - Ano em 4 dígitos</li>\n"
-"                <li><code>.YY.</code> - Ano em 2 dígitos</li>\n"
-"                <li><code>.MM.</code> - Mês</li>\n"
-"                <li><code>.DD.</code> - Dia do mês</li>\n"
-"                <li><code>.WW.</code> - Semana do ano</li>\n"
-"                <li>\n"
-"                    <code>.{fieldname}.</code> - nome do campo no documento, ex.\n"
-"                    <code>branch</code>\n"
-"                </li>\n"
-"                <li><code>.FY.</code> - Ano fiscal (requer ERPNext instalado)</li>\n"
-"                <li><code>.ABBR.</code> - Abreviação da empresa (requer ERPNext instalado)</li>\n"
-"            </ul>\n"
-"        </li>\n"
-"    </ul>\n"
-"    Exemplos:\n"
-"    <ul>\n"
-"        <li>INV-</li>\n"
-"        <li>INV-10-</li>\n"
-"        <li>INVK-</li>\n"
-"        <li>INV-.YYYY.-.{branch}.-.MM.-.####</li>\n"
-"    </ul>\n"
-"</div>\n"
-"<br>\n"
+msgstr ""
 
 #. Content of the 'Custom HTML Help' (HTML) field in DocType 'Print Format'
 #: frappe/printing/doctype/print_format/print_format.json:234
@@ -1043,11 +1004,15 @@ msgstr "O Nome de um Doctype deve começar com uma letra e só pode conter letra
 
 #. Description of a DocType
 #: frappe/integrations/doctype/oauth_settings/oauth_settings.json:5
-msgid "A Frappe Framework instance can function as an OAuth Client, Resource, or Authorization server. This DocType contains settings related to all three."
-msgstr "Uma instância do Frappe Framework pode funcionar como um Cliente OAuth, Recurso ou servidor de Autorização. Este DocType contém configurações relacionadas aos três."
+msgid ""
+"This site can function as an OAuth Client, Resource, or Authorization server."
+" This DocType contains settings related to all three."
+msgstr ""
 
 #: frappe/core/doctype/page/page.py:102
-msgid "A Frappe UI page has to be Standard. Its Vue source lives in the app's page folder."
+msgid ""
+"An island page has to be Standard. Its Vue source lives in the app's page "
+"folder."
 msgstr ""
 
 #. Description of the 'Settings DocType' (Link) field in DocType 'DocType
@@ -1963,11 +1928,6 @@ msgstr ""
 #: frappe/public/js/frappe/widgets/widget_dialog.js:809
 msgid "Add Filters"
 msgstr "Adicionar filtros"
-
-#: frappe/email/doctype/email_account/email_account_list.js:308
-#: ui/src/components/EmailAccounts/GmailConnect.vue:226
-msgid "Add Frappe as an app"
-msgstr ""
 
 #. Label of the add_shade (Check) field in DocType 'Web Page Block'
 #: frappe/website/doctype/web_page_block/web_page_block.json:58
@@ -7270,11 +7230,6 @@ msgstr ""
 msgid "Clearing end date, as it cannot be in the past for published pages."
 msgstr "Limpando a data final, pois ela não pode estar no passado para páginas publicadas."
 
-#: frappe/email/doctype/email_account/email_account_list.js:372
-#: ui/src/components/EmailAccounts/GmailConnect.vue:252
-msgid "Click Configure new app and search for Frappe"
-msgstr ""
-
 #: frappe/email/doctype/email_account/email_account_list.js:309
 #: ui/src/components/EmailAccounts/GmailConnect.vue:227
 msgid "Click Configure new app and search for this client ID."
@@ -7975,7 +7930,7 @@ msgid "Compact (narrow layouts)"
 msgstr ""
 
 #: frappe/public/js/frappe/ui/naming_series.js:116
-msgid "Company Abbreviation (requires ERPNext to be installed)"
+msgid "Company Abbreviation"
 msgstr ""
 
 #. Name of a DocType
@@ -14535,8 +14490,10 @@ msgstr "Insira a lista de Opções, cada uma em uma nova linha."
 #. Description of the 'Static Parameters' (Table) field in DocType 'SMS
 #. Settings'
 #: frappe/core/doctype/sms_settings/sms_settings.json:49
-msgid "Enter static url parameters here (Eg. sender=ERPNext, username=ERPNext, password=1234 etc.)"
-msgstr "Insira os parâmetros de URL estáticos aqui (Ex. sender=ERPNext, username=ERPNext, password=1234 etc.)"
+msgid ""
+"Enter static url parameters here (Eg. sender=MyCompany, username=MyCompany, "
+"password=1234 etc.)"
+msgstr ""
 
 #: frappe/public/js/form_builder/components/FieldProperties.vue:113
 msgid "Enter the fieldname of the currency field or a cached value (e.g. Company:company:default_currency)."
@@ -14693,8 +14650,12 @@ msgid "Error Summary"
 msgstr ""
 
 #: frappe/public/js/frappe/form/print_utils.js:198
-msgid "Error connecting to QZ Tray Application...<br><br> You need to have QZ Tray application installed and running, to use the Raw Print feature.<br><br><a target=\"_blank\" href=\"https://qz.io/download/\">Click here to Download and install QZ Tray</a>.<br> <a target=\"_blank\" href=\"https://erpnext.com/docs/user/manual/en/setting-up/print/raw-printing\">Click here to learn more about Raw Printing</a>."
-msgstr "Erro ao conectar ao aplicativo QZ Tray...<br><br> Você precisa ter o aplicativo QZ Tray instalado e em execução para usar o recurso de impressão direta.<br><br><a target=\"_blank\" href=\"https://qz.io/download/\">Clique aqui para baixar e instalar o QZ Tray</a>.<br> <a target=\"_blank\" href=\"https://erpnext.com/docs/user/manual/en/setting-up/print/raw-printing\">Clique aqui para saber mais sobre impressão direta</a>."
+msgid ""
+"Error connecting to QZ Tray Application...<br><br> You need to have QZ Tray "
+"application installed and running, to use the Raw Print feature.<br><br><a "
+"target=\"_blank\" href=\"https://qz.io/download/\">Click here to Download and"
+" install QZ Tray</a>.."
+msgstr ""
 
 #: frappe/email/doctype/email_domain/email_domain.py:32
 #, python-brace-format
@@ -15569,10 +15530,6 @@ msgstr "Falha ao renderizar o assunto: {}"
 #, python-brace-format
 msgid "Failed to render template: {0}"
 msgstr ""
-
-#: frappe/integrations/frappe_providers/frappecloud_billing.py:151
-msgid "Failed to request login to Frappe Cloud"
-msgstr "Falha ao solicitar login no Frappe Cloud"
 
 #: frappe/email/doctype/email_account/email_account.py:245
 msgid "Failed to retrieve the list of IMAP folders from the server. Please ensure the mailbox is accessible and the account has permission to list folders."
@@ -16605,7 +16562,7 @@ msgid "First set the name and save the record."
 msgstr "Primeiro defina o nome e salve o registro."
 
 #: frappe/public/js/frappe/ui/naming_series.js:115
-msgid "Fiscal Year (requires ERPNext to be installed)"
+msgid "Fiscal Year"
 msgstr ""
 
 #: frappe/public/js/frappe/ui/print_preview_bar.js:14
@@ -17215,13 +17172,13 @@ msgstr "Por exemplo: {} Aberto"
 
 #. Description of the 'Custom CSS' (Code) field in DocType 'Web Form'
 #: frappe/website/doctype/web_form/web_form.json:260
-msgid "For help see <a href=\"https://docs.frappe.io/framework/user/en/web-form/customization#custom-css\" target=\"_blank\" rel=\"noopener noreferrer\">Web Form Custom CSS</a>"
+msgid "CSS for this form only."
 msgstr ""
 
 #. Description of the 'Client script' (Code) field in DocType 'Web Form'
 #: frappe/website/doctype/web_form/web_form.json:220
-msgid "For help see <a href=\"https://frappeframework.com/docs/user/en/guides/portal-development/web-forms\" target=\"_blank\" rel=\"noopener noreferrer\">Client Script API and Examples</a>"
-msgstr "Para ajuda, consulte <a href=\"https://frappeframework.com/docs/user/en/guides/portal-development/web-forms\" target=\"_blank\" rel=\"noopener noreferrer\">API e exemplos de Script do cliente</a>"
+msgid "JavaScript for this form only."
+msgstr ""
 
 #: frappe/core/doctype/system_settings/system_settings.js:130
 #, python-brace-format
@@ -17455,15 +17412,15 @@ msgstr ""
 #. Label of the frappe_app (Select) field in DocType 'Studio Page'
 #: frappe/studio/doctype/studio_app/studio_app.json:73
 #: frappe/studio/doctype/studio_page/studio_page.json:150
-msgid "Frappe App (for export)"
+msgid "App (for export)"
 msgstr ""
 
 #: frappe/studio/doctype/studio_app/studio_app.py:420
-msgid "Frappe App must be set to export the Studio App."
+msgid "App must be set to export the Studio App."
 msgstr ""
 
 #: frappe/public/js/frappe/ui/toolbar/about.js:39
-msgid "Frappe Framework Version"
+msgid "Framework Version"
 msgstr ""
 
 #. Option for the 'Service' (Select) field in DocType 'Email Account'
@@ -17472,23 +17429,17 @@ msgid "Frappe Mail"
 msgstr ""
 
 #: frappe/email/doctype/email_account/email_account.py:650
-msgid "Frappe Mail OAuth Error"
-msgstr "Erro OAuth do Frappe Mail"
+msgid "Mail API OAuth Error"
+msgstr "Erro OAuth do Mail API"
 
 #. Label of the frappe_mail_site (Data) field in DocType 'Email Account'
 #: frappe/email/doctype/email_account/email_account.json:653
-msgid "Frappe Mail Site"
-msgstr "Site Frappe Mail"
+msgid "Mail API Site"
+msgstr "Site Mail API"
 
 #: ui/src/components/EmailAccounts/AccountFields.vue:26
-msgid "Frappe Mail site"
+msgid "Mail API site"
 msgstr ""
-
-#. Label of a standard help item
-#. Type: Route
-#: frappe/hooks.py frappe/public/js/frappe/ui/toolbar/about.js:52
-msgid "Frappe Support"
-msgstr "Suporte Frappe"
 
 #. Option for the 'Type' (Select) field in DocType 'Page'
 #: frappe/core/doctype/page/page.json:61
@@ -17496,15 +17447,20 @@ msgid "Frappe UI"
 msgstr ""
 
 #: frappe/public/js/frappe/legacy_gravatar_cleanup.js:18
-msgid "Frappe no longer uses Gravatar because it can disclose hashed email addresses to a third-party service. To fully stop this behavior, existing Gravatar image URLs must be deleted."
+msgid ""
+"ClickNBalance no longer uses Gravatar because it can disclose hashed email "
+"addresses to a third-party service. To fully stop this behavior, existing "
+"Gravatar image URLs must be deleted."
 msgstr ""
 
 #: frappe/website/doctype/web_page/web_page.js:97
-msgid "Frappe page builder using components"
-msgstr "Construtor de páginas Frappe usando componentes"
+msgid "Page builder using components"
+msgstr ""
 
 #: frappe/email/doctype/email_account/email_account_list.js:448
-msgid "Frappe wasn't allowed to read and send your email. Sign in again and allow access to your mail."
+msgid ""
+"ClickNBalance wasn't allowed to read and send your email. Sign in again and "
+"allow access to your mail."
 msgstr ""
 
 #: frappe/public/js/frappe/file_uploader/ImageCropper.vue:112
@@ -18417,8 +18373,10 @@ msgstr ""
 
 #. Description of the 'Policy' (Data) field in DocType 'Security Settings'
 #: frappe/core/doctype/security_settings/security_settings.json:41
-msgid "Guidelines and policies on vulnerability reporting. Defaults to `https://frappe.io/security`"
-msgstr "Diretrizes e políticas sobre a comunicação de vulnerabilidades. Padrão: `https://frappe.io/security`"
+msgid ""
+"Guidelines and policies on vulnerability reporting. Defaults to the security "
+"policy of ClickNBalance"
+msgstr ""
 
 #. Option for the 'Method' (Select) field in DocType 'Recorder'
 #: frappe/core/doctype/recorder/recorder.json:106
@@ -19463,11 +19421,6 @@ msgstr "Se desativado, esta função será removida de todos os usuários."
 msgid "If enabled,  user can login from any IP Address using Two Factor Auth, this can also be set for all users in System Settings"
 msgstr "Se ativado, o usuário pode fazer login de qualquer endereço IP usando Autenticação de dois fatores. Isso também pode ser configurado para todos os usuários nas Configurações do sistema."
 
-#. Description of the 'Is standard' (Check) field in DocType 'Web Form'
-#: frappe/website/doctype/web_form/web_form.json:107
-msgid "If enabled, Frappe exports the form to the module folder."
-msgstr ""
-
 #. Description of the 'Anonymous responses' (Check) field in DocType 'Web Form'
 #: frappe/website/doctype/web_form/web_form.json:393
 msgid "If enabled, all responses on the web form will be submitted anonymously"
@@ -19587,8 +19540,8 @@ msgid "If the user has any role checked, then the user becomes a \"System User\"
 msgstr "Se o usuário tiver qualquer função marcada, o usuário se torna um \"System User\". \"System User\" tem acesso à área de trabalho"
 
 #: frappe/core/page/permission_manager/permission_manager_help.html:105
-msgid "If these instructions where not helpful, please add in your suggestions on GitHub Issues."
-msgstr "Se estas instruções não foram úteis, por favor adicione suas sugestões no GitHub Issues."
+msgid "If these instructions were not helpful, write to support@inovixlabs.com."
+msgstr ""
 
 #. Success message of the request-data Web Form
 #: frappe/website/web_form/request_data/request_data.json:37
@@ -26374,12 +26327,12 @@ msgstr ""
 #. Description of the 'Allowed Public Client Origins' (Small Text) field in
 #. DocType 'OAuth Settings'
 #: frappe/integrations/doctype/oauth_settings/oauth_settings.json:136
-msgid "New line separated list of allowed public client URLs (eg <code>https://frappe.io</code>), or <code>*</code> to accept all.\n"
+msgid ""
+"New line separated list of allowed public client URLs (eg "
+"<code>https://example.com</code>), or <code>*</code> to accept all.\n"
 "<br>\n"
 "Public clients are restricted by default."
-msgstr "Lista separada por novas linhas de URLs de clientes públicos permitidos (ex. <code>https://frappe.io</code>), ou <code>*</code> para aceitar todos.\n"
-"<br>\n"
-"Os clientes públicos são restritos por padrão."
+msgstr ""
 
 #. Description of the 'Scopes Supported' (Small Text) field in DocType 'OAuth
 #. Settings'
@@ -28565,7 +28518,16 @@ msgstr ""
 
 #. Description of a DocType
 #: frappe/desk/doctype/dock/dock.json:5
-msgid "One layer of one app's dock. Three of them share this table, told apart by `app`, `user` and `standard`: the app's own dock, which an app ships as an exported document and a developer authors; the site's arrangement of it, curated by a Workspace Manager and applying to everyone; and one person's own, applied last and winning. A dock belongs to an app, so arranging ERPNext's rail does not touch frappe's -- and a layer is addressed by app plus user rather than by user alone. Same shape at all three, because the rows are identical and the parent is what says whose they are; see `Custom Sidebar`, which layers a sidebar the same way in a table of its own."
+msgid ""
+"One layer of one app's dock. Three of them share this table, told apart by "
+"`app`, `user` and `standard`: the app's own dock, which an app ships as an "
+"exported document and a developer authors; the site's arrangement of it, "
+"curated by a Workspace Manager and applying to everyone; and one person's "
+"own, applied last and winning. A dock belongs to an app, so arranging the "
+"rail of one app does not touch another's -- and a layer is addressed by app "
+"plus user rather than by user alone. Same shape at all three, because the "
+"rows are identical and the parent is what says whose they are; see `Custom "
+"Sidebar`, which layers a sidebar the same way in a table of its own."
 msgstr ""
 
 #: frappe/core/page/component_explorer/component_explorer.js:346
@@ -28724,7 +28686,9 @@ msgid "Only meaningful on a `Custom Sidebar`, where a row is either a reference 
 msgstr ""
 
 #: frappe/email/doctype/email_account/email_account_list.js:455
-msgid "Only members of this site's Frappe Cloud team can connect a mailbox. Log in to Frappe Cloud in this browser, then try again."
+msgid ""
+"This way of connecting a mailbox is not available. Set the mailbox up "
+"manually."
 msgstr ""
 
 #: frappe/contacts/doctype/contact/contact.py:184
@@ -30652,7 +30616,9 @@ msgstr "Ajuste os filtros para incluir alguns dados"
 
 #: frappe/email/doctype/email_account/email_account_list.js:364
 #: ui/src/components/EmailAccounts/GmailConnect.vue:242
-msgid "Please allow Frappe to access Gmail for our team (one-time, about 2 minutes):"
+msgid ""
+"Please allow ClickNBalance to access Gmail for our team (one-time, about 2 "
+"minutes):"
 msgstr ""
 
 #: frappe/core/doctype/user/user.py:1397
@@ -31104,8 +31070,8 @@ msgid "Please use following links to download file backup."
 msgstr "Por favor, utilize os links a seguir para baixar o backup dos arquivos."
 
 #: frappe/utils/password.py:301
-msgid "Please visit https://frappecloud.com/docs/sites/migrate-an-existing-site#encryption-key for more information."
-msgstr "Por favor, visite https://frappecloud.com/docs/sites/migrate-an-existing-site#encryption-key para mais informações."
+msgid "For help, write to support@inovixlabs.com."
+msgstr ""
 
 #: frappe/desk/doctype/workspace/workspace.js:25
 #, python-brace-format
@@ -32659,10 +32625,6 @@ msgstr ""
 #: frappe/desk/doctype/note/note.js:10
 msgid "Read mode"
 msgstr "Modo de leitura"
-
-#: frappe/utils/safe_exec.py:119
-msgid "Read the documentation to know more"
-msgstr "Leia a documentação para saber mais"
 
 #: frappe/public/js/frappe/new_navigation_nudge.js:56
 msgid "Read the migration guide"
@@ -40101,8 +40063,8 @@ msgstr "Submoeda. Por ex. \"Cent\""
 #. Description of the 'Subdomain' (Small Text) field in DocType 'Website
 #. Settings'
 #: frappe/website/doctype/website_settings/website_settings.json:241
-msgid "Sub-domain provided by erpnext.com"
-msgstr "Subdomínio fornecido por erpnext.com"
+msgid "Sub-domain of this site"
+msgstr ""
 
 #. Label of the subdomain (Small Text) field in DocType 'Website Settings'
 #: frappe/website/doctype/website_settings/website_settings.json:244
@@ -40216,10 +40178,6 @@ msgstr "Submeter após importação"
 #, python-brace-format
 msgid "Submit a {0} to finish this step."
 msgstr ""
-
-#: frappe/core/page/permission_manager/permission_manager_help.html:106
-msgid "Submit an Issue"
-msgstr "Enviar um problema"
 
 #: frappe/website/doctype/web_form/templates/web_form.html:176
 msgctxt "Button in web form"
@@ -44958,10 +44916,6 @@ msgstr "Atualizar traduções"
 msgid "Update Value"
 msgstr "Valor de Atualização"
 
-#: frappe/utils/change_log.py:418
-msgid "Update from Frappe Cloud"
-msgstr "Atualizar a partir do Frappe Cloud"
-
 #: frappe/public/js/frappe/list/bulk_operations.js:413
 #, python-brace-format
 msgid "Update {0} records"
@@ -45858,8 +45812,8 @@ msgstr ""
 #. Label of the validate_frappe_mail_settings (Button) field in DocType 'Email
 #. Account'
 #: frappe/email/doctype/email_account/email_account.json:678
-msgid "Validate Frappe Mail Settings"
-msgstr "Validar configurações de e-mail do Frappe"
+msgid "Validate Mail API Settings"
+msgstr "Validar configurações de e-mail do ClickNBalance"
 
 #. Label of the validate_ssl_certificate (Check) field in DocType 'Email
 #. Account'
@@ -46413,10 +46367,6 @@ msgstr "Visita"
 msgid "Visit Desktop"
 msgstr "Visitar área de trabalho"
 
-#: frappe/public/js/frappe/ui/toolbar/about.js:56
-msgid "Visit Frappe Support Portal"
-msgstr ""
-
 #: frappe/website/doctype/website_route_meta/website_route_meta.js:7
 msgid "Visit Web Page"
 msgstr "Visitar Página Web"
@@ -46907,8 +46857,10 @@ msgstr "Visitas ao Website"
 
 #. Description of the 'Contact' (Table) field in DocType 'Security Settings'
 #: frappe/core/doctype/security_settings/security_settings.json:27
-msgid "Website, email or phone where vulnerabilities can be reported. Defaults to `https://security.frappe.io`"
-msgstr "Website, e-mail ou telefone onde vulnerabilidades podem ser reportadas. O padrão é `https://security.frappe.io`"
+msgid ""
+"Website, email or phone where vulnerabilities can be reported. Defaults to "
+"support@inovixlabs.com"
+msgstr ""
 
 #. Option for the 'SocketIO Transport Mode' (Select) field in DocType 'System
 #. Health Report'
@@ -48597,12 +48549,12 @@ msgid "Your CSV file is being generated and will appear in the Attachments secti
 msgstr "Seu arquivo CSV está sendo gerado e aparecerá na seção Anexos assim que estiver pronto. Além disso, você será notificado quando o arquivo estiver disponível para baixar."
 
 #: frappe/email/doctype/email_account/email_account_list.js:418
-msgid "Your Google Workspace admin hasn't allowed Frappe yet."
+msgid "Your Google Workspace admin hasn't allowed ClickNBalance yet."
 msgstr ""
 
 #: frappe/email/doctype/email_account/email_account_list.js:336
 #: ui/src/components/EmailAccounts/GmailConnect.vue:60
-msgid "Your Google Workspace admin must allow Frappe first"
+msgid "Your Google Workspace admin must allow ClickNBalance first"
 msgstr ""
 
 #: frappe/public/js/frappe/list/list_filter/list_filter_menu.js:49
@@ -48611,7 +48563,7 @@ msgid "Your Layouts"
 msgstr ""
 
 #: frappe/email/doctype/email_account/email_account_list.js:402
-msgid "Your Microsoft 365 admin must approve Frappe first."
+msgid "Your Microsoft 365 admin must approve ClickNBalance first."
 msgstr ""
 
 #: frappe/templates/includes/comments/comments.html:21
@@ -48633,7 +48585,7 @@ msgid "Your account has been deleted"
 msgstr "Sua conta foi excluída"
 
 #: frappe/email/doctype/email_account/email_account_list.js:439
-msgid "Your admin must approve Frappe first."
+msgid "Your admin must approve ClickNBalance first."
 msgstr ""
 
 #: frappe/desk/form/assign_to.py:313
@@ -49158,11 +49110,7 @@ msgstr ""
 #. Label of the frappectl_section (Section Break) field in DocType 'System
 #. Settings'
 #: frappe/core/doctype/system_settings/system_settings.json:901
-msgid "frappectl"
-msgstr ""
-
-#: frappe/core/doctype/system_settings/system_settings.js:119
-msgid "frappectl is a command-line client for Frappe sites, built for people and AI agents."
+msgid "Other Programs"
 msgstr ""
 
 #. Option for the 'Indicator Color' (Select) field in DocType 'Custom
@@ -51461,11 +51409,6 @@ msgstr "{0} deve ser indexado porque é referenciado nas Conexões do painel"
 msgid "{0} should not be same as {1}"
 msgstr "{0} não deve ser igual a {1}"
 
-#: frappe/integrations/frappe_providers/email_oauth.py:132
-#, python-brace-format
-msgid "{0} sign-in is only available on Frappe Cloud"
-msgstr ""
-
 #: frappe/integrations/frappe_providers/email_oauth.py:162
 #, python-brace-format
 msgid "{0} sign-in isn't available right now"
@@ -51759,7 +51702,7 @@ msgstr "{0}."
 
 #: frappe/core/doctype/page/page.py:110
 #, python-brace-format
-msgid "{0}.js will no longer run. A Frappe UI page is drawn by its island."
+msgid "{0}.js will no longer run. An island page is drawn by its island."
 msgstr ""
 
 #: frappe/utils/print_format.py:334 frappe/utils/print_format.py:372

@@ -3,7 +3,6 @@
  "creation": "2022-01-06 03:18:16.326761",
  "doctype": "DocType",
  "document_type": "System",
- "documentation": "https://docs.frappe.io/erpnext/user/manual/en/system-settings",
  "engine": "InnoDB",
  "field_order": [
   "localization",
@@ -134,8 +133,8 @@
   "server_name",
   "agent_instructions",
   "additional_mcp_roles",
-  "frappectl_section",
-  "frappectl_help"
+  "other_programs_section",
+  "other_programs_help"
  ],
  "fields": [
   {
@@ -391,7 +390,7 @@
    "options": "OTP App\nSMS\nEmail"
   },
   {
-   "default": "Frappe Framework",
+   "default": "ClickNBalance",
    "depends_on": "enable_two_factor_auth",
    "fieldname": "otp_issuer_name",
    "fieldtype": "Data",
@@ -472,7 +471,7 @@
    "label": "Reports"
   },
   {
-   "default": "Frappe",
+   "default": "ClickNBalance",
    "description": "The application name will be used in the Login page.",
    "fieldname": "app_name",
    "fieldtype": "Data",
@@ -852,7 +851,6 @@
   },
   {
    "default": "0",
-   "documentation_url": "https://docs.frappe.io/framework/user/en/desk/reports/script-report#snapshot-reports",
    "fieldname": "enable_snapshot_reports",
    "fieldtype": "Check",
    "label": "Enable Snapshot Reports"
@@ -914,12 +912,12 @@
    "options": "MCP Access Role"
   },
   {
-   "fieldname": "frappectl_section",
+   "fieldname": "other_programs_section",
    "fieldtype": "Section Break",
-   "label": "frappectl"
+   "label": "Other Programs"
   },
   {
-   "fieldname": "frappectl_help",
+   "fieldname": "other_programs_help",
    "fieldtype": "HTML"
   }
  ],

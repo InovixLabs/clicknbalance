@@ -3,20 +3,21 @@
   "description": "ClickNBalance, a business management platform. Based on ERPNext and Frappe HR",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/InovixLabs/erpnext.git"
+    "url": "git+https://github.com/InovixLabs/clicknbalance.git"
   },
-  "homepage": "https://github.com/InovixLabs/erpnext",
+  "homepage": "https://github.com/InovixLabs/clicknbalance",
   "author": "InovixLabs <support@inovixlabs.com>",
   "contributors": [
     "Frappe Technologies Pvt. Ltd."
   ],
   "license": "GPL-3.0",
   "bugs": {
-    "url": "https://github.com/InovixLabs/erpnext/issues"
+    "url": "https://github.com/InovixLabs/clicknbalance/issues"
   },
   "scripts": {
     "postinstall": "cd banking && yarn install && cd ../islands && yarn install && cd ../employee_app && yarn install && cd ../roster && yarn install",
     "dev": "cd banking && yarn dev",
+    "prebuild": "node tools/check-core.mjs",
     "build": "cd banking && yarn build && cd ../islands && yarn build && cd ../employee_app && yarn build && cd ../roster && yarn build",
     "test:js": "node --test \"erpnext/tests/js/**/*.test.mjs\""
   },

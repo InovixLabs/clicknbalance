@@ -4,7 +4,6 @@
  "autoname": "field:title",
  "creation": "2026-08-03 17:10:00",
  "doctype": "DocType",
- "documentation": "https://docs.frappe.io/framework/user/en/desk/workspace",
  "engine": "InnoDB",
  "field_order": [
   "title",
@@ -107,7 +106,7 @@
    "label": "Not a Desk Shell"
   },
   {
-   "description": "The kinds of item a site or a user may add to this sidebar. Blank means every addable kind Frappe or this sidebar's app ships.",
+   "description": "The kinds of item a site or a user may add to this sidebar. Blank means every addable kind the framework or this sidebar's app ships.",
    "fieldname": "allowed_item_types",
    "fieldtype": "Table MultiSelect",
    "label": "Allowed Item Types",

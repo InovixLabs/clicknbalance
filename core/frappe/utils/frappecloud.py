@@ -1,11 +1,7 @@
-import frappe
-
-FRAPPE_CLOUD_DOMAINS = ("frappe.cloud", "erpnext.com", "frappehr.com", "frappe.dev")
+# Copyright (c) 2026, InovixLabs
+# License: MIT. See LICENSE
 
 
 def on_frappecloud() -> bool:
-	"""Returns true if running on Frappe Cloud.
-
-
-	Useful for modifying few features for better UX."""
-	return frappe.local.site.endswith(FRAPPE_CLOUD_DOMAINS)
+	"""Add-on apps ask this. ClickNBalance never runs on that service."""
+	return False

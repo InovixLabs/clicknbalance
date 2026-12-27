@@ -95,25 +95,20 @@ function openFlow() {
 function copyPrompt() {
 	const site = import.meta.env.DEV ? window.site_url : window.location.origin
 	const app = store.activeApp
-	const skill =
-		"- Install the `studio-app-building` skill from `frappe/frappe` with `npx skills` and read its SKILL.md."
 	const preview = `- When you finish a task, list the pages you changed with their preview links under \`${site}/dev/${app?.route}\`, so I can check them.`
 
 	const lines = app?.is_standard
 		? [
 				`Work with me on the Studio app \`${app.name}\` on \`${site}\`. ` +
-					`It is a standard app: its files are in the \`studio\` folder of the Frappe app \`${app.frappe_app}\` on this bench.`,
+					`It is a standard app: its files are in the \`studio\` folder of the app \`${app.frappe_app}\` on this bench.`,
 				"",
-				skill,
 				`- Edit the app's files. Keep \`bench --site ${window.site_name} watch-studio\` running so the site imports your changes.`,
 				preview,
 			]
 		: [
 				`Work with me on the Studio app \`${app?.name}\` on \`${site}\`.`,
 				"",
-				skill,
-				"- Talk to the site with frappectl. Install it with `uv tool install frappectl` and read `frappectl guide`.",
-				`- If frappectl is not logged in to this site, stop and ask me to run \`frappectl auth login ${site} --writable\`. ` +
+				`- Talk to the site through its REST API, \`${site}/api/v2\`. If you have no access, stop and ask me for an API key. ` +
 					"Never create or change users, passwords or API keys yourself.",
 				preview,
 			]

@@ -1,7 +1,8 @@
 [project]
 name = "frappe"
 authors = [
-    { name = "Frappe Technologies Pvt Ltd", email = "developers@frappe.io"}
+    { name = "Frappe Technologies Pvt Ltd" },
+    { name = "InovixLabs", email = "support@inovixlabs.com" },
 ]
 description = "Metadata driven, full-stack low code web framework"
 requires-python = ">=3.14,<3.15"
@@ -25,7 +26,7 @@ dependencies = [
     # do NOT add loose requirements on PyMySQL versions.
     "PyMySQL==1.1.2",
     "pypdf==6.21.4",
-    "PyPika @ git+https://github.com/frappe/pypika@054ffb18a0a60f3c3f472dcce86116fd86db1188",
+    "PyPika==0.51.1+clicknbalance",
     "mysqlclient==2.3.0",
     "PyQRCode~=1.2.1",
     "python-barcode~=0.16.1",
@@ -41,7 +42,7 @@ dependencies = [
     "cssutils~=2.15.0",
     "email-reply-parser~=0.5.12",
     "Faker~=40.43.0",
-    "gunicorn @ git+https://github.com/frappe/gunicorn@f189de0ec3143581d8826f707343fa36c3fb0184",
+    "gunicorn==23.0.0+clicknbalance",
     "html5lib~=1.1",
     "ipython~=9.17.1",
     "ldap3~=2.9.1",
@@ -115,10 +116,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://frappe.io/framework"
-Repository = "https://github.com/frappe/frappe.git"
-Documentation = "https://docs.frappe.io/framework"
-"Bug Reports" = "https://github.com/frappe/frappe/issues"
+Homepage = "https://github.com/InovixLabs/clicknbalance"
+Repository = "https://github.com/InovixLabs/clicknbalance.git"
+"Bug Reports" = "https://github.com/InovixLabs/clicknbalance/issues"
 
 [project.optional-dependencies]
 dev = [
@@ -189,6 +189,7 @@ env = { FLOW_SERVER_MANAGER = "supervisor", FLOW_IDLE_EXIT_SECONDS = "600" }
 line-length = 110
 target-version = "py313"
 exclude = [
+    "libraries",
     "**/doctype/*/boilerplate/*.py" # boilerplate are template strings, not valid python
 ]
 
@@ -247,8 +248,10 @@ exclude-newer = "7 days"
 exclude-newer-package = { pypdf = false, filelock = false } # drop pypdf after 2026-11-04, filelock after 2026-12-11
 
 [tool.uv.sources]
-# Installs through uv (bench, Pilot) take the harness from this checkout, so it ships with frappe. pip installs and frappe's wheel still take the PyPI pin above.
+# Our own copies in this folder. Only uv reads this table, so installing needs uv; pip stops at the versions above.
 frappe-flow = { path = "flow/harness", editable = true }
+pypika = { path = "libraries/pypika" }
+gunicorn = { path = "libraries/gunicorn" }
 
 [tool.mypy]
 strict = false

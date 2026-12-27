@@ -42,7 +42,6 @@ A clear and concise description of any alternative solutions or features you've 
 Add any other context or screenshots about the feature request here.
 
 **Environment**
-- ClickNBalance Version: <!-- Find this in Help > About, e.g. v15.12.0 -->
-- Frappe Version: <!-- Find this in Help > About, e.g. v15.10.0 -->
+- ClickNBalance Version: <!-- Find this in Help > About, e.g. v17.0.0 -->
 - Deployment: <!-- Cloud / Self-hosted -->
 

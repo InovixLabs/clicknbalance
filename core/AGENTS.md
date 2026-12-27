@@ -1,6 +1,6 @@
 # Agent instructions
 
-Frappe is a web framework: Python backend, JavaScript desk UI, MariaDB or Postgres. ERPNext, HRMS, CRM and other apps are built on it, so every change here affects them.
+This is ClickNBalance Core, a web framework: Python backend, JavaScript desk UI, MariaDB or Postgres. Its package is named `frappe` (see [MAINTAINING.md](../MAINTAINING.md) for the names, and for what must keep an old one). ClickNBalance (`../erpnext`) is built on it, and add-ons such as Insights and POS Awesome, so every change here affects them.
 
 Maintainers review every pull request against [code_review.md](code_review.md). Follow this file while you work, and check your diff against that one before you open the pull request.
 
@@ -27,7 +27,7 @@ Creating or changing a print format: read [skills/print-formats/SKILL.md](skills
 - Before you remove a guard, override or fallback, read the commit that added it and prove every case it handled is gone.
 - Grep the tests that call the function you changed, directly or through a wrapper such as a whitelisted method. Existing tests that rely on the old behaviour will fail, so update them in the same pull request. Never weaken a test to make your change pass: do not delete it, loosen an assertion, or move a case from rejected to accepted, unless the old behaviour is the bug. Then say so in the pull request.
 - When you find dead code in the path, delete it. Do not build around it. Delete what your change leaves unused.
-- Before you change a public function, whitelisted method, hook or JS API, grep its callers in frappe, erpnext and hrms. Add new arguments last, with a default. Never flip a default.
+- Before you change a public function, whitelisted method, hook or JS API, grep its callers in this folder and in `../erpnext`, and remember that add-ons may call it. Add new arguments last, with a default. Never flip a default.
 - Smallest correct diff. No reformatting, renames or moves in code you did not need to touch. One fix per pull request.
 - No comments that narrate the code, the bug or your change ("Fix for #123", "now we also check ..."). The reasoning goes in the pull request description. Keep a short comment only for a non-obvious workaround. Some files already have long comments; do not copy that style.
 - Business logic and validation on the server. Change DocType JSON through the UI, never by hand. Every user-facing string goes through `_()` or `__()`. Validation errors use `frappe.throw(msg, title=_(...))`.
@@ -40,7 +40,7 @@ Creating or changing a print format: read [skills/print-formats/SKILL.md](skills
 - Review your diff against [code_review.md](code_review.md), section by section, and fix what you find.
 - Read the final diff line by line: no debug code, no unrelated files.
 - List every comment line your diff adds (`git diff develop -U0 | grep -E '^\+\s*(#|//|/\*|\*)'`). Delete each one that says what the code does, what was wrong before, or why you changed it. That belongs in the pull request. Keep a docstring that tells callers something the signature does not, such as a limit or a side effect.
-- Target `develop`. Backports go through Mergify. The title and every commit use [Conventional Commits](https://www.conventionalcommits.org/): `fix:`, `feat:`, `refactor:`, `perf:`, `chore:`, and `!` for a breaking change.
+- Target `develop`. The title and every commit use [Conventional Commits](https://www.conventionalcommits.org/): `fix:`, `feat:`, `refactor:`, `perf:`, `chore:`, and `!` for a breaking change.
 
 ## The pull request description
 
@@ -63,7 +63,7 @@ Closes #<issue>
 
 - Claim you ran, reproduced or tested something you did not.
 - Add a field, flag, setting or endpoint when an existing one already does the job.
-- Put ERPNext, CRM or Drive logic inside the framework.
+- Put logic of ClickNBalance or an add-on inside the framework.
 - Use `ignore_permissions=True` or a blanket role grant to fix a workflow.
 - Commit inside document events.
 - Add work to every request or desk boot for a rare case.

@@ -5,7 +5,6 @@
  "creation": "2024-06-11 16:39:01.323289",
  "doctype": "DocType",
  "document_type": "Setup",
- "documentation": "https://docs.frappe.io/erpnext/user/manual/en/email-account",
  "engine": "InnoDB",
  "field_order": [
   "account_section",
@@ -508,7 +507,6 @@
   },
   {
    "default": "0",
-   "documentation_url": "https://docs.frappe.io/erpnext/user/manual/en/linking-emails-to-document",
    "fieldname": "enable_automatic_linking",
    "fieldtype": "Check",
    "hide_days": 1,
@@ -647,11 +645,10 @@
    "label": "Incoming"
   },
   {
-   "default": "https://frappemail.com",
    "depends_on": "eval: doc.service == \"Frappe Mail\"",
    "fieldname": "frappe_mail_site",
    "fieldtype": "Data",
-   "label": "Frappe Mail Site",
+   "label": "Mail API Site",
    "mandatory_depends_on": "eval: doc.service == \"Frappe Mail\""
   },
   {
@@ -676,7 +673,7 @@
    "depends_on": "eval: (doc.service == \"Frappe Mail\" && doc.auth_method != \"Basic\" && !doc.__islocal && !doc.__unsaved)",
    "fieldname": "validate_frappe_mail_settings",
    "fieldtype": "Button",
-   "label": "Validate Frappe Mail Settings"
+   "label": "Validate Mail API Settings"
   },
   {
    "depends_on": "eval: doc.service == \"Frappe Mail\" && doc.auth_method == \"Basic\"",
