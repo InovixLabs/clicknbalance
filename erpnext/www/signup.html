@@ -1,0 +1,283 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ title | e }}{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block breadcrumbs %}{% endblock %}
+{% block header %}{% endblock %}
+
+{% block page_content %}
+<style>
+	.signup { max-width: 640px; margin: 24px auto 64px; }
+	.signup > img { width: 40px; height: 40px; }
+	.signup h1 { font-size: 26px; margin: 16px 0 8px; }
+	.signup .lead-text { white-space: pre-line; color: var(--text-muted, #60666e); margin-bottom: 24px; }
+	.signup .panel { background: var(--fg-color, #fff); border: 1px solid var(--border-color, #e2e4e8);
+		border-radius: 12px; padding: 24px; }
+	.signup .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+	.signup label { font-weight: 500; }
+	.signup .form-group { margin-bottom: 16px; }
+	.signup .address { display: flex; align-items: center; }
+	.signup .address input { flex: 1 1 160px; min-width: 0; }
+	.signup .address span { padding-left: 8px; overflow-wrap: anywhere; }
+	.signup .hint { font-size: 13px; min-height: 18px; margin-top: 4px; color: var(--text-muted, #60666e); }
+	.signup .hint.good { color: #1a7f37; }
+	.signup .hint.bad, .signup .problem { color: #b42318; }
+	.signup .plans { display: grid; gap: 8px; margin: 0 0 20px; padding: 0; border: 0; }
+	.signup .plans legend { font-size: inherit; font-weight: 500; }
+	.signup .plan { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 12px; padding: 12px 14px; margin: 0;
+		border: 1px solid var(--border-color, #d5d8dd); border-radius: 8px; cursor: pointer; font-weight: 400; }
+	.signup .plan:has(input:checked) { border-color: #1f2328; box-shadow: inset 0 0 0 1px #1f2328; }
+	.signup .plan input { grid-row: 1 / span 2; margin-top: 4px; }
+	.signup .plan .facts { grid-column: 2 / -1; font-size: 13px; color: var(--text-muted, #60666e); }
+	.signup .waiting { height: 6px; border-radius: 3px; overflow: hidden; background: #e9ebee; margin: 16px 0; }
+	.signup .waiting i { display: block; height: 100%; width: 35%; background: #1f2328; border-radius: 3px;
+		animation: signup-wait 1.6s ease-in-out infinite; }
+	@keyframes signup-wait { from { margin-left: -35%; } to { margin-left: 100%; } }
+	@media (prefers-reduced-motion: reduce) { .signup .waiting i { animation: none; width: 100%; } }
+	@media (max-width: 560px) { .signup .row-2 { grid-template-columns: 1fr; } .signup .panel { padding: 16px; } }
+</style>
+
+<div class="signup" id="signup" data-confirm="{{ confirm_key | e }}" data-key="{{ progress_key | e }}">
+	<img src="/assets/erpnext/images/clicknbalance-icon.svg" alt="" width="40" height="40">
+
+	<section data-view="form" {% if confirm_key or progress_key %}hidden{% endif %}>
+		<h1>{{ title | e }}</h1>
+		{% if not open or not plans %}
+		<div class="panel">{{ _("Sign-up is closed at the moment.") }}
+			{% if settings.support_contact %}<br>{{ settings.support_contact | e }}{% endif %}</div>
+		{% else %}
+		<p class="lead-text">{{ (settings.signup_text or "") | e }}</p>
+		<form class="panel" id="signup-form">
+			<div class="form-group">
+				<label for="organization">{{ _("Organization") }}</label>
+				<input class="form-control" id="organization" name="organization" maxlength="140" required autocomplete="organization">
+			</div>
+			<div class="form-group">
+				<label for="web_address">{{ _("Web address of your site") }}</label>
+				<div class="address">
+					<input class="form-control" id="web_address" name="web_address" maxlength="40" required
+						autocapitalize="none" spellcheck="false" autocomplete="off" aria-describedby="address-hint">
+					<span>.{{ settings.base_domain | e }}</span>
+				</div>
+				<div class="hint" id="address-hint" role="status">{{ _("Small letters, numbers and hyphens. It cannot be changed later.") }}</div>
+			</div>
+			<div class="row-2">
+				<div class="form-group">
+					<label for="contact_name">{{ _("Your full name") }}</label>
+					<input class="form-control" id="contact_name" name="contact_name" maxlength="140" required autocomplete="name">
+				</div>
+				<div class="form-group">
+					<label for="phone">{{ _("Phone (optional)") }}</label>
+					<input class="form-control" id="phone" name="phone" type="tel" maxlength="30" autocomplete="tel">
+				</div>
+				<div class="form-group">
+					<label for="email">{{ _("Email") }}</label>
+					<input class="form-control" id="email" name="email" type="email" maxlength="140" required autocomplete="email">
+				</div>
+				<div class="form-group">
+					<label for="password">{{ _("Password") }}</label>
+					<input class="form-control" id="password" name="password" type="password" required minlength="8" autocomplete="new-password">
+				</div>
+			</div>
+			<div class="form-group">
+				<label for="country">{{ _("Country") }}</label>
+				<select class="form-control" id="country" name="country" required>
+					<option value=""></option>
+					{% for country in countries %}
+					<option value="{{ country | e }}" {% if country == settings.default_country %}selected{% endif %}>{{ _(country) | e }}</option>
+					{% endfor %}
+				</select>
+			</div>
+			<fieldset class="plans form-group">
+				<legend>{{ _("Plan") }}</legend>
+				{% for plan in plans %}
+				<label class="plan">
+					<input type="radio" name="plan" value="{{ plan.name | e }}" required {% if loop.first %}checked{% endif %}>
+					<strong>{{ plan.name | e }}</strong>
+					<span>{{ plan.price_text | e }}</span>
+					<span class="facts">{{ plan.facts | e }}{% if plan.description %}<br>{{ plan.description | e }}{% endif %}</span>
+				</label>
+				{% endfor %}
+			</fieldset>
+			{% if settings.terms_url %}
+			<div class="form-group">
+				<label><input type="checkbox" name="accept_terms" value="1" required>
+					<a href="{{ settings.terms_url | e }}" target="_blank" rel="noopener">{{ _("I accept the terms") }}</a></label>
+			</div>
+			{% endif %}
+			<p class="problem" id="signup-problem" role="alert" hidden></p>
+			<button class="btn btn-primary btn-block w-100" type="submit">{{ _("Create My Site") }}</button>
+		</form>
+		{% endif %}
+	</section>
+
+	<section data-view="confirm" {% if not confirm_key %}hidden{% endif %}>
+		<h1>{{ _("Confirm your email address") }}</h1>
+		<div class="panel">
+			<p class="problem" id="confirm-problem" role="alert" hidden></p>
+			<button class="btn btn-primary" id="confirm-button">{{ _("Confirm and Create My Site") }}</button>
+		</div>
+	</section>
+
+	<section data-view="email" hidden>
+		<h1>{{ _("Check your email") }}</h1>
+		<div class="panel">{{ _("We have sent you a link. Open it to create your site.") }}</div>
+	</section>
+
+	<section data-view="creating" hidden>
+		<h1>{{ _("Your site is being created") }}</h1>
+		<div class="panel">
+			<div class="waiting"><i></i></div>
+			<p class="mb-0">{{ _("This takes a few minutes. You can keep this page open, or come back to its address later.") }}</p>
+		</div>
+	</section>
+
+	<section data-view="ready" hidden>
+		<h1>{{ _("Your site is ready") }}</h1>
+		<div class="panel">
+			<p>{{ _("Sign in with your email and the password you chose:") }} <strong id="ready-email"></strong></p>
+			<p id="ready-url"></p>
+			<a class="btn btn-primary" id="ready-link">{{ _("Open My Site") }}</a>
+		</div>
+	</section>
+
+	<section data-view="failed" hidden>
+		<h1>{{ _("We could not create your site yet") }}</h1>
+		<div class="panel">{{ _("We can see the problem and will look into it. You do not need to sign up again.") }}
+			{% if settings.support_contact %}<br>{{ settings.support_contact | e }}{% endif %}</div>
+	</section>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+frappe.ready(() => {
+	const root = document.getElementById("signup");
+	const form = document.getElementById("signup-form");
+	const show = (view) =>
+		root.querySelectorAll("[data-view]").forEach((section) => (section.hidden = section.dataset.view !== view));
+
+	async function call(method, args) {
+		const response = await fetch(`/api/method/erpnext.www.signup.${method}`, {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json",
+				Accept: "application/json",
+				"X-Frappe-CSRF-Token": frappe.csrf_token,
+			},
+			body: JSON.stringify(args),
+		});
+		const reply = await response.json().catch(() => ({}));
+		if (response.ok) return reply.message;
+		let message = "";
+		try {
+			message = JSON.parse(JSON.parse(reply._server_messages)[0]).message;
+		} catch (e) {
+			message = "";
+		}
+		const text = new DOMParser().parseFromString(message, "text/html").body.textContent;
+		throw new Error(text || {{ _("Something went wrong. Please try again.") | tojson }});
+	}
+
+	function problem(id, message) {
+		const place = document.getElementById(id);
+		place.textContent = message || "";
+		place.hidden = !message;
+	}
+
+	async function follow(key) {
+		try {
+			const progress = await call("get_progress", { key });
+			show(progress.state);
+			if (progress.state === "ready") {
+				document.getElementById("ready-email").textContent = progress.email;
+				document.getElementById("ready-url").textContent = progress.url.replace(/\/login$/, "");
+				document.getElementById("ready-link").href = progress.url;
+			} else if (progress.state === "creating") {
+				setTimeout(() => follow(key), 4000);
+			}
+		} catch (e) {
+			// the connection was lost for a moment
+			setTimeout(() => follow(key), 10000);
+		}
+	}
+
+	function start_following(key) {
+		history.replaceState(null, "", `/signup?key=${encodeURIComponent(key)}`);
+		window.scrollTo(0, 0);
+		follow(key);
+	}
+
+	if (root.dataset.key) {
+		show("creating");
+		follow(root.dataset.key);
+	}
+
+	document.getElementById("confirm-button").addEventListener("click", async (event) => {
+		event.target.disabled = true;
+		problem("confirm-problem");
+		try {
+			start_following((await call("confirm_email", { key: root.dataset.confirm })).key);
+		} catch (e) {
+			problem("confirm-problem", e.message);
+			event.target.disabled = false;
+		}
+	});
+
+	if (!form) return;
+	const address = form.elements.web_address;
+	const hint = document.getElementById("address-hint");
+	const first_hint = hint.textContent;
+	let typed_address = false;
+	let timer;
+
+	function check_address() {
+		clearTimeout(timer);
+		hint.className = "hint";
+		hint.textContent = first_hint;
+		if (!address.value) return;
+		const value = address.value;
+		timer = setTimeout(async () => {
+			try {
+				const { free, message } = await call("check_address", { web_address: value });
+				if (address.value !== value) return;
+				hint.className = `hint ${free ? "good" : "bad"}`;
+				hint.textContent = free ? {{ _("This address is free.") | tojson }} : message;
+			} catch (e) {
+				// signing up checks it again
+			}
+		}, 400);
+	}
+
+	address.addEventListener("input", () => {
+		typed_address = Boolean(address.value);
+		address.value = address.value.toLowerCase().replace(/[^a-z0-9-]/g, "");
+		check_address();
+	});
+	form.elements.organization.addEventListener("input", (event) => {
+		if (typed_address) return;
+		address.value = event.target.value
+			.normalize("NFKD")
+			.toLowerCase()
+			.replace(/[^a-z0-9]+/g, "-")
+			.slice(0, 40)
+			.replace(/^-+|-+$/g, "");
+		check_address();
+	});
+
+	form.addEventListener("submit", async (event) => {
+		event.preventDefault();
+		const button = form.querySelector("button[type=submit]");
+		button.disabled = true;
+		problem("signup-problem");
+		try {
+			start_following((await call("sign_up", Object.fromEntries(new FormData(form)))).key);
+		} catch (e) {
+			problem("signup-problem", e.message);
+			button.disabled = false;
+		}
+	});
+});
+</script>
+{% endblock %}

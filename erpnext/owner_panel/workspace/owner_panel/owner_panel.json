@@ -1,0 +1,120 @@
+{
+ "app": "erpnext",
+ "charts": [],
+ "content": "[{\"id\": \"opcard0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Customer Sites on Trial\", \"col\": 3}}, {\"id\": \"opcard1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Customer Sites\", \"col\": 3}}, {\"id\": \"opcard2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Suspended Customer Sites\", \"col\": 3}}, {\"id\": \"opcard3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Failed Sign-ups\", \"col\": 3}}, {\"id\": \"opql1\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Newest Customers\", \"col\": 6}}, {\"id\": \"opql2\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Needs Attention\", \"col\": 6}}]",
+ "creation": "2026-12-27 16:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "building-2",
+ "idx": 1,
+ "is_hidden": 0,
+ "label": "Owner Panel",
+ "links": [],
+ "modified": "2026-12-27 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Owner Panel",
+ "name": "Owner Panel",
+ "number_cards": [
+  {
+   "label": "Customer Sites on Trial",
+   "number_card_name": "Customer Sites on Trial"
+  },
+  {
+   "label": "Active Customer Sites",
+   "number_card_name": "Active Customer Sites"
+  },
+  {
+   "label": "Suspended Customer Sites",
+   "number_card_name": "Suspended Customer Sites"
+  },
+  {
+   "label": "Failed Sign-ups",
+   "number_card_name": "Failed Sign-ups"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [
+  {
+   "document_type": "Customer Site",
+   "label": "Newest Customers",
+   "quick_list_filter": "[]"
+  },
+  {
+   "document_type": "Customer Site",
+   "label": "Needs Attention",
+   "quick_list_filter": "[[\"Customer Site\", \"status\", \"in\", [\"Suspended\", \"Failed\"]]]"
+  }
+ ],
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "Platform Owner"
+  }
+ ],
+ "sequence_id": 0.5,
+ "shortcuts": [],
+ "sidebar_items": [
+  {
+   "child": 0,
+   "collapsible": 1,
+   "default_workspace": 0,
+   "icon": "house",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Overview",
+   "link_to": "Owner Panel",
+   "link_type": "Workspace",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "default_workspace": 0,
+   "icon": "building-2",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Customer Sites",
+   "link_to": "Customer Site",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "default_workspace": 0,
+   "icon": "layers",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Plans",
+   "link_to": "Site Plan",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "default_workspace": 0,
+   "icon": "settings",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Owner Panel Settings",
+   "link_to": "Owner Panel Settings",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link"
+  }
+ ],
+ "title": "Owner Panel"
+}

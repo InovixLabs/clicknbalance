@@ -1,0 +1,346 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:web_address",
+ "creation": "2026-12-27 16:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "organization",
+  "web_address",
+  "site_url",
+  "status_column",
+  "status",
+  "status_reason",
+  "plan",
+  "trial_ends_on",
+  "admin_section",
+  "contact_name",
+  "email",
+  "admin_column",
+  "phone",
+  "country",
+  "password",
+  "usage_section",
+  "users_used",
+  "companies_used",
+  "usage_column",
+  "last_active",
+  "usage_checked_on",
+  "own_limits_section",
+  "own_limits",
+  "limits_section",
+  "max_users",
+  "max_companies",
+  "modules_column",
+  "all_modules",
+  "modules",
+  "notes_section",
+  "notes",
+  "details_section",
+  "site_name",
+  "ready_on",
+  "details_column",
+  "error",
+  "signup_key",
+  "email_key",
+  "handover_password"
+ ],
+ "fields": [
+  {
+   "fieldname": "organization",
+   "fieldtype": "Data",
+   "in_global_search": 0,
+   "in_standard_filter": 1,
+   "label": "Organization",
+   "reqd": 1
+  },
+  {
+   "description": "The first part of the address: small letters, numbers and hyphens.",
+   "fieldname": "web_address",
+   "fieldtype": "Data",
+   "label": "Web Address",
+   "reqd": 1,
+   "set_only_once": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "site_url",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Site",
+   "options": "URL",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Creating",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Waiting for Email\nCreating\nTrial\nActive\nSuspended\nFailed\nRemoved",
+   "read_only": 1
+  },
+  {
+   "depends_on": "status_reason",
+   "fieldname": "status_reason",
+   "fieldtype": "Data",
+   "label": "Reason",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "plan",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Plan",
+   "options": "Site Plan",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.trial_ends_on || doc.status == \"Trial\"",
+   "description": "The site works until the end of this day.",
+   "fieldname": "trial_ends_on",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Trial Ends On",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "admin_section",
+   "fieldtype": "Section Break",
+   "label": "First Administrator"
+  },
+  {
+   "fieldname": "contact_name",
+   "fieldtype": "Data",
+   "label": "Full Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email",
+   "reqd": 1
+  },
+  {
+   "fieldname": "admin_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "options": "Country",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.__islocal",
+   "description": "Kept only until the site is ready. Leave it empty to have one made: you can see it once, after the site is ready.",
+   "fieldname": "password",
+   "fieldtype": "Password",
+   "label": "Password",
+   "no_copy": 1
+  },
+  {
+   "depends_on": "usage_checked_on",
+   "fieldname": "usage_section",
+   "fieldtype": "Section Break",
+   "label": "Usage"
+  },
+  {
+   "fieldname": "users_used",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Users",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "companies_used",
+   "fieldtype": "Int",
+   "label": "Companies",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "usage_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_active",
+   "fieldtype": "Datetime",
+   "label": "Last Used",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "usage_checked_on",
+   "fieldtype": "Datetime",
+   "label": "Checked On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "own_limits_section",
+   "fieldtype": "Section Break",
+   "label": "Limits of This Customer"
+  },
+  {
+   "default": "0",
+   "fieldname": "own_limits",
+   "fieldtype": "Check",
+   "label": "Use Own Limits Instead of the Plan"
+  },
+  {
+   "depends_on": "own_limits",
+   "fieldname": "limits_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "description": "0 means no limit. Counts enabled users who can open the main screens. Portal logins are not counted.",
+   "fieldname": "max_users",
+   "fieldtype": "Int",
+   "label": "Users Allowed",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "description": "0 means no limit.",
+   "fieldname": "max_companies",
+   "fieldtype": "Int",
+   "label": "Companies Allowed",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "modules_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "all_modules",
+   "fieldtype": "Check",
+   "label": "All Modules"
+  },
+  {
+   "depends_on": "eval:!doc.all_modules",
+   "description": "The others are hidden from the menu and search of the customer, who cannot switch them on.",
+   "fieldname": "modules",
+   "fieldtype": "Table MultiSelect",
+   "label": "Modules",
+   "mandatory_depends_on": "eval:!doc.all_modules",
+   "options": "Site Plan Module"
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "description": "Only you see this.",
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "details_section",
+   "fieldtype": "Section Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "site_name",
+   "fieldtype": "Data",
+   "label": "Site Name",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "ready_on",
+   "fieldtype": "Datetime",
+   "label": "Ready On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "details_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "error",
+   "fieldname": "error",
+   "fieldtype": "Code",
+   "label": "What Went Wrong",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "signup_key",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Sign-up Key",
+   "no_copy": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "email_key",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Email Key",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "handover_password",
+   "fieldtype": "Password",
+   "hidden": 1,
+   "label": "Handover Password",
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-27 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Owner Panel",
+ "name": "Customer Site",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Platform Owner",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "organization,email",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "organization",
+ "track_changes": 1
+}

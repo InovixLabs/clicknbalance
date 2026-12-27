@@ -1,0 +1,179 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:plan_name",
+ "creation": "2026-12-27 16:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "plan_name",
+  "description",
+  "basic_column",
+  "enabled",
+  "show_on_signup",
+  "position",
+  "price_section",
+  "price",
+  "currency",
+  "billing_period",
+  "price_column",
+  "trial_days",
+  "limits_section",
+  "max_users",
+  "max_companies",
+  "modules_column",
+  "all_modules",
+  "modules"
+ ],
+ "fields": [
+  {
+   "fieldname": "plan_name",
+   "fieldtype": "Data",
+   "label": "Plan Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "description": "Shown on the sign-up page.",
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "basic_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_on_signup",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Offer on the Sign-up Page"
+  },
+  {
+   "default": "1",
+   "description": "Plans with a lower number come first.",
+   "fieldname": "position",
+   "fieldtype": "Int",
+   "label": "Position"
+  },
+  {
+   "fieldname": "price_section",
+   "fieldtype": "Section Break",
+   "label": "Price and Trial"
+  },
+  {
+   "description": "Shown on the sign-up page. Nothing is charged yet.",
+   "fieldname": "price",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Price",
+   "non_negative": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "default": "Month",
+   "fieldname": "billing_period",
+   "fieldtype": "Select",
+   "label": "Billed Every",
+   "options": "Month\nYear"
+  },
+  {
+   "fieldname": "price_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "The site is suspended when the trial ends, unless you activate it. 0 means no trial: the site is active at once.",
+   "fieldname": "trial_days",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Trial Days",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "limits_section",
+   "fieldtype": "Section Break",
+   "label": "What the Plan Includes"
+  },
+  {
+   "default": "0",
+   "description": "0 means no limit. Counts enabled users who can open the main screens. Portal logins are not counted.",
+   "fieldname": "max_users",
+   "fieldtype": "Int",
+   "label": "Users Allowed",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "description": "0 means no limit.",
+   "fieldname": "max_companies",
+   "fieldtype": "Int",
+   "label": "Companies Allowed",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "modules_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "all_modules",
+   "fieldtype": "Check",
+   "label": "All Modules"
+  },
+  {
+   "depends_on": "eval:!doc.all_modules",
+   "description": "The others are hidden from the menu and search of the customer, who cannot switch them on.",
+   "fieldname": "modules",
+   "fieldtype": "Table MultiSelect",
+   "label": "Modules",
+   "mandatory_depends_on": "eval:!doc.all_modules",
+   "options": "Site Plan Module"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [
+  {
+   "link_doctype": "Customer Site",
+   "link_fieldname": "plan"
+  }
+ ],
+ "modified": "2026-12-27 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Owner Panel",
+ "name": "Site Plan",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Platform Owner",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "position",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

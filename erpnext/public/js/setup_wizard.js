@@ -273,14 +273,19 @@ erpnext.setup.slides_settings = [
 				me.charts_modal(slide, chart_template);
 			});
 
+			// the first letter of each word
+			const get_abbr = (name) =>
+				name
+					.split(" ")
+					.map((word) => word.slice(0, 1))
+					.join("")
+					.slice(0, 10)
+					.toUpperCase();
+
 			slide
 				.get_input("company_name")
 				.on("input", function () {
-					let parts = slide.get_input("company_name").val().split(" ");
-					let abbr = $.map(parts, function (p) {
-						return p ? p.substr(0, 1) : null;
-					}).join("");
-					slide.get_field("company_abbr").set_value(abbr.slice(0, 10).toUpperCase());
+					slide.get_field("company_abbr").set_value(get_abbr($(this).val()));
 				})
 				.val(frappe.boot.sysdefaults.company_name || "")
 				.trigger("change");
@@ -297,7 +302,10 @@ erpnext.setup.slides_settings = [
 					}
 					slide.get_field("company_abbr").set_value(abbr);
 				})
-				.val(frappe.boot.sysdefaults.company_abbr || "")
+				.val(
+					frappe.boot.sysdefaults.company_abbr ||
+						get_abbr(frappe.boot.sysdefaults.company_name || "")
+				)
 				.trigger("change");
 		},
 

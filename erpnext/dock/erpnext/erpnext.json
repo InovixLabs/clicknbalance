@@ -96,13 +96,21 @@
   {
    "added": 0,
    "hidden": 0,
+   "icon": "portal-user-soft",
+   "link_to": "Owner Panel",
+   "link_type": "Sidebar",
+   "title": "Owner Panel"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
    "icon": "sliders-soft",
    "link_to": "Settings",
    "link_type": "Sidebar",
    "title": "Settings"
   }
  ],
- "modified": "2026-12-25 16:00:00.000000",
+ "modified": "2026-12-27 16:00:00.000000",
  "modified_by": "Administrator",
  "name": "erpnext",
  "owner": "Administrator",

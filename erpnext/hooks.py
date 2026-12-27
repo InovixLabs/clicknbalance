@@ -105,6 +105,7 @@ doctype_js = {
 	"Journal Entry": "public/hr/js/erpnext/journal_entry.js",
 	"Delivery Trip": "public/hr/js/erpnext/delivery_trip.js",
 	"Bank Transaction": "public/hr/js/erpnext/bank_transaction.js",
+	"Module Settings": "public/js/site_plan_module_settings.js",
 }
 doctype_list_js = {
 	"Code List": [
@@ -159,6 +160,7 @@ after_install = "erpnext.setup.install.after_install"
 after_migrate = [
 	"erpnext.setup.install.remove_external_docs_links",
 	"erpnext.hr_core.setup.update_select_perm_after_install",
+	"erpnext.owner_panel.setup.after_migrate",
 ]
 
 after_app_install = "erpnext.setup.install.after_app_install"
@@ -412,6 +414,9 @@ sounds = [
 has_upload_permission = {"Employee": "erpnext.setup.doctype.employee.employee.has_upload_permission"}
 
 permission_query_conditions = {
+	"Customer Site": "erpnext.owner_panel.access.get_permission_query_conditions",
+	"Site Plan": "erpnext.owner_panel.access.get_permission_query_conditions",
+	"Plan Module": "erpnext.owner_panel.access.get_permission_query_conditions",
 	"Employee": "erpnext.setup.doctype.employee.employee.get_permission_query_conditions",
 	"Asset Activity": "erpnext.assets.doctype.asset_activity.asset_activity.get_permission_query_conditions",
 	"Contract": "erpnext.crm.doctype.contract.contract.get_permission_query_conditions",
@@ -434,6 +439,11 @@ permission_query_conditions = {
 }
 
 has_permission = {
+	# the owner panel works on the owner's site only
+	"Customer Site": "erpnext.owner_panel.access.has_permission",
+	"Site Plan": "erpnext.owner_panel.access.has_permission",
+	"Plan Module": "erpnext.owner_panel.access.has_permission",
+	"Owner Panel Settings": "erpnext.owner_panel.access.has_permission",
 	"Employee": "erpnext.setup.doctype.employee.employee.has_permission",
 	"Asset Activity": "erpnext.assets.doctype.asset_activity.asset_activity.has_permission",
 	"Contract": "erpnext.crm.doctype.contract.contract.has_permission",
@@ -517,6 +527,7 @@ doc_events = {
 		"validate": [
 			"erpnext.setup.doctype.employee.employee.validate_employee_role",
 			"erpnext.hr_core.overrides.employee_master.update_approver_user_roles",
+			"erpnext.setup.site_plan.check_user_limit",
 		],
 		"on_update": "erpnext.portal.utils.set_default_role",
 	},
@@ -568,6 +579,7 @@ doc_events = {
 		"on_update_after_submit": "erpnext.hr.doctype.expense_claim.expense_claim.update_payment_for_expense_claim",
 	},
 	"Company": {
+		"before_insert": "erpnext.setup.site_plan.check_company_limit",
 		"after_insert": "erpnext.setup.approvals.after_insert_company",
 		"after_rename": [
 			"erpnext.regional.rename_vat_settings",
@@ -693,6 +705,7 @@ scheduler_events = {
 		"erpnext.support.doctype.service_level_agreement.service_level_agreement.fail_overdue_agreements",
 	],
 	"hourly_long": [
+		"erpnext.owner_panel.provisioning.check_customer_sites",
 		"erpnext.hr.doctype.shift_type.shift_type.update_last_sync_of_checkin",
 		"erpnext.hr.doctype.shift_type.shift_type.process_auto_attendance_for_all_shifts",
 		"erpnext.hr.doctype.shift_schedule_assignment.shift_schedule_assignment.process_auto_shift_creation",
@@ -767,6 +780,9 @@ scheduler_events = {
 	],
 }
 
+get_website_user_home_page = "erpnext.owner_panel.access.get_home_page"
+
+before_request = ["erpnext.setup.site_plan.stop_if_suspended"]
 after_request = ["erpnext.setup.utils.strip_frappe_page_comment"]
 
 email_brand_image = "assets/erpnext/images/clicknbalance-logo.png"
@@ -990,6 +1006,7 @@ extend_bootinfo = [
 	"erpnext.startup.boot.bootinfo",
 	"erpnext.setup.module_switches.add_to_boot",
 	"erpnext.startup.optional_apps.hide_unavailable_pages",
+	"erpnext.setup.site_plan.add_to_boot",
 ]
 
 

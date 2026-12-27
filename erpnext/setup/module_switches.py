@@ -11,11 +11,17 @@ A switch covers either a whole section of the menu or one part of a section, suc
 - The entries of a part are taken out of the menu in the browser (`module_switches.js`), from the list
   that `add_to_boot` sends.
 
+On a customer's site, the modules that their plan leaves out are off whatever the switches say (`site_plan`).
+
 A screen that is also listed under a module that is still on stays, there and in search.
 """
 
 import frappe
 from frappe.utils import cint
+
+from erpnext.owner_panel.access import MODULE as OWNER_PANEL
+from erpnext.owner_panel.access import is_owner_site
+from erpnext.setup.site_plan import get_switches_not_in_plan
 
 # field in Module Settings: the module of the section's sidebar
 SECTIONS = {
@@ -77,7 +83,7 @@ def get_switched_off() -> set[str]:
 		off = [switch for switch in (*SECTIONS, *PARTS) if not cint(saved.get(switch, 1))]
 		off += [name for name, part in PARTS.items() if part.section in off and name not in off]
 		frappe.cache.set_value("switched_off_modules", off)
-	return set(off)
+	return set(off) | get_switches_not_in_plan((*SECTIONS, *PARTS))
 
 
 def get_switches_of_modules() -> dict[str, set[str]]:
@@ -211,7 +217,10 @@ class ModuleSwitchUser:
 
 	def get_blocked_modules(self):
 		blocked = super().get_blocked_modules()
-		return [*blocked, *sorted(get_hidden_modules() - set(blocked))]
+		hidden = get_hidden_modules()
+		if not is_owner_site():
+			hidden.add(OWNER_PANEL)
+		return [*blocked, *sorted(hidden - set(blocked))]
 
 
 def add_to_boot(bootinfo):
