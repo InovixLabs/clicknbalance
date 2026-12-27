@@ -11,6 +11,9 @@ from frappe.utils.password_strength import test_password_strength
 
 from erpnext.owner_panel.access import is_owner_site
 from erpnext.owner_panel.doctype.customer_site.customer_site import validate_web_address
+from erpnext.owner_panel.legal import get_legal_links
+from erpnext.setup.branding import COMPANY, PRODUCT
+from erpnext.setup.site_plan import find_email
 
 no_cache = 1
 
@@ -26,6 +29,15 @@ def get_context(context):
 	context.confirm_key = frappe.form_dict.get("confirm") or ""
 	context.progress_key = frappe.form_dict.get("key") or ""
 	context.open = is_open()
+	context.legal_links = get_legal_links()
+	context.company = COMPANY
+	context.product = PRODUCT
+	context.support_email = find_email(settings.support_contact)
+	context.metatags = {
+		"title": context.title,
+		"description": settings.signup_text or "",
+		"image": "/assets/erpnext/images/clicknbalance-logo.png",
+	}
 	context.plans = get_plans()
 	context.countries = frappe.get_all("Country", pluck="name", order_by="name")
 	return context
@@ -64,7 +76,9 @@ def get_plans() -> list[dict]:
 		facts = []
 		if plan.trial_days:
 			facts.append(_("{0} days free trial").format(plan.trial_days))
-		facts.append(_("Up to {0} users").format(plan.max_users) if plan.max_users else _("Any number of users"))
+		facts.append(
+			_("Up to {0} users").format(plan.max_users) if plan.max_users else _("Any number of users")
+		)
 		plan.facts = " · ".join(facts)
 	return plans
 
@@ -109,7 +123,8 @@ def sign_up(
 	for value in (organization, contact_name, email, password, country, plan):
 		if not (value or "").strip():
 			frappe.throw(_("Please fill in every field."))
-	if settings.terms_url and not cint(accept_terms):
+	has_terms = bool(get_legal_links())
+	if has_terms and not cint(accept_terms):
 		frappe.throw(_("Please accept the terms."))
 	validate_email_address(email, throw=True)
 	if not frappe.db.exists("Site Plan", {"name": plan, "enabled": 1, "show_on_signup": 1}):
@@ -128,6 +143,7 @@ def sign_up(
 			"password": password,
 			"country": country,
 			"plan": plan,
+			"terms_accepted_on": now_datetime() if has_terms else None,
 		}
 	)
 	doc.flags.from_signup = True

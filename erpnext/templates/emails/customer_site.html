@@ -1,0 +1,21 @@
+<h1 class="email-title">{{ title | e }}</h1>
+<div class="email-body">
+	{% if contact_name %}<p>{{ _("Hi {0},").format(contact_name) | e }}</p>{% endif %}
+	{% for line in lines %}
+	<p>{{ line | e }}</p>
+	{% endfor %}
+	{% if button %}
+	<div class="email-action">
+		<a class="email-btn email-btn-primary" href="{{ button[1] | e }}">{{ button[0] | e }}</a>
+	</div>
+	<div class="email-copy">
+		<p>{{ _("Or copy and paste:") }}</p>
+		<a href="{{ button[1] | e }}">{{ button[1] | e }}</a>
+	</div>
+	{% endif %}
+	{% if note %}<p class="email-ignore">{{ note | e }}</p>{% endif %}
+	<p class="email-ignore">
+		{{ _("Do you need help? Reply to this email or write to {0}.").format(support_email) | e }}
+		<br>{{ company | e }}{% for link in links %} &middot; <a href="{{ link.url | e }}">{{ link.label | e }}</a>{% endfor %}
+	</p>
+</div>

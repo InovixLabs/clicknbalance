@@ -7,6 +7,7 @@ import frappe
 from frappe import _
 
 from erpnext.owner_panel.access import ROLE, is_owner_site
+from erpnext.owner_panel.legal import DRAFTS, fill_in_drafts
 from erpnext.setup.branding import COMPANY, SUPPORT_EMAIL
 from erpnext.setup.module_switches import PARTS, SECTIONS
 
@@ -56,6 +57,7 @@ def make_owner_site(
 		settings.reserved_addresses = "\n".join(RESERVED_ADDRESSES)
 	if not settings.support_contact:
 		settings.support_contact = SUPPORT_CONTACT
+	fill_in_drafts(settings)
 	settings.flags.ignore_permissions = True
 	settings.save()
 
@@ -110,6 +112,15 @@ def set_region(country: str) -> None:
 def after_migrate() -> None:
 	if is_owner_site():
 		sync_plan_modules()
+		add_legal_drafts()
+
+
+def add_legal_drafts() -> None:
+	settings = frappe.get_single("Owner Panel Settings")
+	fill_in_drafts(settings)
+	for field in DRAFTS:
+		if settings.get(field) != frappe.db.get_single_value(settings.doctype, field):
+			frappe.db.set_single_value(settings.doctype, field, settings.get(field))
 
 
 def sync_plan_modules() -> None:

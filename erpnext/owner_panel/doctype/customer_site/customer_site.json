@@ -40,6 +40,8 @@
   "details_section",
   "site_name",
   "ready_on",
+  "terms_accepted_on",
+  "reminded_of",
   "details_column",
   "error",
   "signup_key",
@@ -278,6 +280,21 @@
    "read_only": 1
   },
   {
+   "fieldname": "terms_accepted_on",
+   "fieldtype": "Datetime",
+   "label": "Terms Accepted On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "description": "The end of the trial that the last reminder was about.",
+   "fieldname": "reminded_of",
+   "fieldtype": "Date",
+   "label": "Reminder Sent for Trial Until",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
    "fieldname": "details_column",
    "fieldtype": "Column Break"
   },
@@ -316,7 +333,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-27 16:00:00.000000",
+ "modified": "2026-12-28 04:30:00.000000",
  "modified_by": "Administrator",
  "module": "Owner Panel",
  "name": "Customer Site",

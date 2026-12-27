@@ -1,0 +1,22 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ title | e }}{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block page_content %}
+<style>
+	.legal-page { max-width: 720px; margin: 24px auto 64px; }
+	.legal-page > img { display: block; margin-bottom: 16px; }
+	.legal-page .draft { padding: 12px 16px; margin: 0 0 24px; border: 1px solid #d9a441; border-radius: 8px; }
+	.legal-page .ql-editor { padding: 0; }
+</style>
+<div class="legal-page">
+	<img src="/assets/erpnext/images/clicknbalance-icon.svg" alt="ClickNBalance" width="40" height="40">
+	<h1>{{ title | e }}</h1>
+	{% if draft %}
+	<p class="draft">{{ _("This is a draft that only you can see. Publish it in Owner Panel Settings.") }}</p>
+	{% endif %}
+	{{ text }}
+</div>
+{% endblock %}

@@ -803,7 +803,10 @@ after_request = [
 	"erpnext.setup.developer_tools.remove_launcher",
 ]
 
-make_email_body_message = ["erpnext.setup.branding.set_sender_name"]
+make_email_body_message = [
+	"erpnext.setup.branding.set_sender_name",
+	"erpnext.setup.email_replies.set_reply_address",
+]
 
 email_brand_image = "assets/erpnext/images/clicknbalance-logo.png"
 

@@ -21,8 +21,13 @@
   "address_column",
   "use_https",
   "port",
+  "legal_section",
+  "show_legal_pages",
+  "terms_text",
+  "privacy_text",
   "trial_section",
   "trial_notice_days",
+  "email_customers",
   "unconfirmed_days",
   "trial_column",
   "support_contact"
@@ -79,10 +84,10 @@
    "label": "Text"
   },
   {
-   "description": "When set, people must accept the terms.",
+   "description": "Only when the terms are on another website. People must accept them to sign up.",
    "fieldname": "terms_url",
    "fieldtype": "Data",
-   "label": "Terms Page",
+   "label": "Terms Page Elsewhere",
    "options": "URL"
   },
   {
@@ -128,17 +133,46 @@
    "non_negative": 1
   },
   {
+   "fieldname": "legal_section",
+   "fieldtype": "Section Break",
+   "label": "Terms and Privacy"
+  },
+  {
+   "default": "0",
+   "description": "Opens /terms and /privacy to everyone, and people must accept them to sign up. Until then only you can see them. The texts start as a draft: have a lawyer check them.",
+   "fieldname": "show_legal_pages",
+   "fieldtype": "Check",
+   "label": "Publish These Pages"
+  },
+  {
+   "fieldname": "terms_text",
+   "fieldtype": "Text Editor",
+   "label": "Terms of Service"
+  },
+  {
+   "fieldname": "privacy_text",
+   "fieldtype": "Text Editor",
+   "label": "Privacy Policy"
+  },
+  {
    "fieldname": "trial_section",
    "fieldtype": "Section Break",
    "label": "Trials and Suspension"
   },
   {
    "default": "7",
-   "description": "Users see how many days are left when the trial ends within this many days.",
+   "description": "Users see how many days are left, and the customer gets one email, when the trial ends within this many days.",
    "fieldname": "trial_notice_days",
    "fieldtype": "Int",
    "label": "Days of Notice",
    "non_negative": 1
+  },
+  {
+   "default": "1",
+   "description": "When a trial is about to end or has ended, and when a site is suspended, opened again or closed. Needs an outgoing email account.",
+   "fieldname": "email_customers",
+   "fieldtype": "Check",
+   "label": "Email Customers About Their Site"
   },
   {
    "default": "7",
@@ -153,7 +187,7 @@
    "fieldtype": "Column Break"
   },
   {
-   "description": "Shown when a site is suspended or a limit is reached, such as your email and phone.",
+   "description": "Shown when a site is suspended or a limit is reached, such as your email and phone. Replies to our emails go to the first email address in it.",
    "fieldname": "support_contact",
    "fieldtype": "Small Text",
    "label": "How Customers Reach You"
@@ -162,7 +196,7 @@
  "index_web_pages_for_search": 0,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-27 16:00:00.000000",
+ "modified": "2026-12-28 04:30:00.000000",
  "modified_by": "Administrator",
  "module": "Owner Panel",
  "name": "Owner Panel Settings",

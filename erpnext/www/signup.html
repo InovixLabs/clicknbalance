@@ -30,6 +30,8 @@
 	.signup .plan:has(input:checked) { border-color: #1f2328; box-shadow: inset 0 0 0 1px #1f2328; }
 	.signup .plan input { grid-row: 1 / span 2; margin-top: 4px; }
 	.signup .plan .facts { grid-column: 2 / -1; font-size: 13px; color: var(--text-muted, #60666e); }
+	.signup .about { margin: 24px 0 0; font-size: 13px; color: var(--text-muted, #60666e); }
+	.signup .about a { color: inherit; text-decoration: underline; }
 	.signup .waiting { height: 6px; border-radius: 3px; overflow: hidden; background: #e9ebee; margin: 16px 0; }
 	.signup .waiting i { display: block; height: 100%; width: 35%; background: #1f2328; border-radius: 3px;
 		animation: signup-wait 1.6s ease-in-out infinite; }
@@ -100,10 +102,10 @@
 				</label>
 				{% endfor %}
 			</fieldset>
-			{% if settings.terms_url %}
+			{% if legal_links %}
 			<div class="form-group">
-				<label><input type="checkbox" name="accept_terms" value="1" required>
-					<a href="{{ settings.terms_url | e }}" target="_blank" rel="noopener">{{ _("I accept the terms") }}</a></label>
+				<label><input type="checkbox" name="accept_terms" value="1" required> {{ _("I accept:") }}
+					{% for link in legal_links %}<a href="{{ link.url | e }}" target="_blank" rel="noopener">{{ link.label | e }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</label>
 			</div>
 			{% endif %}
 			<p class="problem" id="signup-problem" role="alert" hidden></p>
@@ -147,6 +149,10 @@
 		<div class="panel">{{ _("We can see the problem and will look into it. You do not need to sign up again.") }}
 			{% if settings.support_contact %}<br>{{ settings.support_contact | e }}{% endif %}</div>
 	</section>
+
+	<p class="about">{{ _("{0} is made by {1}.").format(product, company) | e }}
+		{{ _("Questions?") }} <a href="mailto:{{ support_email | e }}">{{ support_email | e }}</a><br>
+		{% for link in legal_links %}<a href="{{ link.url | e }}">{{ link.label | e }}</a> &middot; {% endfor %}<a href="/legal-notices">{{ _("Legal notices") }}</a></p>
 </div>
 {% endblock %}
 

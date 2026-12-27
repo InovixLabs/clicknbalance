@@ -8,6 +8,7 @@ inside the site. A site without it, such as one that is not hosted for a custome
 """
 
 import json
+import re
 
 import frappe
 from frappe import _
@@ -15,7 +16,7 @@ from frappe.utils import cint, date_diff, escape_html, getdate, now_datetime
 from werkzeug.exceptions import HTTPException
 from werkzeug.wrappers import Response
 
-from erpnext.setup.branding import SUPPORT_EMAIL
+from erpnext.setup.branding import ICON, PRODUCT, SUPPORT_EMAIL
 
 
 def get_site_plan() -> frappe._dict:
@@ -24,6 +25,16 @@ def get_site_plan() -> frappe._dict:
 
 def get_support_contact() -> str:
 	return get_site_plan().support_contact or SUPPORT_EMAIL
+
+
+def get_support_email() -> str:
+	return find_email(get_support_contact())
+
+
+def find_email(contact: str | None) -> str:
+	"""The first email address in what the owner has written, which may be a phone number too."""
+	found = re.search(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", contact or "")
+	return found[0] if found else SUPPORT_EMAIL
 
 
 def count_users(but: str | None = None, lock: bool = False) -> int:
@@ -138,7 +149,15 @@ def stop_if_suspended() -> None:
 		)
 	else:
 		html = frappe.get_template("templates/includes/site_suspended.html").render(
-			{"title": title, "reason": reason, "contact": get_support_contact(), "lang": frappe.local.lang}
+			{
+				"title": title,
+				"reason": reason,
+				"contact": get_support_contact(),
+				"support_email": get_support_email(),
+				"product": PRODUCT,
+				"icon": ICON,
+				"lang": frappe.local.lang,
+			}
 		)
 		response = Response(html, mimetype="text/html", status=403)
 	raise SiteSuspended(response=response)

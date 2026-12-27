@@ -1,18 +1,20 @@
 # Copyright (c) 2026, Inovix Labs and contributors
 # For license information, please see license.txt
 
+from contextlib import contextmanager
 from pathlib import Path
 from unittest.mock import patch
 
 import frappe
 from frappe.utils import add_days, today
 
-from erpnext.owner_panel import provisioning
+from erpnext.owner_panel import customer_emails, provisioning
 from erpnext.owner_panel.access import MODULE, ROLE
+from erpnext.owner_panel.legal import get_legal_links
 from erpnext.owner_panel.setup import make_owner_site, sync_plan_modules
 from erpnext.setup.module_switches import PARTS, SECTIONS
 from erpnext.tests.utils import ERPNextTestSuite
-from erpnext.www import signup
+from erpnext.www import privacy, signup, terms
 
 SIGNUP = {
 	"organization": "Rupali Stores",
@@ -59,6 +61,21 @@ class OwnerPanelTestCase(ERPNextTestSuite):
 		if self.failure:
 			return [{"ok": False, "error": self.failure} for _task in tasks]
 		return [{"ok": True, "users_used": 2} if task["task"] == "usage" else {"ok": True} for task in tasks]
+
+	@contextmanager
+	def catch_emails(self):
+		"""Gives a function that returns the subjects since it was called last."""
+		with (
+			patch.object(provisioning, "can_send_email", return_value=True),
+			patch.object(frappe, "sendmail") as sendmail,
+		):
+
+			def subjects():
+				found = [call.kwargs["subject"] for call in sendmail.call_args_list]
+				sendmail.reset_mock()
+				return found
+
+			yield subjects
 
 	def sign_up(self, **values):
 		return signup.sign_up(**{**SIGNUP, **values})["key"]
@@ -150,7 +167,7 @@ class TestOwnerPanel(OwnerPanelTestCase):
 			key = self.sign_up()
 		self.assertEqual(signup.get_progress(key)["state"], "email")
 		customer = frappe.get_doc("Customer Site", "rupali")
-		self.assertIn(customer.email_key, sendmail.call_args.kwargs["message"])
+		self.assertIn(customer.email_key, sendmail.call_args.kwargs["args"]["button"][1])
 
 		self.assertRaises(frappe.ValidationError, signup.confirm_email, "wrong")
 		signup.confirm_email(customer.email_key)
@@ -173,6 +190,89 @@ class TestOwnerPanel(OwnerPanelTestCase):
 		self.assertRaises(frappe.ValidationError, customer.reactivate, add_days(today(), -1))
 		customer.reactivate()
 		self.assertEqual((customer.status, customer.trial_ends_on), ("Active", None))
+
+	def test_customers_hear_about_their_site(self):
+		with self.catch_emails() as subjects:
+			customer = self.make_customer()
+			self.assertEqual(subjects(), ["Welcome to ClickNBalance: your site is ready"])
+
+			customer.db_set({"trial_ends_on": add_days(today(), 3), "ready_on": add_days(today(), -7)})
+			provisioning.remind_of_trial_end()
+			provisioning.remind_of_trial_end()
+			self.assertEqual(len(subjects()), 1)
+
+			customer.db_set("trial_ends_on", add_days(today(), -1))
+			provisioning.end_trials()
+			self.assertEqual(subjects(), ["Your ClickNBalance trial has ended"])
+
+			customer.reload().reactivate(add_days(today(), 5))
+			self.assertEqual(subjects(), ["Your ClickNBalance site is open again"])
+			customer.reactivate()
+			self.assertEqual(subjects(), ["Welcome as a ClickNBalance customer"])
+			customer.suspend("Unpaid <invoice>")
+			self.assertEqual(subjects(), ["Your ClickNBalance site is suspended"])
+			customer.remove_site("rupali")
+			provisioning.remove_customer_site("rupali")
+			self.assertEqual(subjects(), ["Your ClickNBalance site is closed"])
+
+	def test_reminder_waits_for_the_second_half_of_a_short_trial(self):
+		customer = self.make_customer()
+		with self.catch_emails() as subjects:
+			customer.db_set({"trial_ends_on": add_days(today(), 4), "ready_on": today()})
+			provisioning.remind_of_trial_end()
+			self.assertEqual(subjects(), [])
+			customer.db_set("ready_on", add_days(today(), -4))
+			provisioning.remind_of_trial_end()
+			self.assertEqual(len(subjects()), 1)
+
+	def test_emails_about_the_site_can_be_switched_off(self):
+		customer = self.make_customer()
+		frappe.db.set_single_value("Owner Panel Settings", "email_customers", 0)
+		with self.catch_emails() as subjects:
+			customer.suspend()
+			self.assertEqual(subjects(), [])
+
+	def test_what_an_email_says(self):
+		customer = self.make_customer()
+		customer.organization = "Rupa & <b>Sons</b>"
+		customer.status_reason = "Unpaid"
+		frappe.db.set_single_value("Owner Panel Settings", "support_contact", "Call 0171, help@example.com")
+		queued = []
+		with (
+			patch.object(provisioning, "can_send_email", return_value=True),
+			patch.object(frappe, "sendmail", side_effect=lambda **email: queued.append(email)),
+		):
+			customer_emails.send_suspended(customer)
+		email = queued[0]
+		self.assertEqual(email["reply_to"], "help@example.com")
+		html = frappe.get_template("templates/emails/customer_site.html").render(email["args"])
+		self.assertIn("Rupa &amp; &lt;b&gt;Sons&lt;/b&gt;", html)
+		self.assertIn("Reason: Unpaid", html)
+		self.assertIn("help@example.com", html)
+		self.assertIn("InovixLabs", html)
+
+	def test_legal_pages(self):
+		settings = frappe.get_doc("Owner Panel Settings")
+		self.assertIn("[country]", settings.terms_text)
+		self.assertEqual(get_legal_links(), [])
+		with self.set_user("Guest"):
+			self.assertRaises(frappe.PageDoesNotExistError, terms.get_context, frappe._dict())
+		self.assertTrue(terms.get_context(frappe._dict()).draft)
+
+		settings.show_legal_pages = 1
+		self.assertRaisesRegex(frappe.ValidationError, r"\[country\]", settings.save)
+		settings.reload()
+		settings.show_legal_pages = 1
+		settings.terms_text = "<p>Our terms</p>"
+		settings.privacy_text = "<p>Our policy</p>"
+		settings.save()
+		with self.set_user("Guest"):
+			self.assertEqual(terms.get_context(frappe._dict()).text, "<p>Our terms</p>")
+			self.assertFalse(privacy.get_context(frappe._dict()).draft)
+
+		self.assertRaises(frappe.ValidationError, self.sign_up)
+		self.sign_up(accept_terms="1")
+		self.assertTrue(frappe.db.get_value("Customer Site", "rupali", "terms_accepted_on"))
 
 	def test_own_limits(self):
 		customer = self.make_customer()
@@ -230,7 +330,9 @@ class TestCustomerSitesHaveNoOwnerPanel(OwnerPanelTestCase):
 
 	def test_number_cards_have_names_of_their_own(self):
 		"""A card with the name of another module's card would take its place on every site."""
-		names = [path.parent.name for path in Path(frappe.get_app_path("erpnext")).glob("*/number_card/*/*.json")]
+		names = [
+			path.parent.name for path in Path(frappe.get_app_path("erpnext")).glob("*/number_card/*/*.json")
+		]
 		owner_panel = Path(frappe.get_module_path("Owner Panel"), "number_card").glob("*/*.json")
 		for path in owner_panel:
 			self.assertEqual(names.count(path.parent.name), 1, path.parent.name)
@@ -244,3 +346,4 @@ class TestCustomerSitesHaveNoOwnerPanel(OwnerPanelTestCase):
 		self.assertRaises(frappe.PageDoesNotExistError, self.sign_up, web_address="other")
 		self.assertRaises(frappe.PageDoesNotExistError, signup.get_context, frappe._dict())
 		self.assertRaises(frappe.PageDoesNotExistError, signup.check_address, "other")
+		self.assertRaises(frappe.PageDoesNotExistError, terms.get_context, frappe._dict())

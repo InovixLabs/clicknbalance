@@ -7,10 +7,10 @@ import re
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import cint, get_url, getdate, today
+from frappe.utils import cint, getdate, today
 from frappe.utils.password import get_decrypted_password, remove_encrypted_password, set_encrypted_password
 
-from erpnext.owner_panel import provisioning
+from erpnext.owner_panel import customer_emails, provisioning
 from erpnext.owner_panel.access import ensure_owner_site
 from erpnext.owner_panel.limits import validate_modules
 
@@ -42,7 +42,7 @@ class CustomerSite(Document):
 
 	def after_insert(self):
 		if self.status == "Waiting for Email":
-			self.send_confirmation()
+			customer_emails.send_confirmation(self)
 		else:
 			provisioning.start_creation(self.name)
 
@@ -53,17 +53,6 @@ class CustomerSite(Document):
 	def on_trash(self):
 		if self.status in (*provisioning.WITH_SITE, "Creating"):
 			frappe.throw(_("This customer still has a site. Use Remove Site first."))
-
-	def send_confirmation(self):
-		link = get_url(f"/signup?confirm={self.email_key}")
-		frappe.sendmail(
-			recipients=[self.email],
-			subject=_("Confirm your email address"),
-			message=_("Open this link to create the site of {0}: {1}").format(
-				frappe.utils.escape_html(self.organization), f'<a href="{link}">{link}</a>'
-			),
-			now=True,
-		)
 
 	def confirm_email(self):
 		if self.status == "Waiting for Email":
@@ -83,6 +72,12 @@ class CustomerSite(Document):
 	def suspend(self, reason: str | None = None):
 		self.check_status("Trial", "Active")
 		self.set_status("Suspended", reason)
+		customer_emails.send_suspended(self)
+
+	def end_trial(self):
+		self.check_status("Trial")
+		self.set_status("Suspended", _(provisioning.TRIAL_ENDED))
+		customer_emails.send_trial_ended(self)
 
 	@frappe.whitelist()
 	def reactivate(self, trial_ends_on: str | None = None):
@@ -90,8 +85,13 @@ class CustomerSite(Document):
 		self.check_status("Suspended", "Trial")
 		if trial_ends_on and getdate(trial_ends_on) < getdate(today()):
 			frappe.throw(_("Choose today or a later day."))
+		was_suspended = self.status == "Suspended"
 		self.trial_ends_on = trial_ends_on
 		self.set_status("Trial" if trial_ends_on else "Active")
+		if was_suspended:
+			customer_emails.send_open_again(self)
+		elif self.status == "Active":
+			customer_emails.send_trial_became_active(self)
 
 	@frappe.whitelist()
 	def try_again(self):
@@ -123,9 +123,7 @@ class CustomerSite(Document):
 	def show_password(self) -> str | None:
 		"""The password that was made for the first administrator. It is deleted once it has been shown."""
 		self.check_permission("write")
-		password = get_decrypted_password(
-			self.doctype, self.name, "handover_password", raise_exception=False
-		)
+		password = get_decrypted_password(self.doctype, self.name, "handover_password", raise_exception=False)
 		remove_encrypted_password(self.doctype, self.name, "handover_password")
 		self.db_set("handover_password", None)
 		return password

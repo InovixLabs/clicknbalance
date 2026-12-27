@@ -9,9 +9,10 @@ import sys
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, add_to_date, now_datetime, today
+from frappe.utils import add_days, add_to_date, cint, date_diff, now_datetime, today
 from frappe.utils.password import get_decrypted_password, remove_encrypted_password
 
+from erpnext.owner_panel import customer_emails
 from erpnext.owner_panel.access import ensure_owner_site, is_owner_site
 from erpnext.owner_panel.limits import get_limits
 from erpnext.owner_panel.site_runner import RESULT
@@ -38,10 +39,14 @@ def run_tasks(tasks: list[dict], timeout: int = CREATION_TIMEOUT) -> list[dict]:
 			results = json.loads(line.removeprefix(RESULT))
 			break
 	else:
-		return [{"ok": False, "error": process.stderr[-2000:] or _("The process stopped.")} for _task in tasks]
+		return [
+			{"ok": False, "error": process.stderr[-2000:] or _("The process stopped.")} for _task in tasks
+		]
 
 	if not all(result["ok"] for result in results):
-		frappe.log_error(title="Owner Panel: a task on a customer's site failed", message=process.stderr[-20000:])
+		frappe.log_error(
+			title="Owner Panel: a task on a customer's site failed", message=process.stderr[-20000:]
+		)
 	return results
 
 
@@ -126,32 +131,21 @@ def create_customer_site(customer: str) -> None:
 
 	# the plan may have been changed in the meantime
 	apply_plans([customer])
-	send_ready_email(customer)
+	customer_emails.send_ready(frappe.get_doc("Customer Site", customer))
 
 
 def update(customer: str, **values) -> None:
 	# someone may have the form open, and what happens in the background should not stop them from saving
 	frappe.db.set_value("Customer Site", customer, values, update_modified=False)
-	frappe.publish_realtime("customer_site_changed", doctype="Customer Site", docname=customer, after_commit=True)
+	frappe.publish_realtime(
+		"customer_site_changed", doctype="Customer Site", docname=customer, after_commit=True
+	)
 
 
 def can_send_email() -> bool:
 	from frappe.email.doctype.email_account.email_account import EmailAccount
 
 	return bool(EmailAccount.find_outgoing(_raise_error=False))
-
-
-def send_ready_email(customer: str) -> None:
-	if not can_send_email():
-		return
-	doc = frappe.get_doc("Customer Site", customer)
-	frappe.sendmail(
-		recipients=[doc.email],
-		subject=_("{0} is ready").format(doc.organization),
-		message=_("Your site is ready. Sign in with {0} at {1}").format(
-			frappe.utils.escape_html(doc.email), f'<a href="{doc.site_url}">{doc.site_url}</a>'
-		),
-	)
 
 
 # limits and suspension
@@ -198,6 +192,8 @@ def remove_customer_site(customer: str) -> None:
 		return
 	result = run_tasks([{"task": "remove", "site": doc.site_name, "database": get_database_access()}])[0]
 	update(customer, error=None if result["ok"] else result["error"])
+	if result["ok"]:
+		customer_emails.send_closed(doc)
 
 
 # every hour
@@ -208,6 +204,7 @@ def check_customer_sites() -> None:
 		return
 
 	end_trials()
+	remind_of_trial_end()
 	fail_stuck_creations()
 	delete_unconfirmed()
 	check_usage()
@@ -217,7 +214,25 @@ def end_trials() -> None:
 	for customer in frappe.get_all(
 		"Customer Site", {"status": "Trial", "trial_ends_on": ("<", today())}, pluck="name"
 	):
-		frappe.get_doc("Customer Site", customer).suspend(_(TRIAL_ENDED))
+		frappe.get_doc("Customer Site", customer).end_trial()
+
+
+def remind_of_trial_end() -> None:
+	"""Write once for each end of a trial: on the first day of the notice, or halfway through a short trial."""
+	if not customer_emails.are_on():
+		return
+	notice = cint(frappe.db.get_single_value("Owner Panel Settings", "trial_notice_days"))
+	for trial in frappe.get_all(
+		"Customer Site",
+		{"status": "Trial", "trial_ends_on": ("between", [today(), add_days(today(), notice)])},
+		["name", "trial_ends_on", "reminded_of", "ready_on"],
+	):
+		days_left = date_diff(trial.trial_ends_on, today())
+		length = date_diff(trial.trial_ends_on, trial.ready_on) if trial.ready_on else 0
+		if trial.reminded_of == trial.trial_ends_on or (length and days_left > length / 2):
+			continue
+		update(trial.name, reminded_of=trial.trial_ends_on)
+		customer_emails.send_trial_ends_soon(frappe.get_doc("Customer Site", trial.name))
 
 
 def fail_stuck_creations() -> None:
