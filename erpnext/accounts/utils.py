@@ -44,6 +44,7 @@ from erpnext.accounts.doctype.accounting_dimension.accounting_dimension import g
 from erpnext.accounts.doctype.ledger_health.ledger_health import update_ledger_health
 from erpnext.stock import get_warehouse_account_map
 from erpnext.stock.utils import get_combine_datetime, get_stock_value_on
+from erpnext.utilities.simultaneous_changes import lock_unchanged
 
 if TYPE_CHECKING:
 	from frappe.model.document import Document
@@ -2305,6 +2306,14 @@ def create_payment_ledger_entry(
 			ple.submit()
 
 
+def lock_voucher(voucher_type, voucher_no):
+	"""Make payments on the same invoice or order wait for each other, so that none pays it again or writes
+	a wrong outstanding amount."""
+	meta = frappe.get_meta(voucher_type)
+	fields = ["docstatus", *(f for f in ("outstanding_amount", "advance_paid") if meta.has_field(f))]
+	lock_unchanged(voucher_type, [voucher_no], fields)
+
+
 def update_voucher_outstanding(
 	voucher_type, voucher_no, account, party_type, party, update_payment_schedule=False
 ):
@@ -2314,12 +2323,15 @@ def update_voucher_outstanding(
 		return
 
 	if voucher_type in get_advance_payment_doctypes():
+		lock_voucher(voucher_type, voucher_no)
 		ref_doc = frappe.get_lazy_doc(voucher_type, voucher_no)
 		ref_doc.set_total_advance_paid()
 		return
 
 	if not (voucher_type in OUTSTANDING_DOCTYPES and party_type and party):
 		return
+
+	lock_voucher(voucher_type, voucher_no)
 
 	ple = frappe.qb.DocType("Payment Ledger Entry")
 	vouchers = [frappe._dict({"voucher_type": voucher_type, "voucher_no": voucher_no})]

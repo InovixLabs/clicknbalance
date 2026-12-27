@@ -16,7 +16,17 @@ from frappe.model.naming import set_name_by_naming_series, set_name_from_naming_
 from frappe.model.utils.rename_doc import update_linked_doctypes
 from frappe.query_builder import CustomFunction, Field, functions
 from frappe.query_builder.functions import Cast, Coalesce, Max
-from frappe.utils import cint, cstr, flt, fmt_money, get_formatted_email, get_link_to_form, getdate, today
+from frappe.utils import (
+	cint,
+	cstr,
+	flt,
+	fmt_money,
+	get_formatted_email,
+	get_link_to_form,
+	getdate,
+	now,
+	today,
+)
 from frappe.utils.user import get_users_with_role
 
 from erpnext import get_company_currency
@@ -30,6 +40,7 @@ from erpnext.controllers.website_list_for_contact import (
 	link_portal_users_to_contacts,
 )
 from erpnext.stock.doctype.price_list.price_list import validate_default_price_list_side
+from erpnext.utilities.simultaneous_changes import lock_unchanged
 from erpnext.utilities.transaction_base import TransactionBase
 
 from .mapper import (
@@ -64,6 +75,7 @@ class Customer(TransactionBase):
 		alias: DF.Data | None
 		allowed_companies: DF.TableMultiSelect[CompanyRestriction]
 		companies: DF.Table[AllowedToTransactWith]
+		credit_checked_on: DF.Datetime | None
 		credit_limits: DF.Table[CustomerCreditLimit]
 		customer_details: DF.Text | None
 		customer_group: DF.Link | None
@@ -625,10 +637,27 @@ def is_customer_blocked(customer: str) -> bool:
 	return not release_date or getdate(today()) < getdate(release_date)
 
 
+def lock_credit(customer):
+	"""Make sales to the same customer wait for each other, so that they can't pass the limit together.
+	The time of the check tells the one that waited that there was another sale."""
+	lock_unchanged(
+		"Customer",
+		[customer],
+		["credit_checked_on"],
+		_("Another sale to {0} was saved at the same moment. Please try again.").format(
+			frappe.bold(customer)
+		),
+	)
+	frappe.db.set_value("Customer", customer, "credit_checked_on", now(), update_modified=False)
+
+
 def check_credit_limit(customer, company, ignore_outstanding_sales_order=False, extra_amount=0):
 	credit_limit = get_credit_limit(customer, company)
 	if not credit_limit:
 		return
+
+	if not extra_amount:
+		lock_credit(customer)
 
 	customer_outstanding = get_customer_outstanding(customer, company, ignore_outstanding_sales_order)
 	if extra_amount > 0:
