@@ -19,6 +19,7 @@
   "cb0",
   "tax_id",
   "domain",
+  "business_types",
   "date_of_establishment",
   "parent_company",
   "reporting_currency",
@@ -201,6 +202,13 @@
    "fieldname": "domain",
    "fieldtype": "Data",
    "label": "Domain"
+  },
+  {
+   "description": "Switches on the modules this company needs. To hide the ones no company needs, use Module Settings.",
+   "fieldname": "business_types",
+   "fieldtype": "Table MultiSelect",
+   "label": "Business Types",
+   "options": "Company Business Type"
   },
   {
    "fieldname": "parent_company",
@@ -1156,7 +1164,7 @@
  "image_field": "company_logo",
  "is_tree": 1,
  "links": [],
- "modified": "2026-12-09 22:07:49.000000",
+ "modified": "2026-12-27 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Setup",
  "name": "Company",

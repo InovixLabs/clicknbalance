@@ -154,7 +154,7 @@ class TestJournalPosting(BangladeshTestCase):
 			],
 			note="Rent",
 			submit=submit,
-		)
+		)["name"]
 
 	def test_quick_journal(self):
 		self.assertEqual(frappe.db.get_value("Journal Entry", self.quick(submit=True), "docstatus"), 1)

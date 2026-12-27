@@ -7,6 +7,7 @@ from frappe.model.document import Document
 from frappe.utils import cint, flt
 
 from erpnext.accounts.doctype.error_guide.error_guide import find_solution, get_error_text
+from erpnext.setup.approvals import needs_approval
 
 LIMIT = 500
 
@@ -138,6 +139,6 @@ def create_quick_journal(
 			},
 		)
 	doc.insert()
-	if cint(submit):
+	if cint(submit) and not needs_approval(doc):
 		doc.submit()
-	return doc.name
+	return {"name": doc.name, "posted": doc.docstatus == 1}

@@ -319,7 +319,7 @@ class ChildItemUpdater:
 			)
 
 	def _validate_workflow(self) -> None:
-		workflow = get_workflow_name(self.parent.doctype)
+		workflow = get_workflow_name(self.parent.doctype, self.parent)
 		if not workflow:
 			return
 

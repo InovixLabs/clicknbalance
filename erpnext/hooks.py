@@ -499,7 +499,11 @@ doc_events = {
 			"erpnext.support.doctype.service_level_agreement.service_level_agreement.apply",
 			"erpnext.setup.doctype.transaction_deletion_record.transaction_deletion_record.check_for_running_deletion_job",
 			"erpnext.stock.doctype.company_restriction.company_restriction.validate_transaction_company",
+			"erpnext.setup.approvals.check_state",
 		],
+		"before_submit": "erpnext.setup.approvals.check_submit",
+		"before_update_after_submit": "erpnext.setup.approvals.check_change_after_submit",
+		"on_update": "erpnext.setup.approvals.after_save",
 	},
 	tuple(period_closing_doctypes): {
 		"validate": "erpnext.accounts.doctype.accounting_period.accounting_period.validate_accounting_period_on_doc_save",
@@ -564,8 +568,13 @@ doc_events = {
 		"on_update_after_submit": "erpnext.hr.doctype.expense_claim.expense_claim.update_payment_for_expense_claim",
 	},
 	"Company": {
-		"after_rename": "erpnext.regional.rename_vat_settings",
+		"after_insert": "erpnext.setup.approvals.after_insert_company",
+		"after_rename": [
+			"erpnext.regional.rename_vat_settings",
+			"erpnext.setup.approvals.after_rename_company",
+		],
 		"on_trash": [
+			"erpnext.setup.approvals.on_trash_company",
 			"erpnext.regional.bangladesh.utils.delete_settings",
 			"erpnext.hr_core.overrides.company.handle_linked_docs",
 		],
@@ -574,6 +583,7 @@ doc_events = {
 			"erpnext.hr_core.overrides.company.make_company_fixtures",
 			"erpnext.hr_core.overrides.company.set_default_hr_accounts",
 			"erpnext.hr_core.overrides.company.set_expense_claim_type_accounts",
+			"erpnext.setup.business_types.switch_on_for_company",
 		],
 	},
 	"Address": {
@@ -871,6 +881,7 @@ get_entries_for_bank_reconciliation_statement = "erpnext.accounts.report.bank_re
 
 # settings that stay when a company's transactions are deleted
 company_data_to_be_ignored = [
+	"Approval Rule",
 	"Bangladesh Tax Settings",
 	"Salary Component Account",
 	"Expense Claim Account",

@@ -1,0 +1,156 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:{document_type} Approval - {company}",
+ "creation": "2026-12-27 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "help",
+  "enabled",
+  "company",
+  "currency",
+  "column_break_1",
+  "document_type",
+  "amount_field",
+  "steps_section",
+  "steps",
+  "conditions_section",
+  "conditions",
+  "options_section",
+  "allow_self_approval",
+  "column_break_2",
+  "send_email"
+ ],
+ "fields": [
+  {
+   "fieldname": "help",
+   "fieldtype": "HTML",
+   "options": "<p>Choose who has to approve a document before it can be submitted. Documents that need no approval are submitted as usual.</p><p class=\"text-muted\">Nothing changes until you switch the rule on.</p>"
+  },
+  {
+   "default": "0",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fetch_from": "company.default_currency",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Currency",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Document",
+   "options": "DocType",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "description": "In the company's currency. Leave empty for documents without an amount.",
+   "fieldname": "amount_field",
+   "fieldtype": "Select",
+   "label": "Amount to Compare"
+  },
+  {
+   "description": "Every step whose amount is exceeded has to approve, one after the other, starting with the lowest amount. An approver also needs the everyday role for these documents, such as Purchase User for purchase orders.",
+   "fieldname": "steps_section",
+   "fieldtype": "Section Break",
+   "label": "Approval Steps"
+  },
+  {
+   "fieldname": "steps",
+   "fieldtype": "Table",
+   "label": "Steps",
+   "options": "Approval Step",
+   "reqd": 1
+  },
+  {
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.conditions?.length",
+   "description": "Leave empty for all documents of this company.",
+   "fieldname": "conditions_section",
+   "fieldtype": "Section Break",
+   "label": "Only for These Documents"
+  },
+  {
+   "fieldname": "conditions",
+   "fieldtype": "Table",
+   "label": "Conditions",
+   "options": "Workflow Condition"
+  },
+  {
+   "fieldname": "options_section",
+   "fieldtype": "Section Break",
+   "label": "Options"
+  },
+  {
+   "default": "0",
+   "fieldname": "allow_self_approval",
+   "fieldtype": "Check",
+   "label": "Approvers Can Approve Their Own Documents"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Approvers always get a notification in the app.",
+   "fieldname": "send_email",
+   "fieldtype": "Check",
+   "label": "Email Approvers"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-27 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Setup",
+ "name": "Approval Rule",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "show_title_field_in_link": 0,
+ "sort_field": "company",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "document_type",
+ "track_changes": 1
+}

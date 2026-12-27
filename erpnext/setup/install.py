@@ -19,6 +19,7 @@ from frappe.utils import cint
 
 from erpnext.hr_core import setup as hr_setup
 from erpnext.manufacturing.doctype.workstation_type.workstation_type import create_default_workstation_types
+from erpnext.setup.business_types import create_ready_made_types
 from erpnext.setup.doctype.incoterm.incoterm import create_incoterms
 
 from .default_success_action import get_default_success_action
@@ -55,6 +56,7 @@ def after_install():
 	set_default_print_formats()
 	toggle_hidden_fields()
 	setup_error_guides_and_tracking()
+	create_ready_made_types()
 	hr_setup.after_install()
 	# nosemgrep: frappe-semgrep-rules.rules.frappe-manual-commit -- after_install
 	frappe.db.commit()

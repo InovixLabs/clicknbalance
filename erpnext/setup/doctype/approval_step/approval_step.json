@@ -1,0 +1,47 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-27 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "role",
+  "above_amount"
+ ],
+ "fields": [
+  {
+   "columns": 5,
+   "fieldname": "role",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Approver (Role)",
+   "options": "Role",
+   "reqd": 1
+  },
+  {
+   "columns": 5,
+   "default": "0",
+   "description": "0 means every document",
+   "fieldname": "above_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "When the Amount Is More Than",
+   "non_negative": 1,
+   "options": "currency"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-27 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Setup",
+ "name": "Approval Step",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

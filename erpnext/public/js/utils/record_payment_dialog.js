@@ -105,7 +105,8 @@ erpnext.accounts.RecordPaymentDialog = class RecordPaymentDialog {
 		await frappe.model.with_doctype("Payment Entry");
 		if (this.names.length > 1) await frappe.require("embedded_list.bundle.js");
 		this.can_submit =
-			frappe.perm.has_perm("Payment Entry", 0, "submit") && !frappe.model.has_workflow("Payment Entry");
+			frappe.perm.has_perm("Payment Entry", 0, "submit") &&
+			!frappe.workflow.has_workflow(this.payment_entry);
 		this.set_defaults();
 		this.dialog = new frappe.ui.Dialog({
 			title: this.get_title(),
@@ -559,7 +560,9 @@ erpnext.accounts.RecordPaymentDialog = class RecordPaymentDialog {
 	}
 
 	async save(values) {
-		const payment_entry = await this.record_payment(values, true);
+		// the button said Save Draft, even if a smaller amount needs no approval any more
+		const as_draft = !this.can_submit;
+		const payment_entry = await this.record_payment({ ...values, as_draft }, true);
 		this.remember(values);
 		this.dialog.hide();
 		this.show_result(payment_entry);
