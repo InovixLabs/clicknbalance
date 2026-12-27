@@ -121,7 +121,7 @@ erpnext.accounts.quick_journal = function (on_done) {
 		if (rows.length < 2) {
 			frappe.throw(__("Enter at least two rows."));
 		}
-		const name = await frappe.xcall(
+		const { name, posted } = await frappe.xcall(
 			"erpnext.accounts.doctype.journal_posting_tool.journal_posting_tool.create_quick_journal",
 			{ ...values, rows, submit }
 		);
@@ -129,7 +129,11 @@ erpnext.accounts.quick_journal = function (on_done) {
 		const link = frappe.utils.get_form_link("Journal Entry", name, true);
 		frappe.show_alert(
 			{
-				message: submit ? __("{0} posted", [link]) : __("{0} saved as a draft", [link]),
+				message: posted
+					? __("{0} posted", [link])
+					: submit
+					? __("{0} saved as a draft. Open it to send it for approval.", [link])
+					: __("{0} saved as a draft", [link]),
 				indicator: "green",
 			},
 			10

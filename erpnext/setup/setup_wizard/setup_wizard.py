@@ -6,6 +6,7 @@ import frappe
 from frappe import _
 from frappe.utils.telemetry import capture
 
+from erpnext.setup.business_types import read_types, set_up_new_site
 from erpnext.setup.setup_wizard.operations import install_fixtures as fixtures
 
 
@@ -29,6 +30,11 @@ def get_setup_stages(args=None):  # nosemgrep
 					"fn": setup_defaults,
 					"args": args,
 					"fail_msg": _("We couldn't apply the recommended settings"),
+				},
+				{
+					"fn": set_up_new_site,
+					"args": args,
+					"fail_msg": _("We couldn't choose the modules for your business"),
 				},
 			],
 		},
@@ -61,10 +67,7 @@ def capture_user_persona(args):  # nosemgrep
 			"company_size": args.get("persona_company_size"),
 			"industry": args.get("persona_industry"),
 			"current_system": args.get("persona_current_system"),
-			"module_accounting": bool(args.get("module_accounting")),
-			"module_stock": bool(args.get("module_stock")),
-			"module_manufacturing": bool(args.get("module_manufacturing")),
-			"module_projects": bool(args.get("module_projects")),
+			"business_types": read_types(args),
 			"country": args.get("country"),
 			"language": args.get("language"),
 		},

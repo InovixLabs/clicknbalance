@@ -96,7 +96,11 @@ class RecordPayment:
 			)
 
 		payment_entry = self.payment_entry
-		if payment_entry.has_permission("submit") and not get_workflow_name(payment_entry.doctype):
+		if (
+			not self.values.as_draft
+			and payment_entry.has_permission("submit")
+			and not get_workflow_name(payment_entry.doctype, payment_entry)
+		):
 			payment_entry.submit()
 		else:
 			payment_entry.insert()

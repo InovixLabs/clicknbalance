@@ -17,6 +17,7 @@ from frappe.utils.nestedset import get_root_of
 
 from erpnext.accounts.doctype.account.account import RootNotEditable
 from erpnext.regional.address_template.setup import set_up_address_templates
+from erpnext.setup.business_types import read_types
 
 
 def read_lines(filename: str) -> list[str]:
@@ -482,6 +483,7 @@ def install_company(args):
 			"create_chart_of_accounts_based_on": "Standard Template",
 			"chart_of_accounts": args.chart_of_accounts,
 			"domain": args.domain,
+			"business_types": [{"business_type": name} for name in read_types(args)],
 		},
 	]
 

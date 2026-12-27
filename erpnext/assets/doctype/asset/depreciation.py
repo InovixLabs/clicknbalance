@@ -256,7 +256,7 @@ def _make_journal_entry_for_depreciation(
 	je.flags.ignore_permissions = True
 	je.save()
 
-	if not je.meta.get_workflow():
+	if not je.meta.get_workflow(je):
 		je.submit()
 
 
@@ -455,7 +455,7 @@ def create_journal_entry_for_scrap(asset, scrap_date):
 
 	je.flags.ignore_permissions = True
 	je.save()
-	if not je.meta.get_workflow():
+	if not je.meta.get_workflow(je):
 		je.submit()
 
 	add_asset_activity(asset.name, _("Asset scrapped"))
@@ -574,7 +574,7 @@ def create_reverse_depreciation_entry(asset_name, journal_entry):
 		)
 
 	frappe.flags.is_reverse_depr_entry = True
-	if not reverse_journal_entry.meta.get_workflow():
+	if not reverse_journal_entry.meta.get_workflow(reverse_journal_entry):
 		reverse_journal_entry.flags.ignore_permissions = True
 		reverse_journal_entry.submit()
 		return reverse_journal_entry

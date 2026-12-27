@@ -84,32 +84,58 @@ erpnext.setup.slides_settings = [
 			},
 			{
 				fieldtype: "Section Break",
-				description: __("Select the modules that you plan to implement"),
+				description: __(
+					"The menu starts with the modules these need. You can change it at any time."
+				),
 			},
-			{ fieldname: "module_accounting", label: __("Accounting"), fieldtype: "Check" },
-			{ fieldname: "module_stock", label: __("Stock"), fieldtype: "Check" },
-			{ fieldtype: "Column Break" },
-			{ fieldname: "module_manufacturing", label: __("Manufacturing"), fieldtype: "Check" },
-			{ fieldname: "module_projects", label: __("Project Management"), fieldtype: "Check" },
+			{
+				fieldname: "business_types",
+				label: __("What does your company do? Choose all that apply."),
+				fieldtype: "MultiCheck",
+				columns: 2,
+				sort_options: false,
+			},
 		],
 
 		onload: function (slide) {
-			this.bind_industry_modules(slide);
+			this.load_business_types(slide);
+			this.bind_industry(slide);
 		},
 
-		bind_industry_modules: function (slide) {
+		// The fields of a slide are copied as JSON, so the choices cannot come from `get_data`.
+		load_business_types: async function (slide) {
+			const types = await frappe.db.get_list("Business Type", {
+				fields: ["name", "description"],
+				order_by: "creation",
+				limit: 0,
+			});
+			const field = slide.get_field("business_types");
+			field.df.options = types.map((type) => ({
+				label: frappe.utils.escape_html(__(type.name)),
+				value: type.name,
+				description: frappe.utils.escape_html(__(type.description || "")),
+			}));
+			field.set_options();
+			this.choose_business_types(slide);
+		},
+
+		bind_industry: function (slide) {
 			let me = this;
 			slide.get_input("persona_industry").on("change", function () {
-				me.apply_industry_modules(slide);
+				me.choose_business_types(slide);
 			});
 		},
 
-		apply_industry_modules: function (slide) {
-			let industry = slide.get_field("persona_industry").get_value();
-			let modules = erpnext.setup.industry_modules[industry] || ["accounting"];
-			["accounting", "stock", "manufacturing", "projects"].forEach(function (module) {
-				slide.get_field("module_" + module).set_value(modules.includes(module) ? 1 : 0);
+		// a first guess, which the user can change
+		choose_business_types: function (slide) {
+			const industry = slide.get_field("persona_industry").get_value();
+			const types = erpnext.setup.industry_business_types[industry] || [];
+			const field = slide.get_field("business_types");
+			field.options.forEach((option) => {
+				option.checked = types.includes(option.value);
 			});
+			field.selected_options = field.options.filter((option) => option.checked).map((o) => o.value);
+			field.refresh_input();
 		},
 	},
 	{
@@ -340,22 +366,18 @@ erpnext.setup.slides_settings = [
 	},
 ];
 
-// Modules pre-selected on the persona slide based on the chosen industry.
-// Keys must match the persona_industry option values. Accounting is always on.
-erpnext.setup.industry_modules = {
-	Manufacturing: ["accounting", "stock", "manufacturing"],
-	Retail: ["accounting", "stock"],
-	"Wholesale / Distribution": ["accounting", "stock"],
-	"E-commerce": ["accounting", "stock"],
-	"Services / Consulting": ["accounting", "projects"],
-	"Construction / Real Estate": ["accounting", "stock", "projects"],
-	"Technology / Software": ["accounting", "projects"],
-	Healthcare: ["accounting", "stock"],
-	Education: ["accounting", "projects"],
-	Agriculture: ["accounting", "stock"],
-	"Food & Beverage": ["accounting", "stock", "manufacturing"],
-	"Non Profit": ["accounting", "projects"],
-	Other: ["accounting"],
+// Business types chosen on the persona slide for each industry. Keys must match the options of
+// persona_industry. An industry that is not listed leaves the choice, and the whole menu, to the user.
+erpnext.setup.industry_business_types = {
+	Manufacturing: ["Manufacturing"],
+	Retail: ["Retail"],
+	"Wholesale / Distribution": ["Trading"],
+	"E-commerce": ["Trading"],
+	"Services / Consulting": ["Services"],
+	"Construction / Real Estate": ["Trading", "Services"],
+	"Technology / Software": ["Services"],
+	Agriculture: ["Trading"],
+	"Food & Beverage": ["Manufacturing", "Retail"],
 };
 
 // Source: https://en.wikipedia.org/wiki/Fiscal_year

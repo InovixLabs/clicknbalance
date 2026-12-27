@@ -63,6 +63,12 @@ SEARCH_WORDS = (
 	("DocType", "Issue", ("ticket", "complaint", "helpdesk")),
 	("DocType", "Asset", ("machinery", "equipment", "fixed asset")),
 	("DocType", "Module Settings", ("disable module", "enable module", "hide module", "turn off module")),
+	("DocType", "Business Type", ("trading", "retail", "industry", "kind of business")),
+	(
+		"DocType",
+		"Approval Rule",
+		("approval", "authorisation", "authorization", "sign off", "approval limit"),
+	),
 	("DocType", "BOM", ("recipe", "bill of materials", "formula")),
 )
 
