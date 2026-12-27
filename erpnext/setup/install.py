@@ -7,6 +7,7 @@ import os
 
 import frappe
 from frappe import N_ as _
+from frappe.core.doctype.navbar_settings.navbar_settings import sync_standard_items
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 from frappe.desk.page.setup_wizard.setup_wizard import add_all_roles_to
 from frappe.permissions import (
@@ -19,6 +20,7 @@ from frappe.utils import cint
 
 from erpnext.hr_core import setup as hr_setup
 from erpnext.manufacturing.doctype.workstation_type.workstation_type import create_default_workstation_types
+from erpnext.setup.branding import apply_branding, turn_off_update_popup
 from erpnext.setup.business_types import create_ready_made_types
 from erpnext.setup.doctype.incoterm.incoterm import create_incoterms
 
@@ -48,8 +50,6 @@ def after_install():
 	create_default_role_profiles()
 	create_default_module_profiles()
 	add_company_to_session_defaults()
-	add_standard_navbar_items()
-	add_app_name()
 	update_roles()
 	make_default_operations()
 	update_pegged_currencies()
@@ -58,6 +58,9 @@ def after_install():
 	setup_error_guides_and_tracking()
 	create_ready_made_types()
 	hr_setup.after_install()
+	sync_standard_items()
+	apply_branding()
+	turn_off_update_popup()
 	# nosemgrep: frappe-semgrep-rules.rules.frappe-manual-commit -- after_install
 	frappe.db.commit()
 
@@ -336,23 +339,6 @@ def add_company_to_session_defaults():
 	settings.save()
 
 
-def add_standard_navbar_items():
-	"""Hide Help menu links to external documentation and community sites, so the menu shows only ClickNBalance's own items.
-
-	Frappe re-adds its standard items on migrate by label, so they are hidden rather than removed."""
-	navbar_settings = frappe.get_single("Navbar Settings")
-	for item in navbar_settings.help_dropdown:
-		if any(site in (item.route or "") for site in ("frappe.io", "erpnext.com", "github.com/frappe")):
-			item.hidden = 1
-	navbar_settings.save()
-
-
-def add_app_name():
-	frappe.db.set_single_value("System Settings", "app_name", "ClickNBalance")
-	# The login page and browser title read the website's app name first; Frappe defaults it to "Frappe"
-	frappe.db.set_single_value("Website Settings", "app_name", "ClickNBalance")
-
-
 def update_roles():
 	website_user_roles = ("Customer", "Supplier")
 	for role in website_user_roles:
@@ -543,20 +529,6 @@ def after_app_uninstall(app_name=None):
 
 def before_app_uninstall(app_name=None):
 	hr_setup.before_app_uninstall(app_name)
-
-
-def remove_external_docs_links():
-	"""Clear help links to external documentation, including on Frappe's own DocTypes and Reports.
-
-	Runs after every migrate, because syncing Frappe's JSON brings its links back."""
-	for site in ("%docs.frappe.io%", "%erpnext.com%", "%frappeframework.com%"):
-		frappe.db.set_value(
-			"DocType", {"documentation": ("like", site)}, "documentation", None, update_modified=False
-		)
-		frappe.db.set_value(
-			"Report", {"documentation_url": ("like", site)}, "documentation_url", None, update_modified=False
-		)
-	frappe.clear_cache()
 
 
 # The sections each role profile works in, by module. The rest of the menu is hidden.

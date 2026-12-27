@@ -83,7 +83,7 @@ const registerServiceWorker = async () => {
 			.then((registration) => {
 				if (config) {
 					window.frappePushNotification.initialize(registration).then(() => {
-						console.log("Frappe Push Notification initialized")
+						console.log("ClickNBalance push notifications ready")
 					})
 				}
 			})

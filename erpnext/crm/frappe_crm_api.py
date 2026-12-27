@@ -167,7 +167,7 @@ def create_customer(customer_data: dict | None = None):
 			customer_name = customer.name
 	except Exception:
 		frappe.db.rollback()
-		frappe.log_error(frappe.get_traceback(), "Error while creating customer against Frappe CRM Deal")
+		frappe.log_error(frappe.get_traceback(), "Error while creating customer against external CRM deal")
 		return
 
 	check_link_permission("Customer", customer_name)
@@ -193,7 +193,9 @@ def validate_frappe_crm_sync():
 	CRMSettings = frappe.get_single("CRM Settings")
 	if not CRMSettings.enable_frappe_crm_data_synchronization:
 		frappe.throw(
-			_("Frappe CRM data synchronization is not enabled on ClickNBalance. Contact your System Manager.")
+			_(
+				"External CRM data synchronization is not enabled on ClickNBalance. Contact your System Manager."
+			)
 		)
 
 	# Skip allowed_users validation if CRM is installed on the site.
@@ -205,7 +207,7 @@ def validate_frappe_crm_sync():
 	if frappe.session.user not in allowed_users:
 		frappe.throw(
 			_(
-				"User not allowed to synchronize data from Frappe CRM on ClickNBalance. Contact your System Manager."
+				"User not allowed to synchronize data from the external CRM on ClickNBalance. Contact your System Manager."
 			),
 			exc=frappe.PermissionError,
 		)
@@ -238,6 +240,6 @@ def disable_frappe_crm_data_synchronization_on_crm_uninstall():
 
 		CRMSettings.enable_frappe_crm_data_synchronization = 0
 		CRMSettings.save()
-		click.secho("'Enable Frappe CRM Data Synchronization' on CRM Settings has been disabled.")
+		click.secho("'Enable External CRM Data Synchronization' on CRM Settings has been disabled.")
 	except Exception:
-		click.secho("'Enable Frappe CRM Data Synchronization' on CRM Settings could not be disabled.")
+		click.secho("'Enable External CRM Data Synchronization' on CRM Settings could not be disabled.")

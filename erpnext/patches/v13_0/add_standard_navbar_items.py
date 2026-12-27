@@ -1,7 +1,7 @@
 # import frappe
-from erpnext.setup.install import add_standard_navbar_items
+from erpnext.setup.branding import hide_external_help_items
 
 
 def execute():
 	# Add standard navbar items for ClickNBalance in Navbar Settings
-	add_standard_navbar_items()
+	hide_external_help_items()

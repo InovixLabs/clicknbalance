@@ -1,12 +1,14 @@
 app_name = "erpnext"
 app_title = "ClickNBalance"
-app_publisher = "ClickNBalance"
-app_description = """ERP made simple"""
+app_publisher = "InovixLabs"
+app_description = (
+	"A business management platform for accounting, stock, sales, purchases, manufacturing, projects and HR"
+)
 app_icon = "fa fa-th"
 app_color = "#e74c3c"
-app_email = ""
+app_email = "support@inovixlabs.com"
 app_license = "GNU General Public License (v3)"
-source_link = "https://github.com/frappe/erpnext"
+source_link = "https://github.com/InovixLabs/erpnext"
 app_logo_url = "/assets/erpnext/images/clicknbalance-icon.svg"
 app_home = "/desk/home"
 
@@ -116,7 +118,7 @@ doctype_list_js = {
 	],
 }
 
-page_js = {"print": "public/js/print.js"}
+page_js = {"print": "public/js/print.js", "desktop": "public/js/desktop.js"}
 
 # HR and Payroll add to these doctypes
 override_doctype_class = {
@@ -139,6 +141,7 @@ extend_doctype_class = {
 	"Address": "erpnext.accounts.custom.address.ERPNextAddress",
 	# modules that are off in Module Settings are hidden from every user
 	"User": "erpnext.setup.module_switches.ModuleSwitchUser",
+	"Security Settings": "erpnext.setup.branding.BrandedSecuritySettings",
 }
 
 override_whitelisted_methods = {
@@ -158,7 +161,7 @@ setup_wizard_stages = [
 
 after_install = "erpnext.setup.install.after_install"
 after_migrate = [
-	"erpnext.setup.install.remove_external_docs_links",
+	"erpnext.setup.branding.apply_branding",
 	"erpnext.hr_core.setup.update_select_perm_after_install",
 	"erpnext.owner_panel.setup.after_migrate",
 ]
@@ -334,6 +337,15 @@ standard_navbar_items = [
 		"is_standard": 1,
 		"condition": "eval: frappe.boot.sysdefaults.demo_company && frappe.boot.sysdefaults.demo_company.length > 0",
 		"icon": "trash",
+	},
+]
+
+standard_help_items = [
+	{
+		"item_label": "ClickNBalance Support",
+		"item_type": "Action",
+		"action": "erpnext.branding.write_to_support()",
+		"is_standard": 1,
 	},
 ]
 
@@ -782,8 +794,16 @@ scheduler_events = {
 
 get_website_user_home_page = "erpnext.owner_panel.access.get_home_page"
 
-before_request = ["erpnext.setup.site_plan.stop_if_suspended"]
-after_request = ["erpnext.setup.utils.strip_frappe_page_comment"]
+before_request = [
+	"erpnext.setup.site_plan.stop_if_suspended",
+	"erpnext.setup.developer_tools.leave_hidden_page",
+]
+after_request = [
+	"erpnext.setup.branding.clean_response",
+	"erpnext.setup.developer_tools.remove_launcher",
+]
+
+make_email_body_message = ["erpnext.setup.branding.set_sender_name"]
 
 email_brand_image = "assets/erpnext/images/clicknbalance-logo.png"
 
@@ -1007,6 +1027,8 @@ extend_bootinfo = [
 	"erpnext.setup.module_switches.add_to_boot",
 	"erpnext.startup.optional_apps.hide_unavailable_pages",
 	"erpnext.setup.site_plan.add_to_boot",
+	"erpnext.setup.branding.add_to_boot",
+	"erpnext.setup.developer_tools.add_to_boot",
 ]
 
 

@@ -111,9 +111,10 @@
    "label": "Enable Opportunity Creation from Contact Us"
   },
   {
+   "depends_on": "enable_frappe_crm_data_synchronization",
    "fieldname": "frappe_crm_section",
    "fieldtype": "Section Break",
-   "label": "Frappe CRM"
+   "label": "External CRM"
   },
   {
    "fieldname": "column_break_jbzj",
@@ -131,7 +132,7 @@
    "default": "0",
    "fieldname": "enable_frappe_crm_data_synchronization",
    "fieldtype": "Check",
-   "label": "Enable Frappe CRM Data Synchronization",
+   "label": "Enable External CRM Data Synchronization",
    "permlevel": 1
   }
  ],
@@ -140,7 +141,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-09 22:07:49.000000",
+ "modified": "2026-12-28 01:30:00.000000",
  "modified_by": "Administrator",
  "module": "CRM",
  "name": "CRM Settings",

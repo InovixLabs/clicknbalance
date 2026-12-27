@@ -1,0 +1,27 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("Legal notices") }}{% endblock %}
+
+{% block page_content %}
+<h1>{{ _("Legal notices") }}</h1>
+<p>ClickNBalance is developed and maintained by {{ company }}. Support: <a href="mailto:{{ support_email }}">{{ support_email }}</a></p>
+<p>Copyright &copy; 2026 {{ company }}, for its own parts.</p>
+
+<h3>Open-source software</h3>
+<p>ClickNBalance is a changed version of these works. {{ company }} has changed them since December 2026.</p>
+<ul>
+	<li>ERPNext. Copyright &copy; Frappe Technologies Pvt. Ltd. and contributors. GNU General Public License, version 3.</li>
+	<li>Frappe HR. Copyright &copy; Frappe Technologies Pvt. Ltd. and contributors. GNU General Public License, version 3.</li>
+</ul>
+<p>It runs on the Frappe Framework. Copyright &copy; Frappe Technologies Pvt. Ltd. MIT License.</p>
+<p>"Frappe" and "ERPNext" are trademarks of their owner, who does not sponsor or endorse ClickNBalance.</p>
+
+<h3>Licence</h3>
+<p>ClickNBalance is free software. You may share and change it under the terms of the
+	<a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener">GNU General Public License, version 3</a>.
+	It comes with <b>no warranty</b>, to the extent the law permits.</p>
+<p><a href="{{ source_url }}" rel="noopener">Source code</a></p>
+{% if frappe.session.user != "Guest" %}
+<p><a href="/attribution">All packages in use, with their authors and licences</a></p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,24 @@
+// The framework's messages and help texts link to its own documentation. The text stays, the link does not.
+.msgprint,
+.help-box,
+.form-message,
+.form-dashboard,
+#page-permission-manager,
+.modal-body .form-layout {
+	a[href*="//frappe.io"],
+	a[href*=".frappe.io"],
+	a[href*="frappecloud.com"],
+	a[href*="frappeframework.com"],
+	a[href*="erpnext.com"],
+	a[href*="github.com/frappe/"] {
+		color: inherit;
+		cursor: text;
+		pointer-events: none;
+		text-decoration: none;
+	}
+}
+
+// a mail service of the framework's makers
+.email-provider-tiles button:has(img[src*="frappe-mail"]) {
+	display: none;
+}

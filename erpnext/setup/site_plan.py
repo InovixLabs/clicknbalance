@@ -15,9 +15,15 @@ from frappe.utils import cint, date_diff, escape_html, getdate, now_datetime
 from werkzeug.exceptions import HTTPException
 from werkzeug.wrappers import Response
 
+from erpnext.setup.branding import SUPPORT_EMAIL
+
 
 def get_site_plan() -> frappe._dict:
 	return frappe._dict(frappe.conf.get("site_plan") or {})
+
+
+def get_support_contact() -> str:
+	return get_site_plan().support_contact or SUPPORT_EMAIL
 
 
 def count_users(but: str | None = None, lock: bool = False) -> int:
@@ -70,7 +76,11 @@ def check_company_limit(doc, method=None) -> None:
 
 	wait_for_others()
 	if count_companies(lock=True) >= limit:
-		throw_limit(_("All the companies of your plan are in use. The limit is {0}. Ask for a larger plan.").format(limit))
+		throw_limit(
+			_("All the companies of your plan are in use. The limit is {0}. Ask for a larger plan.").format(
+				limit
+			)
+		)
 
 
 def wait_for_others() -> None:
@@ -80,9 +90,7 @@ def wait_for_others() -> None:
 
 
 def throw_limit(message: str) -> None:
-	contact = get_site_plan().support_contact
-	if contact:
-		message += "<br><br>" + escape_html(contact).replace("\n", "<br>")
+	message += "<br><br>" + escape_html(get_support_contact()).replace("\n", "<br>")
 	frappe.throw(message, title=_("Limit of Your Plan"))
 
 
@@ -106,7 +114,7 @@ def add_to_boot(bootinfo) -> None:
 		days_left = date_diff(plan.trial_ends_on, getdate(now_datetime()))
 		if 0 <= days_left <= cint(plan.trial_notice_days):
 			bootinfo.site_plan["trial_days_left"] = days_left
-			bootinfo.site_plan["support_contact"] = plan.support_contact
+			bootinfo.site_plan["support_contact"] = get_support_contact()
 
 
 class SiteSuspended(HTTPException):
@@ -130,7 +138,7 @@ def stop_if_suspended() -> None:
 		)
 	else:
 		html = frappe.get_template("templates/includes/site_suspended.html").render(
-			{"title": title, "reason": reason, "contact": plan.support_contact, "lang": frappe.local.lang}
+			{"title": title, "reason": reason, "contact": get_support_contact(), "lang": frappe.local.lang}
 		)
 		response = Response(html, mimetype="text/html", status=403)
 	raise SiteSuspended(response=response)

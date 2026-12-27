@@ -6,6 +6,7 @@ import frappe
 from frappe import _
 from frappe.utils import create_batch, cstr
 
+from erpnext.setup.branding import SUPPORT_EMAIL
 from erpnext.utilities.activation import get_level
 
 LOG_REFERENCE_FIELDS = {
@@ -73,16 +74,12 @@ def get_site_info(site_info):
 
 @contextmanager
 def payment_app_import_guard():
-	marketplace_link = '<a href="https://frappecloud.com/marketplace/apps/payments">Marketplace</a>'
-	github_link = '<a href="https://github.com/frappe/payments/">GitHub</a>'
-	msg = _("payments app is not installed. Please install it from {0} or {1}").format(
-		marketplace_link, github_link
-	)
+	msg = _("Online payment is not set up on this site. For help, write to {0}.").format(SUPPORT_EMAIL)
 
 	if "payments" not in frappe.get_installed_apps():
-		frappe.throw(msg, title=_("Missing Payments App"), exc=frappe.AppNotInstalledError)
+		frappe.throw(msg, title=_("Online Payment Not Set Up"), exc=frappe.AppNotInstalledError)
 
 	try:
 		yield
 	except ImportError:
-		frappe.throw(msg, title=_("Missing Payments App"), exc=frappe.AppNotInstalledError)
+		frappe.throw(msg, title=_("Online Payment Not Set Up"), exc=frappe.AppNotInstalledError)

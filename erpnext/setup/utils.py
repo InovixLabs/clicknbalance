@@ -279,15 +279,3 @@ def set_root_as_default_parent(doc):
 	root = get_root_of(doc.doctype)
 	if root != doc.name:
 		doc.set(doc.nsm_parent_field, root)
-
-
-FRAPPE_PAGE_COMMENT = b"<!-- Built on Frappe. https://frappeframework.com/ -->"
-
-
-def strip_frappe_page_comment(response, request):
-	"""Drop the "Built on Frappe" comment that Frappe's base template puts at the top of every page."""
-	if not response or response.direct_passthrough or response.mimetype != "text/html":
-		return
-	data = response.get_data()
-	if FRAPPE_PAGE_COMMENT in data:
-		response.set_data(data.replace(FRAPPE_PAGE_COMMENT, b"", 1))

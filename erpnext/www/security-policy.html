@@ -1,0 +1,11 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("Report a security problem") }}{% endblock %}
+
+{% block page_content %}
+<h1>{{ _("Report a security problem") }}</h1>
+<p>Please write to <a href="mailto:{{ support_email }}">{{ support_email }}</a>. Do not report security problems in public.</p>
+<p>Tell us what is affected, how to reproduce it, and the version you use (Help &gt; About).</p>
+<p>Please do not look at, change or delete data that is not yours, and do not disturb the service.</p>
+<p>{{ company }}</p>
+{% endblock %}

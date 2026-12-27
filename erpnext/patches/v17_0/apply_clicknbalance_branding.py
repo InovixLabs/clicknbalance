@@ -1,6 +1,5 @@
-from erpnext.setup.install import add_app_name, add_standard_navbar_items
+from erpnext.setup.branding import apply_branding
 
 
 def execute():
-	add_app_name()
-	add_standard_navbar_items()
+	apply_branding()

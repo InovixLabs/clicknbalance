@@ -7,7 +7,11 @@ import frappe
 from frappe import _
 
 from erpnext.owner_panel.access import ROLE, is_owner_site
+from erpnext.setup.branding import COMPANY, SUPPORT_EMAIL
 from erpnext.setup.module_switches import PARTS, SECTIONS
+
+# what customers see until the owner writes something else, such as a phone number
+SUPPORT_CONTACT = f"{COMPANY}, {SUPPORT_EMAIL}"
 
 # Addresses that would mislead people or are commonly needed for something else. The owner can change them.
 RESERVED_ADDRESSES = (
@@ -50,6 +54,8 @@ def make_owner_site(
 		settings.default_country = country
 	if not settings.reserved_addresses:
 		settings.reserved_addresses = "\n".join(RESERVED_ADDRESSES)
+	if not settings.support_contact:
+		settings.support_contact = SUPPORT_CONTACT
 	settings.flags.ignore_permissions = True
 	settings.save()
 
@@ -75,6 +81,11 @@ def finish_first_setup(country: str | None = None) -> None:
 	for switch in (*SECTIONS, *PARTS):
 		frappe.db.set_single_value("Module Settings", switch, 0)
 	frappe.clear_cache()
+
+
+def set_support_contact() -> None:
+	if not frappe.db.get_single_value("Owner Panel Settings", "support_contact"):
+		frappe.db.set_single_value("Owner Panel Settings", "support_contact", SUPPORT_CONTACT)
 
 
 def set_region(country: str) -> None:

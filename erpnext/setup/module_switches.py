@@ -21,6 +21,8 @@ from frappe.utils import cint
 
 from erpnext.owner_panel.access import MODULE as OWNER_PANEL
 from erpnext.owner_panel.access import is_owner_site
+from erpnext.setup.developer_tools import MODULES as DEVELOPER_MODULES
+from erpnext.setup.developer_tools import can_see_developer_tools
 from erpnext.setup.site_plan import get_switches_not_in_plan
 
 # field in Module Settings: the module of the section's sidebar
@@ -218,24 +220,29 @@ class ModuleSwitchUser:
 	def get_blocked_modules(self):
 		blocked = super().get_blocked_modules()
 		hidden = get_hidden_modules()
-		if not is_owner_site():
-			hidden.add(OWNER_PANEL)
+		hidden |= get_modules_out_of_place()
 		return [*blocked, *sorted(hidden - set(blocked))]
 
 
 def add_to_boot(bootinfo):
 	hidden = get_hidden_screens()
-	if not is_owner_site():
-		hidden = {"rows": hidden["rows"], "screens": with_owner_panel(hidden["screens"])}
+	if modules := get_modules_out_of_place():
+		hidden = {"rows": hidden["rows"], "screens": with_screens_of(modules, hidden["screens"])}
 	if hidden["rows"] or hidden["screens"]:
 		bootinfo.switched_off = hidden
 
 
-def with_owner_panel(screens: dict[str, list[str]]) -> dict[str, list[str]]:
-	"""Administrator may read everything, so the screens of the owner panel are left out of search too."""
+def get_modules_out_of_place() -> set[str]:
+	"""Modules that no switch controls and that this person has no use for on this site."""
+	modules = set() if is_owner_site() else {OWNER_PANEL}
+	return modules if can_see_developer_tools() else modules | DEVELOPER_MODULES
+
+
+def with_screens_of(modules: set[str], screens: dict[str, list[str]]) -> dict[str, list[str]]:
+	"""Someone may be allowed to read these screens, so they are left out of search too."""
 	screens = {kind: list(names) for kind, names in screens.items()}
 	for kind in KINDS:
-		filters = {"module": OWNER_PANEL}
+		filters = {"module": ("in", sorted(modules))}
 		if kind == "DocType":
 			filters["istable"] = 0
 		if names := frappe.get_all(kind, filters=filters, pluck="name", order_by="name"):
