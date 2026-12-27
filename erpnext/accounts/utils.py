@@ -59,6 +59,13 @@ class PaymentEntryUnlinkError(frappe.ValidationError):
 	pass
 
 
+class VoucherChangedError(frappe.QueryDeadlockError, frappe.ValidationError):
+	"""Someone else changed the voucher meanwhile. Background jobs try again, as they do on a deadlock, and
+	people get the message."""
+
+	http_status_code = 417
+
+
 GL_REPOSTING_CHUNK = 100
 OUTSTANDING_DOCTYPES = frozenset(["Sales Invoice", "Purchase Invoice", "Fees"])
 
@@ -2305,6 +2312,25 @@ def create_payment_ledger_entry(
 			ple.submit()
 
 
+def lock_voucher(voucher_type, voucher_no):
+	"""Hold an invoice or order until this transaction ends, so that payments on it wait for each other.
+
+	The one that waited still sees the books as they were when it began, without the other payment. It
+	would write a wrong outstanding amount or pay the invoice again, so it is stopped."""
+	meta = frappe.get_meta(voucher_type)
+	fields = ["docstatus", *(f for f in ("outstanding_amount", "advance_paid") if meta.has_field(f))]
+	seen = frappe.db.get_value(voucher_type, voucher_no, fields)
+	latest = frappe.db.get_value(voucher_type, voucher_no, fields, for_update=True)
+	if seen != latest:
+		throw(
+			_(
+				"{0} {1} was changed by someone else while you were saving. Refresh the page, check the amounts and try again."
+			).format(_(voucher_type), frappe.bold(voucher_no)),
+			title=_("Please Try Again"),
+			exc=VoucherChangedError,
+		)
+
+
 def update_voucher_outstanding(
 	voucher_type, voucher_no, account, party_type, party, update_payment_schedule=False
 ):
@@ -2314,12 +2340,15 @@ def update_voucher_outstanding(
 		return
 
 	if voucher_type in get_advance_payment_doctypes():
+		lock_voucher(voucher_type, voucher_no)
 		ref_doc = frappe.get_lazy_doc(voucher_type, voucher_no)
 		ref_doc.set_total_advance_paid()
 		return
 
 	if not (voucher_type in OUTSTANDING_DOCTYPES and party_type and party):
 		return
+
+	lock_voucher(voucher_type, voucher_no)
 
 	ple = frappe.qb.DocType("Payment Ledger Entry")
 	vouchers = [frappe._dict({"voucher_type": voucher_type, "voucher_no": voucher_no})]

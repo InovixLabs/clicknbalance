@@ -55,6 +55,52 @@ class TestPaymentEntry(ERPNextTestSuite):
 
 		self.assertEqual(linked_counts["Journal Entry"], 1)
 
+	def test_payment_is_stopped_when_invoice_is_paid_meanwhile(self):
+		if frappe.db.db_type != "mariadb":
+			self.skipTest("Other databases refuse the second payment themselves")
+
+		invoice = create_sales_invoice(rate=100)
+		first, second = (get_payment_entry("Sales Invoice", invoice.name, party_amount=x) for x in (30, 40))
+		for payment in (first, second):
+			payment.reference_no = "1"
+			payment.reference_date = nowdate()
+			payment.insert()
+		frappe.db.commit()  # nosemgrep
+		one = frappe.local.db
+		frappe.connect()
+		other = frappe.local.db
+		try:
+			# the second payment starts before the first is saved, so it does not see it
+			second = frappe.get_doc("Payment Entry", second.name)
+			frappe.local.db = one
+			first.submit()
+			frappe.db.commit()  # nosemgrep
+
+			frappe.local.db = other
+			# with innodb_snapshot_isolation the database stops it, otherwise VoucherChangedError
+			with self.assertRaises(frappe.QueryDeadlockError):
+				second.submit()
+			frappe.db.rollback()
+			self.assertEqual(frappe.db.get_value("Sales Invoice", invoice.name, "outstanding_amount"), 70)
+
+			second = frappe.get_doc("Payment Entry", second.name)
+			second.submit()
+			self.assertEqual(frappe.db.get_value("Sales Invoice", invoice.name, "outstanding_amount"), 30)
+		finally:
+			other.rollback()
+			other.close()
+			frappe.local.db = one
+			frappe.db.rollback()
+			for doctype, name in (
+				("Payment Entry", first.name),
+				("Payment Entry", second.name),
+				("Sales Invoice", invoice.name),
+			):
+				doc = frappe.get_doc(doctype, name)
+				if doc.docstatus.is_submitted():
+					doc.cancel()
+			frappe.db.commit()  # nosemgrep
+
 	def test_payment_creation_excludes_disabled_bank_default(self):
 		bank_account = frappe.get_doc(
 			"Bank Account", make_bank_account("_Test Payment Bank Default", "_Test Company", "HDFC - _TC")

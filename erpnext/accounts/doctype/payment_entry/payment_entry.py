@@ -44,12 +44,14 @@ from erpnext.accounts.party import (
 	validate_party_company,
 )
 from erpnext.accounts.utils import (
+	OUTSTANDING_DOCTYPES,
 	cancel_exchange_gain_loss_journal,
 	get_account_currency,
 	get_advance_payment_doctypes,
 	get_balance_on,
 	get_outstanding_invoices,
 	get_reconciliation_effect_date,
+	lock_voucher,
 	sync_payment_schedule_outstanding,
 )
 from erpnext.controllers.accounts_controller import (
@@ -287,6 +289,22 @@ class PaymentEntry(AccountsController):
 			else _("Removed {0} rows with nothing allocated from Payment References.").format(removed)
 		)
 		frappe.msgprint(message, alert=True)
+
+	def before_submit(self):
+		self.lock_references()
+
+	def before_cancel(self):
+		super().before_cancel()
+		self.lock_references()
+
+	def lock_references(self):
+		"""In a fixed order, so that two payments of the same invoices don't block each other."""
+		vouchers = {
+			(row.reference_doctype, row.reference_name) for row in self.references if row.reference_name
+		}
+		for voucher_type, voucher_no in sorted(vouchers):
+			if voucher_type in OUTSTANDING_DOCTYPES or voucher_type in get_advance_payment_doctypes():
+				lock_voucher(voucher_type, voucher_no)
 
 	def on_submit(self):
 		if self.difference_amount:
