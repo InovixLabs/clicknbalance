@@ -22,7 +22,10 @@ SEND, APPROVE, REJECT, TAKE_BACK = (
 	N_("Reject"),
 	N_("Take Back"),
 )
+SUBMIT = N_("Submit")
 EVERYONE = "Desk User"
+# held by every session, also by a customer who orders online
+ANYONE = "Guest"
 
 STYLES = {DRAFT: "", APPROVED: "Success", REJECTED: "Danger"}
 
@@ -103,7 +106,7 @@ def write_workflow(rule):
 			frappe.get_doc(
 				{"doctype": "Workflow State", "workflow_state_name": state["state"], "style": style}
 			).insert(ignore_permissions=True)
-	for action in (SEND, APPROVE, REJECT, TAKE_BACK):
+	for action in (SEND, APPROVE, REJECT, TAKE_BACK, SUBMIT):
 		if not frappe.db.exists("Workflow Action Master", action):
 			frappe.get_doc({"doctype": "Workflow Action Master", "workflow_action_name": action}).insert(
 				ignore_permissions=True
@@ -212,6 +215,21 @@ def get_transition_rows(rule) -> list[dict]:
 				"condition": "doc.owner == frappe.session.user",
 			}
 		)
+	# Entries of the system and of approvers are submitted without being sent for approval, which newer
+	# versions of the framework refuse unless a transition allows it. `check_submit` decides who may. The
+	# condition holds only while a document is being submitted, so the action is never offered on a form.
+	rows += [
+		{
+			"state": state["state"],
+			"action": SUBMIT,
+			"next_state": APPROVED,
+			"allowed": ANYONE,
+			"allow_self_approval": 1,
+			"condition": "doc.docstatus == 1",
+		}
+		for state in get_states(rule)
+		if state["doc_status"] == "0"
+	]
 	return rows
 
 
