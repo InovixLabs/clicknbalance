@@ -224,8 +224,23 @@ class ModuleSwitchUser:
 
 
 def add_to_boot(bootinfo):
-	if get_switched_off():
-		bootinfo.switched_off = get_hidden_screens()
+	hidden = get_hidden_screens()
+	if not is_owner_site():
+		hidden = {"rows": hidden["rows"], "screens": with_owner_panel(hidden["screens"])}
+	if hidden["rows"] or hidden["screens"]:
+		bootinfo.switched_off = hidden
+
+
+def with_owner_panel(screens: dict[str, list[str]]) -> dict[str, list[str]]:
+	"""Administrator may read everything, so the screens of the owner panel are left out of search too."""
+	screens = {kind: list(names) for kind, names in screens.items()}
+	for kind in KINDS:
+		filters = {"module": OWNER_PANEL}
+		if kind == "DocType":
+			filters["istable"] = 0
+		if names := frappe.get_all(kind, filters=filters, pluck="name", order_by="name"):
+			screens.setdefault(kind, []).extend(names)
+	return screens
 
 
 @frappe.whitelist()

@@ -1,6 +1,8 @@
 # Copyright (c) 2026, Inovix Labs and Contributors
 # See license.txt
 
+from unittest.mock import patch
+
 import frappe
 from frappe.boot import get_module_sidebars
 from frappe.utils.modules import get_blocked_modules
@@ -49,6 +51,14 @@ class TestModuleSettings(ERPNextTestSuite):
 		self.assertEqual(module_switches.get_switched_off(), set())
 		bootinfo = frappe._dict()
 		module_switches.add_to_boot(bootinfo)
+		self.assertEqual(bootinfo.switched_off["rows"], {})
+		# the owner panel is left out of search everywhere but on the owner's site
+		self.assertEqual(bootinfo.switched_off["screens"]["Workspace"], ["Owner Panel"])
+		self.assertIn("Customer Site", bootinfo.switched_off["screens"]["DocType"])
+
+		bootinfo = frappe._dict()
+		with patch.dict(frappe.conf, {"is_owner_site": 1}):
+			module_switches.add_to_boot(bootinfo)
 		self.assertNotIn("switched_off", bootinfo)
 
 	def test_a_section_disappears_for_everyone_and_comes_back(self):

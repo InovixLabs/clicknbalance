@@ -18,6 +18,7 @@ SECTIONS = [
 	"Projects",
 	"Assets",
 	"Support",
+	"Owner Panel",  # shown on the owner's site only
 	"Settings",
 ]
 
@@ -54,6 +55,8 @@ class TestMenu(ERPNextTestSuite):
 	def test_sections_follow_one_order(self):
 		"""Daily work, then folders that start closed, ending with Reports and Setup."""
 		for title, sidebar in read_sidebars().items():
+			if title == "Owner Panel":  # four entries, no folders
+				continue
 			items = sidebar["items"]
 			folders = [item for item in items if item["type"] == "Section Break"]
 			with self.subTest(section=title):
