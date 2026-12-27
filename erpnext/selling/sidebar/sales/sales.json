@@ -398,6 +398,22 @@
    "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
+   "label": "Open POS Awesome",
+   "link_type": "URL",
+   "open_in_new_tab": 1,
+   "show_arrow": 0,
+   "type": "Link",
+   "url": "/app/posapp"
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "icon": "",
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
    "label": "POS Invoice",
    "link_to": "POS Invoice",
    "link_type": "DocType",
@@ -1202,7 +1218,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-25 19:00:00.000000",
+ "modified": "2026-12-27 12:30:00.000000",
  "modified_by": "Administrator",
  "module": "Selling",
  "name": "Sales",

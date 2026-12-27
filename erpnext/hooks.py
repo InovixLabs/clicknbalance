@@ -989,6 +989,7 @@ extend_bootinfo = [
 	"erpnext.support.doctype.service_level_agreement.service_level_agreement.add_sla_doctypes",
 	"erpnext.startup.boot.bootinfo",
 	"erpnext.setup.module_switches.add_to_boot",
+	"erpnext.startup.optional_apps.hide_unavailable_pages",
 ]
 
 
