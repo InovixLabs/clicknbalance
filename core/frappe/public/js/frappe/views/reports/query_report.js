@@ -180,6 +180,12 @@ frappe.views.QueryReport = class QueryReport extends frappe.views.BaseList {
 		this.menu_items = this.get_menu_items();
 		this.datatable = null;
 		this.export_dialog = null;
+		// one view shows every report, so what the last one left as a background report has to go
+		this.prepared_report = false;
+		this.prepared_report_document = null;
+		this.prepared_report_error = null;
+		this.primary_button = null;
+		this.page.clear_primary_action();
 
 		frappe.run_serially([
 			() => this.get_report_doc(),
@@ -1086,7 +1092,7 @@ frappe.views.QueryReport = class QueryReport extends frappe.views.BaseList {
 	}
 
 	toggle_primary_button_disabled(disable) {
-		this.primary_button.prop("disabled", disable);
+		this.primary_button?.prop("disabled", disable);
 	}
 
 	show_warning_or_generate_report() {
