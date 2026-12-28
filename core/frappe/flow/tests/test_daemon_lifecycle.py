@@ -4,10 +4,12 @@
 import json
 import os
 import subprocess
+import sys
 from contextlib import contextmanager
 from functools import partial
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest import skipUnless
 from unittest.mock import patch
 
 import click
@@ -400,6 +402,25 @@ class TestDaemonLifecycle(UnitTestCase):
 			site_config_path=str(lifecycle._sites_dir() / "common_site_config.json"),
 		)
 		execve.assert_called_once()
+
+	@skipUnless(sys.platform == "linux", "needs /proc")
+	def test_a_leftover_pid_file_does_not_stop_a_start_without_ps(self):
+		"""Container images often have no `ps`, and the pid file outlives the container."""
+		wait = [sys.executable, "-c", "import time; time.sleep(30)"]
+		other = subprocess.Popen(wait)
+		daemon = subprocess.Popen([*wait, str(self.flow_bin)])
+		self.addCleanup(other.wait)
+		self.addCleanup(other.kill)
+		self.addCleanup(daemon.wait)
+		self.addCleanup(daemon.kill)
+		self.runtime.mkdir()
+		with patch.dict(os.environ, {"PATH": ""}):
+			self.assertFalse(lifecycle._is_daemon(other.pid))
+			self.assertTrue(lifecycle._is_daemon(daemon.pid))
+			lifecycle.pid_file().write_text(str(other.pid))
+			lifecycle._stop()
+		self.assertIsNone(other.poll())
+		self.assertFalse(lifecycle.pid_file().exists())
 
 	def install_flow_bin(self) -> None:
 		self.flow_bin.parent.mkdir(parents=True)

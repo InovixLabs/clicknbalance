@@ -16,6 +16,7 @@ from unittest.mock import patch
 
 import frappe
 from babel.messages.pofile import read_po
+from werkzeug.wrappers import Response
 
 from erpnext.setup import branding, developer_tools
 from erpnext.tests.utils import ERPNextTestSuite
@@ -153,6 +154,7 @@ class TestTexts(ERPNextTestSuite):
 class TestDeveloperTools(ERPNextTestSuite):
 	def setUp(self):
 		self.enterContext(patch.dict(frappe.conf, {"developer_tools": 0, "is_owner_site": 0}))
+		self.assistant = self.enterContext(patch.object(developer_tools, "is_enabled", return_value=False))
 
 	def boot(self):
 		bootinfo = frappe._dict(
@@ -176,6 +178,27 @@ class TestDeveloperTools(ERPNextTestSuite):
 					self.assertRaises(developer_tools.PageHidden, developer_tools.leave_hidden_page)
 			with patch.object(frappe.local, "request", request_to("/desk/studio-app"), create=True):
 				developer_tools.leave_hidden_page()
+
+	def test_the_assistant_is_for_everyone_once_it_can_chat(self):
+		page = b'<script src="/assets/flow_launcher.bundle.js" defer></script>'
+		request = request_to("/flow")
+		for ready in (False, True):
+			self.assistant.return_value = ready
+			with self.subTest(ready=ready), self.set_user("test@example.com"):
+				bootinfo = frappe._dict(app_data=[])
+				developer_tools.add_to_boot(bootinfo)
+				self.assertTrue(bootinfo.hide_developer_tools)
+				self.assertEqual(bool(bootinfo.hide_assistant), not ready)
+				response = Response(page, mimetype="text/html")
+				developer_tools.remove_launcher(response, request)
+				self.assertEqual(response.get_data(), page if ready else b"")
+				with patch.object(frappe.local, "request", request, create=True):
+					if ready:
+						developer_tools.leave_hidden_page()
+					else:
+						self.assertRaises(developer_tools.PageHidden, developer_tools.leave_hidden_page)
+				with patch.object(frappe.local, "request", request_to("/studio"), create=True):
+					self.assertRaises(developer_tools.PageHidden, developer_tools.leave_hidden_page)
 
 	def test_who_keeps_them(self):
 		self.assertEqual(self.boot(), ["erpnext", "frappe"])

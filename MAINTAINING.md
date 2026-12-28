@@ -49,7 +49,7 @@ what we did.
 | Which modules are on | `erpnext/setup/module_switches.py`, `business_types.py`, DocType Module Settings |
 | Approval steps | `erpnext/setup/approvals.py`, DocType Approval Rule |
 | VAT, tax and payroll of Bangladesh | `erpnext/regional/bangladesh/` |
-| Who sees Studio, Flow and the framework's own screens | `erpnext/setup/developer_tools.py` |
+| Who sees Studio, Flow, the AI assistant and the framework's own screens | `erpnext/setup/developer_tools.py` |
 | Who gets the reply to an email | `erpnext/setup/email_replies.py` |
 | Customer sign-up, sites and plans | `erpnext/owner_panel/`, limits in `erpnext/setup/site_plan.py` |
 | Terms, privacy, security and legal pages | `erpnext/www/`, texts in Owner Panel Settings |

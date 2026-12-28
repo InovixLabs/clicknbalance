@@ -193,6 +193,7 @@ Check it: `docker exec clicknbalance-erp-zshduv-erp-backend-1 bench flow-server 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | Assistant panel: `flow server unreachable: ConnectError: [Errno 2] No such file or directory`; `frappe.flow.api.create_session` returns `FlowServerDown` | The daemon isn't running, so the socket file doesn't exist | Check `docker ps` for `flow-server` and `bench flow-server status`; read the `flow-server` container log and `logs/flow-server.log`; `docker restart clicknbalance-erp-zshduv-flow-server-1` |
+| The same with `[Errno 111] Connection refused` | The daemon stopped and its old socket file is still there. Until 2026-12-28 it crashed on every start after the first (`No such file or directory: 'ps'`), because of the leftover `daemon.pid` on the `flow-run` volume | Deploy a version from after that date; otherwise as in the row above |
 | Assistant starts but never answers | Callbacks can't reach the site, or the provider key is wrong | Check `flow_server_url` in `common_site_config.json`; check the provider in the app's model settings |
 | Deploy: `site` job exits 2 with `Error: Missing argument 'SITE'` | A shell command in a YAML `>` block was split over indented lines | Put the command on one line |
 | A cached deploy suddenly takes ~20 min | `develop` moved, or the server's build cache was cleared | Nothing to fix; wait it out |
@@ -220,3 +221,6 @@ Check it: `docker exec clicknbalance-erp-zshduv-erp-backend-1 bench flow-server 
 - The webhook redeploys on pushes to any branch.
 - Developer mode is off.
 - The server IP's reverse DNS isn't set for email.
+- **2026-12-28**: The assistant had stopped with "Connection refused" after a deploy. Its daemon no longer needs `ps`
+  to start when an old `daemon.pid` is there, and the assistant shows to every user with the role Flow User or
+  System Manager once an AI service is set up.
