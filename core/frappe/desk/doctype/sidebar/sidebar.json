@@ -100,7 +100,7 @@
   },
   {
    "default": "0",
-   "description": "Drawn by its own app outside desk, such as CRM's. Desk gives it no /desk/<title> page and leaves it out of the sidebars it draws; its layers are still customized through Frappe.",
+   "description": "Drawn by its own app outside desk, such as CRM's. Desk gives it no /desk/<title> page and leaves it out of the sidebars it draws; its layers can still be customized here.",
    "fieldname": "not_a_desk_shell",
    "fieldtype": "Check",
    "label": "Not a Desk Shell"
@@ -116,7 +116,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-11-30 12:00:00.000000",
+ "modified": "2026-12-28 15:30:00.000000",
  "modified_by": "Administrator",
  "module": "Desk",
  "name": "Sidebar",

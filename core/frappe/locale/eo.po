@@ -17248,7 +17248,7 @@ msgstr "crwdns129426:0crwdne129426:0"
 #: frappe/integrations/doctype/social_login_key/social_login_key.json:60
 #: frappe/www/login.py:50 frappe/www/login.py:146
 msgid "Frappe"
-msgstr "crwdns95118:0crwdne95118:0"
+msgstr "ClickNBalance"
 
 #. Label of the frappe_app (Select) field in DocType 'Studio App'
 #. Label of the frappe_app (Select) field in DocType 'Studio Page'
@@ -17268,7 +17268,7 @@ msgstr "crwdns202913:0crwdne202913:0"
 #. Option for the 'Service' (Select) field in DocType 'Email Account'
 #: frappe/email/doctype/email_account/email_account.json:182
 msgid "Frappe Mail"
-msgstr "crwdns142880:0crwdne142880:0"
+msgstr "Mail API"
 
 #: frappe/email/doctype/email_account/email_account.py:650
 msgid "Mail API OAuth Error"
@@ -17286,7 +17286,7 @@ msgstr "crwdns293817:0crwdne293817:0"
 #. Option for the 'Type' (Select) field in DocType 'Page'
 #: frappe/core/doctype/page/page.json:61
 msgid "Frappe UI"
-msgstr "crwdns268323:0crwdne268323:0"
+msgstr "Island"
 
 #: frappe/public/js/frappe/legacy_gravatar_cleanup.js:18
 msgid ""

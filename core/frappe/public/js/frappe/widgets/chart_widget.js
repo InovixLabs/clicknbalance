@@ -686,8 +686,8 @@ export default class ChartWidget extends Widget {
 		});
 	}
 
-	// Mostly a chart that is not set up yet, like Bank Balance before an account is chosen, so it
-	// reads as a warning with the server's reason rather than a failure.
+	// Mostly a chart whose filters need a change, so it reads as a warning with the server's reason
+	// rather than a failure.
 	show_error(err) {
 		let message;
 		try {
@@ -695,7 +695,10 @@ export default class ChartWidget extends Widget {
 		} catch {
 			// a network failure carries no server message
 		}
+		this.show_notice(message);
+	}
 
+	show_notice(message) {
 		this.chart_wrapper.hide();
 		this.loading.hide();
 		this.$summary && this.$summary.hide();
@@ -726,6 +729,7 @@ export default class ChartWidget extends Widget {
 
 	async render() {
 		if (this.destroyed) return;
+		if (this.data?.not_set_up) return this.show_notice(this.data.not_set_up);
 		let setup_dashboard_chart = () => {
 			if (this.destroyed) return;
 			const chart_args = frappe.ui.chart.with_classic_palette(

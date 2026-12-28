@@ -27,7 +27,7 @@ import frappe.utils
 from frappe import _
 from frappe.core.doctype.access_log.access_log import make_access_log
 from frappe.core.doctype.file.utils import check_path_safety
-from frappe.utils import format_timedelta, orjson_dumps
+from frappe.utils import cint, format_timedelta, orjson_dumps
 
 if TYPE_CHECKING:
 	from frappe.core.doctype.file.file import File
@@ -49,15 +49,21 @@ def report_error(status_code):
 
 	match get_api_version():
 		case ApiVersion.V1:
-			if allow_traceback:
+			if allow_traceback and is_full_traceback_allowed():
 				frappe.errprint(traceback)
 				frappe.response.exception = traceback.splitlines()[-1]
+			elif allow_traceback:
+				# without `errprint`, which writes to the server's log what is only the end of the error
+				frappe.response.exception = f"{exc_type.__name__}: {exc_value}"
+				frappe.local.error_log.append({"exc": frappe.response.exception})
 			frappe.response["exc_type"] = exc_type.__name__
 		case ApiVersion.V2:
 			error_log = {"type": exc_type.__name__}
 			if allow_traceback:
 				print(traceback)
-				error_log["exception"] = traceback
+				error_log["exception"] = (
+					traceback if is_full_traceback_allowed() else f"{exc_type.__name__}: {exc_value}"
+				)
 			_link_error_with_message_log(error_log, exc_value, frappe.message_log)
 			frappe.local.response.errors = [error_log]
 
@@ -65,6 +71,20 @@ def report_error(status_code):
 	response.status_code = status_code
 
 	return response
+
+
+def is_full_traceback_allowed() -> bool:
+	"""Whether an error goes out with the files and lines of the server. Other users who may see errors
+	get the kind of error and its message; the full text of a server error is in the Error Log.
+
+	Programs that sign in with a key or a token get everything, as some read it."""
+	return bool(
+		frappe._dev_server
+		or frappe.conf.developer_mode
+		or cint(frappe.conf.developer_tools)
+		or frappe.session.user == "Administrator"
+		or frappe.get_request_header("Authorization")
+	)
 
 
 def is_traceback_allowed():

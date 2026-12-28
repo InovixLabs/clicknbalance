@@ -11592,12 +11592,12 @@ msgstr "Raamwerk"
 #: frappe/www/login.html:67 frappe/www/login.html:166 frappe/www/login.py:50
 #: frappe/www/login.py:146
 msgid "Frappe"
-msgstr "frappe"
+msgstr "ClickNBalance"
 
 #. Option for the 'Service' (Select) field in DocType 'Email Account'
 #: frappe/email/doctype/email_account/email_account.json
 msgid "Frappe Mail"
-msgstr "Frappe Mail"
+msgstr "Mail API"
 
 #: frappe/email/doctype/email_account/email_account.py:643
 msgid "Mail API OAuth Error"

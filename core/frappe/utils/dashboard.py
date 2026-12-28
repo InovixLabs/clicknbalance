@@ -65,6 +65,10 @@ def generate_and_cache_results(args, function, cache_key, chart):
 		else:
 			raise
 
+	# asked again each time, so that the chart fills as soon as somebody sets it up
+	if isinstance(results, dict) and results.get("not_set_up"):
+		return results
+
 	if not frappe.flags.read_only:
 		frappe.enqueue(
 			"frappe.utils.dashboard.update_last_synced_on",

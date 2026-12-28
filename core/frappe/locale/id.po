@@ -17407,7 +17407,7 @@ msgstr "Unit Pecahan"
 #: frappe/integrations/doctype/social_login_key/social_login_key.json:60
 #: frappe/www/login.py:50 frappe/www/login.py:146
 msgid "Frappe"
-msgstr "Frape"
+msgstr "ClickNBalance"
 
 #. Label of the frappe_app (Select) field in DocType 'Studio App'
 #. Label of the frappe_app (Select) field in DocType 'Studio Page'

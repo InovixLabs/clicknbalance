@@ -6,6 +6,7 @@
 MAINTAINING.md lists what may still carry the old name, and why.
 """
 
+import json
 import re
 import subprocess
 from pathlib import Path
@@ -87,3 +88,16 @@ class TestIndependence(UnitTestCase):
 				self.assertIn(
 					"shows nothing", (components / name / f"{name}.vue").read_text(encoding="utf-8")
 				)
+
+	def test_labels_and_descriptions_of_the_framework(self):
+		name = re.compile(r"\bFrappe\b|\bERPNext\b")
+		found = []
+		for path in Path(frappe.get_app_path("frappe")).glob("*/doctype/*/*.json"):
+			if path.stem != path.parent.name:
+				continue
+			doctype = json.loads(path.read_text(encoding="utf-8"))
+			for row in [doctype, *(doctype.get("fields") or [])]:
+				for key in ("label", "description", "documentation", "documentation_url"):
+					if name.search(str(row.get(key) or "")):
+						found.append(f"{path.name}: {key}: {row[key]}")
+		self.assertEqual(found, [])

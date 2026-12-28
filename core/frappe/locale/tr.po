@@ -17407,7 +17407,7 @@ msgstr "Kesir Birimleri"
 #: frappe/integrations/doctype/social_login_key/social_login_key.json:60
 #: frappe/www/login.py:50 frappe/www/login.py:146
 msgid "Frappe"
-msgstr "ERP"
+msgstr "ClickNBalance"
 
 #. Label of the frappe_app (Select) field in DocType 'Studio App'
 #. Label of the frappe_app (Select) field in DocType 'Studio Page'
@@ -17427,7 +17427,7 @@ msgstr ""
 #. Option for the 'Service' (Select) field in DocType 'Email Account'
 #: frappe/email/doctype/email_account/email_account.json:182
 msgid "Frappe Mail"
-msgstr "Frappe Mail"
+msgstr "Mail API"
 
 #: frappe/email/doctype/email_account/email_account.py:650
 msgid "Mail API OAuth Error"

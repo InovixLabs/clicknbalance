@@ -41,9 +41,9 @@ def get(
 
 	# the account defaults to the company's default bank account, which a new company has not set yet
 	if not company:
-		frappe.throw(_("Choose a company in this chart's filters to see its bank balance."))
+		return not_set_up(_("Choose a company in this chart's filters to see its bank balance."))
 	if not account:
-		frappe.throw(
+		return not_set_up(
 			_(
 				"Choose a bank account in this chart's filters, or set a default bank account on {0}, to see its balance."
 			).format(company)
@@ -71,6 +71,11 @@ def get(
 		"labels": [formatdate(r[0].strftime("%Y-%m-%d")) for r in result],
 		"datasets": [{"name": account, "values": [r[1] for r in result]}],
 	}
+
+
+def not_set_up(message: str) -> dict:
+	"""An empty chart with a hint. It is no error: every new company starts without a bank account."""
+	return {"labels": [], "datasets": [], "not_set_up": message}
 
 
 def build_result(account, dates, gl_entries):

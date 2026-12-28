@@ -2,7 +2,7 @@
 # License: MIT. See LICENSE
 import frappe
 from frappe import _
-from frappe.utils.response import is_traceback_allowed
+from frappe.utils.response import is_full_traceback_allowed, is_traceback_allowed
 
 no_cache = 1
 
@@ -18,6 +18,6 @@ def get_context(context):
 
 	return {
 		"error": frappe.get_traceback().replace("<", "&lt;").replace(">", "&gt;")
-		if is_traceback_allowed()
+		if is_traceback_allowed() and is_full_traceback_allowed()
 		else ""
 	}
