@@ -12,6 +12,11 @@ ARG PYTHON_VERSION=3.14
 ARG BENCH_VERSION=5.32.0
 
 FROM scratch AS source
+
+# a stage sees the values above only if it names them
+ARG APP_REPO
+ARG APP_BRANCH
+
 # rebuilt whenever the branch moves
 ADD --keep-git-dir=true ${APP_REPO}.git#${APP_BRANCH} /
 

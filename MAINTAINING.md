@@ -89,7 +89,7 @@ take away a notice that the license asks for. People who use the product do not 
 | Old patches | `*/patches/` | They have run already, or must do exactly what they did then |
 | File names of images, classes and scripts with `frappe` or `erpnext` | everywhere | Add-ons and saved pages point to them. The pictures in them are ours |
 | `[tool.frappe...]` in `pyproject.toml`, `frappe-dependencies` | project files | `bench` reads these keys |
-| Unused names kept for add-ons: `frappe.utils.frappecloud`, `frappe.integrations.frappe_providers.frappecloud_billing`, `frappe.utils.telemetry` | `core/` | They do nothing and connect to nothing, but add-ons import them |
+| Unused names kept for add-ons: `frappe.utils.frappecloud`, `frappe.integrations.frappe_providers.frappecloud_billing`, `frappe.utils.telemetry`, and the empty screen parts `SignupBanner` and `TrialBanner` | `core/` | They do nothing and connect to nothing, but add-ons import them |
 | Copyright lines, `LICENSE`, `license.txt`, `attributions.md`, the page `/legal-notices` | everywhere | The licenses (GPL v3 and MIT) require them. **Never remove these** |
 | Comments with links to old discussions, examples in docstrings | code | They explain the code and are not used by it |
 

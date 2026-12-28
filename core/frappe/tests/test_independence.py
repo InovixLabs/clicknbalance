@@ -77,3 +77,13 @@ class TestIndependence(UnitTestCase):
 		from frappe.utils.telemetry import is_pulse_enabled
 
 		self.assertFalse(is_pulse_enabled())
+
+	def test_banners_that_add_ons_import_exist(self):
+		# the screens of Insights can't be built without them; they show nothing
+		components = Path(frappe.get_app_path("frappe")).parent / "ui" / "src" / "components"
+		for name in ("SignupBanner", "TrialBanner"):
+			with self.subTest(name=name):
+				self.assertTrue((components / name / "index.ts").is_file())
+				self.assertIn(
+					"shows nothing", (components / name / f"{name}.vue").read_text(encoding="utf-8")
+				)

@@ -36,6 +36,8 @@ export * from "./components/EmailAccounts";
 export * from "./components/DataImport";
 export * from "./components/Onboarding";
 export * from "./components/SetupFlow";
+export * from "./components/SignupBanner";
+export * from "./components/TrialBanner";
 export * from "./telemetry";
 export { getSocketInstance, subscribeToDoc } from "./socket";
 export type { RealtimeSocket } from "./socket";
