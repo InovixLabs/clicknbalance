@@ -141,10 +141,32 @@ extend_doctype_class = {
 	"Address": "erpnext.accounts.custom.address.ERPNextAddress",
 	# modules that are off in Module Settings are hidden from every user
 	"User": "erpnext.setup.module_switches.ModuleSwitchUser",
+	# shared records that hold a row for each company
+	**dict.fromkeys(
+		(
+			"Accounting Dimension",
+			"Asset Category",
+			"Brand",
+			"Customer",
+			"Customer Group",
+			"Expense Claim Type",
+			"Fiscal Year",
+			"Item",
+			"Item Group",
+			"Mode of Payment",
+			"Salary Component",
+			"Supplier",
+			"Supplier Group",
+			"Tax Withholding Category",
+			"Workstation Operating Component",
+		),
+		"erpnext.setup.company_access.CompanyRows",
+	),
 }
 
 override_whitelisted_methods = {
 	"frappe.desk.desktop.get_desktop_page": "erpnext.setup.module_switches.get_desktop_page",
+	"frappe.desk.search.get_names_for_mentions": "erpnext.setup.company_access.get_names_for_mentions",
 	"frappe.www.contact.send_message": "erpnext.templates.utils.send_message",
 	"erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions": "erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions_for_user",
 }
@@ -436,18 +458,15 @@ permission_query_conditions = {
 	"Supplier": "erpnext.stock.doctype.company_restriction.company_restriction.get_permission_query_conditions",
 	"Voice Call Settings": "erpnext.telephony.doctype.voice_call_settings.voice_call_settings.get_permission_query_conditions",
 	"Call Log": "erpnext.telephony.doctype.call_log.call_log.get_permission_query_conditions",
-	"Activity Cost": "erpnext.controllers.linked_company_permission.get_permission_query_conditions",
-	"Asset Maintenance Log": "erpnext.controllers.linked_company_permission.get_permission_query_conditions",
-	"Asset Shift Allocation": "erpnext.controllers.linked_company_permission.get_permission_query_conditions",
-	"Bank Guarantee": "erpnext.controllers.linked_company_permission.get_permission_query_conditions",
-	"Delivery Schedule Item": "erpnext.controllers.linked_company_permission.get_permission_query_conditions",
-	"Packing Slip": "erpnext.controllers.linked_company_permission.get_permission_query_conditions",
-	"Process Payment Reconciliation Log": "erpnext.controllers.linked_company_permission.get_permission_query_conditions",
-	"Process Period Closing Voucher": "erpnext.controllers.linked_company_permission.get_permission_query_conditions",
-	"Process Subscription": "erpnext.controllers.linked_company_permission.get_permission_query_conditions",
-	"Project Update": "erpnext.controllers.linked_company_permission.get_permission_query_conditions",
-	"*": "erpnext.stock.doctype.company_restriction.company_restriction.get_inherited_permission_query_conditions",
+	"*": [
+		"erpnext.stock.doctype.company_restriction.company_restriction.get_inherited_permission_query_conditions",
+		"erpnext.controllers.linked_company_permission.get_permission_query_conditions",
+		"erpnext.setup.company_access.get_permission_query_conditions",
+	],
 }
+
+# a shared record, such as a mode of payment, has rows for several companies
+child_row_conditions = "erpnext.setup.company_access.get_child_row_condition"
 
 has_permission = {
 	# the owner panel works on the owner's site only
@@ -463,17 +482,11 @@ has_permission = {
 	"Supplier": "erpnext.stock.doctype.company_restriction.company_restriction.has_permission",
 	"Voice Call Settings": "erpnext.telephony.doctype.voice_call_settings.voice_call_settings.has_permission",
 	"Call Log": "erpnext.telephony.doctype.call_log.call_log.has_permission",
-	"Activity Cost": "erpnext.controllers.linked_company_permission.has_permission",
-	"Asset Maintenance Log": "erpnext.controllers.linked_company_permission.has_permission",
-	"Asset Shift Allocation": "erpnext.controllers.linked_company_permission.has_permission",
-	"Bank Guarantee": "erpnext.controllers.linked_company_permission.has_permission",
-	"Delivery Schedule Item": "erpnext.controllers.linked_company_permission.has_permission",
-	"Packing Slip": "erpnext.controllers.linked_company_permission.has_permission",
-	"Process Payment Reconciliation Log": "erpnext.controllers.linked_company_permission.has_permission",
-	"Process Period Closing Voucher": "erpnext.controllers.linked_company_permission.has_permission",
-	"Process Subscription": "erpnext.controllers.linked_company_permission.has_permission",
-	"Project Update": "erpnext.controllers.linked_company_permission.has_permission",
-	"*": "erpnext.stock.doctype.company_restriction.company_restriction.has_inherited_permission",
+	"*": [
+		"erpnext.stock.doctype.company_restriction.company_restriction.has_inherited_permission",
+		"erpnext.controllers.linked_company_permission.has_permission",
+		"erpnext.setup.company_access.has_permission",
+	],
 }
 
 has_website_permission = {
@@ -516,11 +529,13 @@ sqlite_search = ["erpnext.stock.doctype.item.item_search.ItemSearch"]
 
 doc_events = {
 	"*": {
+		"before_validate": "erpnext.setup.company_access.keep_shared_record",
 		"validate": [
 			"erpnext.support.doctype.service_level_agreement.service_level_agreement.apply",
 			"erpnext.setup.doctype.transaction_deletion_record.transaction_deletion_record.check_for_running_deletion_job",
 			"erpnext.stock.doctype.company_restriction.company_restriction.validate_transaction_company",
 			"erpnext.setup.approvals.check_state",
+			"erpnext.setup.company_access.check_not_suspended",
 		],
 		"before_submit": "erpnext.setup.approvals.check_submit",
 		"before_update_after_submit": "erpnext.setup.approvals.check_change_after_submit",
@@ -530,6 +545,7 @@ doc_events = {
 		"validate": "erpnext.accounts.doctype.accounting_period.accounting_period.validate_accounting_period_on_doc_save",
 	},
 	("Item", "Customer", "Supplier"): {
+		"before_validate": "erpnext.setup.company_access.give_company",
 		"validate": "erpnext.stock.doctype.company_restriction.company_restriction.validate_allowed_companies",
 	},
 	"User": {
@@ -539,6 +555,7 @@ doc_events = {
 			"erpnext.setup.doctype.employee.employee.validate_employee_role",
 			"erpnext.hr_core.overrides.employee_master.update_approver_user_roles",
 			"erpnext.setup.site_plan.check_user_limit",
+			"erpnext.setup.company_access.check_user",
 		],
 		"on_update": "erpnext.portal.utils.set_default_role",
 	},
@@ -589,9 +606,19 @@ doc_events = {
 		"on_cancel": "erpnext.hr.doctype.expense_claim.expense_claim.update_payment_for_expense_claim",
 		"on_update_after_submit": "erpnext.hr.doctype.expense_claim.expense_claim.update_payment_for_expense_claim",
 	},
+	"DocShare": {
+		"validate": "erpnext.setup.company_access.check_share",
+	},
+	"User Permission": {
+		"on_update": "erpnext.setup.company_access.clear_limits",
+		"after_delete": "erpnext.setup.company_access.clear_limits",
+	},
 	"Company": {
 		"before_insert": "erpnext.setup.site_plan.check_company_limit",
-		"after_insert": "erpnext.setup.approvals.after_insert_company",
+		"after_insert": [
+			"erpnext.setup.approvals.after_insert_company",
+			"erpnext.setup.company_access.after_insert_company",
+		],
 		"after_rename": [
 			"erpnext.regional.rename_vat_settings",
 			"erpnext.setup.approvals.after_rename_company",
@@ -601,7 +628,10 @@ doc_events = {
 			"erpnext.regional.bangladesh.utils.delete_settings",
 			"erpnext.hr_core.overrides.company.handle_linked_docs",
 		],
-		"validate": "erpnext.hr_core.overrides.company.validate_default_accounts",
+		"validate": [
+			"erpnext.hr_core.overrides.company.validate_default_accounts",
+			"erpnext.setup.company_access.check_company",
+		],
 		"on_update": [
 			"erpnext.hr_core.overrides.company.make_company_fixtures",
 			"erpnext.hr_core.overrides.company.set_default_hr_accounts",
@@ -790,6 +820,10 @@ scheduler_events = {
 		"erpnext.hr_core.controllers.employee_reminders.send_reminders_in_advance_monthly",
 	],
 }
+
+auth_hooks = ["erpnext.setup.company_access.check_request"]
+start_page = "erpnext.setup.company_access.get_start_page"
+role_recipients = "erpnext.setup.company_access.filter_role_recipients"
 
 get_website_user_home_page = "erpnext.owner_panel.access.get_home_page"
 
@@ -1028,6 +1062,7 @@ extend_bootinfo = [
 	"erpnext.startup.optional_apps.hide_unavailable_pages",
 	"erpnext.setup.site_plan.add_to_boot",
 	"erpnext.setup.developer_tools.add_to_boot",
+	"erpnext.setup.company_access.add_to_boot",
 ]
 
 

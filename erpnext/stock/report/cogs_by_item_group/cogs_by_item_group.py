@@ -10,6 +10,7 @@ from frappe.utils import date_diff
 
 from erpnext.accounts.report.general_ledger.general_ledger import get_gl_entries
 from erpnext.accounts.report.utils import validate_mandatory_date_range
+from erpnext.setup.company_access import only_visible
 
 Filters = frappe._dict
 Row = frappe._dict
@@ -224,7 +225,9 @@ def get_item_groups_map(svd_list: SVDList) -> dict[str, str]:
 
 
 def get_item_groups_dict() -> ItemGroupsDict:
-	item_groups_list = frappe.get_all("Item Group", fields=("name", "is_group", "lft", "rgt"))
+	item_groups_list = frappe.get_all(
+		"Item Group", filters=only_visible("Item Group"), fields=("name", "is_group", "lft", "rgt")
+	)
 	return {(i["lft"], i["rgt"]): {"name": i["name"], "is_group": i["is_group"]} for i in item_groups_list}
 
 

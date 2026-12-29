@@ -6,13 +6,13 @@ import frappe
 from frappe import _
 
 from erpnext.hr.doctype.leave_application.leave_application import get_leave_details
+from erpnext.setup.company_access import only_visible
 
 
 def execute(filters=None):
-	LeaveType = frappe.qb.DocType("Leave Type")
-	leave_types = (
-		frappe.qb.from_(LeaveType).select(LeaveType.name).orderby(LeaveType.name, order=frappe.qb.asc)
-	).run(pluck="name")
+	leave_types = frappe.get_all(
+		"Leave Type", filters=only_visible("Leave Type"), pluck="name", order_by="name"
+	)
 
 	columns = get_columns(leave_types)
 	data = get_data(filters, leave_types)

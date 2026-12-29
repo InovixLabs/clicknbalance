@@ -83,9 +83,9 @@ class Issue(Document):
 			self.restore_staff_only_fields()
 
 		if frappe.flags.in_web_form and self.is_new():
-			self.raised_by = frappe.session.user
+			self.raised_by = get_email(frappe.session.user)
 		elif not self.raised_by:
-			self.raised_by = frappe.session.user
+			self.raised_by = get_email(frappe.session.user)
 
 		self.set_lead_contact(self.raised_by)
 		self.set_opening_time()
@@ -263,9 +263,7 @@ class Issue(Document):
 				"comment_type": "Info",
 				"reference_doctype": "Issue",
 				"reference_name": replicated_issue.name,
-				"content": " - Split the Issue from <a href='/app/Form/Issue/{}'>{}</a>".format(
-					self.name, frappe.bold(self.name)
-				),
+				"content": f" - Split the Issue from <a href='/app/Form/Issue/{self.name}'>{frappe.bold(self.name)}</a>",
 			}
 		).insert(ignore_permissions=True)
 
@@ -297,7 +295,7 @@ def get_issue_list(doctype, txt, filters, limit_start, limit_page_length=20, ord
 		if customers := get_parents_for_user("Customer"):
 			filters["customer"] = ["in", customers]
 		else:
-			filters["raised_by"] = user
+			filters["raised_by"] = ("in", [user, get_email(user)])
 
 		ignore_permissions = True
 
@@ -350,10 +348,15 @@ def auto_close_tickets():
 		doc.save()
 
 
+def get_email(user: str) -> str:
+	"""Issues name the person by email address, which is not the ID of a user."""
+	return frappe.db.get_value("User", user, "email", cache=True) or user
+
+
 def has_website_permission(doc, ptype, user, verbose=False):
 	from erpnext.controllers.website_list_for_contact import has_website_permission
 
-	if doc.raised_by == user:
+	if doc.raised_by in (user, get_email(user)):
 		return True
 
 	# other issues of the customer can be viewed, but only the user's own issues can be changed

@@ -1053,7 +1053,7 @@ def _update_post_delivery_billed_vouchers(transactions: list) -> None:
 
 
 def notify_error_to_stock_managers(doc, traceback):
-	recipients = get_recipients()
+	recipients = get_recipients(doc.company)
 
 	subject = _("Error while reposting item valuation")
 	message = (
@@ -1070,15 +1070,15 @@ def notify_error_to_stock_managers(doc, traceback):
 	frappe.sendmail(recipients=recipients, subject=subject, message=message)
 
 
-def get_recipients():
+def get_recipients(company: str | None = None):
+	from erpnext.setup.company_access import keep_people_of
+
 	role = (
 		frappe.db.get_single_value("Stock Reposting Settings", "notify_reposting_error_to_role")
 		or "Stock Manager"
 	)
 
-	recipients = get_users_with_role(role)
-
-	return recipients
+	return keep_people_of(get_users_with_role(role), company)
 
 
 REPOSTING_JOB_ID_PREFIX = "repost_item_valuation_entry_"

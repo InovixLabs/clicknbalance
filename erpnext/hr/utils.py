@@ -479,6 +479,18 @@ def log_allocation_error(allocation_name, error):
 
 
 def send_email_for_failed_allocations(failed_allocations):
+	"""HR managers hear about the people of their own company only."""
+	companies = {}
+	for allocation in failed_allocations:
+		company = frappe.db.get_value("Leave Allocation", allocation, "company")
+		companies.setdefault(company, []).append(allocation)
+	for company, allocations in companies.items():
+		send_email_for_failed_allocations_of(company, allocations)
+
+
+def send_email_for_failed_allocations_of(company, failed_allocations):
+	from erpnext.setup.company_access import keep_people_of
+
 	allocations = comma_and([get_link_to_form("Leave Allocation", x) for x in failed_allocations])
 	User = frappe.qb.DocType("User")
 	HasRole = frappe.qb.DocType("Has Role")
@@ -490,7 +502,7 @@ def send_email_for_failed_allocations(failed_allocations):
 		.distinct()
 		.where((HasRole.parenttype == "User") & (User.enabled == 1) & (HasRole.role == "HR Manager"))
 	)
-	hr_managers = query.run(pluck=True)
+	hr_managers = keep_people_of(query.run(pluck=True), company)
 
 	frappe.sendmail(
 		recipients=hr_managers,

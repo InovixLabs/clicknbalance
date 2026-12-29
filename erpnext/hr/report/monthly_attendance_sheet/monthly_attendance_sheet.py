@@ -20,6 +20,7 @@ from erpnext.hr_core.utils.holiday_list import (
 	get_holiday_list_ranges_for_employees,
 	get_holidays_in_ranges_map,
 )
+from erpnext.setup.company_access import only_visible
 
 Filters = frappe._dict
 
@@ -189,7 +190,7 @@ def get_columns(filters: Filters) -> list[dict]:
 
 
 def get_columns_for_leave_types() -> list[dict]:
-	leave_types = frappe.db.get_all("Leave Type", pluck="name")
+	leave_types = frappe.get_all("Leave Type", filters=only_visible("Leave Type"), pluck="name")
 	types = []
 	for entry in leave_types:
 		types.append({"label": entry, "fieldname": frappe.scrub(entry), "fieldtype": "Float", "width": 120})

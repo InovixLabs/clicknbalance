@@ -677,7 +677,7 @@ def check_credit_limit(customer, company, ignore_outstanding_sales_order=False, 
 		# If not authorized person raise exception
 		credit_controller_role = frappe.get_single_value("Accounts Settings", "credit_controller")
 		if not credit_controller_role or credit_controller_role not in frappe.get_roles():
-			credit_controller_users = get_credit_controller_users()
+			credit_controller_users = get_credit_controller_users(company)
 
 			# form a list of emails and names to show to the user
 			credit_controller_users_formatted = [
@@ -733,12 +733,14 @@ def send_emails(customer: str, company: str):
 		fmt_money(outstanding, currency=currency),
 		fmt_money(get_credit_limit(customer, company), currency=currency),
 	)
-	frappe.sendmail(recipients=get_credit_controller_users(), subject=subject, message=message)
+	frappe.sendmail(recipients=get_credit_controller_users(company), subject=subject, message=message)
 
 
-def get_credit_controller_users():
+def get_credit_controller_users(company: str):
+	from erpnext.setup.company_access import keep_people_of
+
 	credit_controller_role = frappe.get_single_value("Accounts Settings", "credit_controller")
-	return get_users_with_role(credit_controller_role or "Sales Master Manager")
+	return keep_people_of(get_users_with_role(credit_controller_role or "Sales Master Manager"), company)
 
 
 def check_overdue_billing_threshold(customer: str, company: str) -> None:

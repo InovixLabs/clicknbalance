@@ -45,6 +45,14 @@ A disable or an enable is one transaction. If a hook fails, the site keeps the s
    owns, neither resolved nor permission-checked, so a workspace that gets renamed leaves a link
    that no longer lands.
 
+#### Access
+
+An app that keeps groups of users apart (companies on one site, for example) uses these next to `permission_query_conditions` and `has_permission`.
+
+1. `start_page` - method() returning the route where the current user starts after signing in, or `None` to leave it to the framework
+1. `child_row_conditions` - method(user, doctype, table) returning a query builder condition on `table` for the rows of a child table that `user` may see, or `None`
+1. `role_recipients` - method(users, doc) returning those of `users` who may get a notification about `doc` that is sent to everyone with a role
+
 #### Navigation an app ships
 
 A sidebar belongs to a **module**. An app ships one `Sidebar` per module at

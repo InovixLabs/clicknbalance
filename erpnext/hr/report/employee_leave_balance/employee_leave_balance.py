@@ -14,6 +14,7 @@ from erpnext.hr.doctype.leave_application.leave_application import (
 	get_leave_balance_on,
 	get_leaves_for_period,
 )
+from erpnext.setup.company_access import only_visible
 
 Filters = frappe._dict
 
@@ -166,8 +167,7 @@ def get_pairs_with_ledger_entries(employees: list[dict], to_date: str) -> set[tu
 
 
 def get_leave_types() -> list[str]:
-	LeaveType = frappe.qb.DocType("Leave Type")
-	return (frappe.qb.from_(LeaveType).select(LeaveType.name).orderby(LeaveType.name)).run(pluck="name")
+	return frappe.get_all("Leave Type", filters=only_visible("Leave Type"), pluck="name", order_by="name")
 
 
 def get_employees(filters: Filters) -> list[dict]:

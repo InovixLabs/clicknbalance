@@ -616,6 +616,8 @@ frappe.ui.form.Dashboard = class FormDashboard {
 	setup_graph() {
 		let me = this;
 		let method = this.data.graph_method;
+		const { goal_doctype } = this.data.graph_method_args || {};
+		if (goal_doctype && !frappe.model.can_read(goal_doctype)) return;
 		let args = {
 			doctype: this.frm.doctype,
 			docname: this.frm.doc.name,

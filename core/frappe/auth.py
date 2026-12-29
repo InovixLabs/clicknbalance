@@ -16,7 +16,7 @@ import frappe.database
 import frappe.utils
 import frappe.utils.user
 from frappe import _
-from frappe.apps import get_default_app, get_default_path
+from frappe.apps import get_default_app, get_default_path, get_start_page
 from frappe.core.doctype.activity_log.activity_log import add_authentication_log
 from frappe.sessions import Session, clear_sessions, delete_session, get_expiry_in_seconds
 from frappe.translate import get_language
@@ -248,12 +248,12 @@ class LoginManager:
 			if not resume:
 				frappe.local.response["message"] = "Logged In"
 				home_page = None
-				if get_default_app() and not (
+				if not (
 					get_role_home_page()
 					or get_role_home_page_via_hooks()
 					or frappe.get_user().load_user_default_workspace()
 				):
-					home_page = get_default_path()
+					home_page = get_default_path() if get_default_app() else get_start_page()
 				frappe.local.response["home_page"] = home_page or get_home_page() or "/desk"
 
 		if not resume:

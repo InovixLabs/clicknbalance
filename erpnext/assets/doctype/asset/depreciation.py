@@ -73,7 +73,8 @@ def book_depreciation_entries(date):
 
 	if failed_assets:
 		set_depr_entry_posting_status_for_failed_assets(failed_assets)
-		notify_depr_entry_posting_error(failed_assets, error_logs)
+		for company, assets, logs in group_by_company(failed_assets, error_logs):
+			notify_depr_entry_posting_error(assets, logs, company)
 	if not frappe.in_test:
 		# nosemgrep: frappe-semgrep-rules.rules.frappe-manual-commit -- background job saves progress or failure status
 		frappe.db.commit()
@@ -325,9 +326,21 @@ def set_depr_entry_posting_status_for_failed_assets(failed_asset_names):
 		frappe.db.set_value("Asset", asset_name, "depr_entry_posting_status", "Failed")
 
 
-def notify_depr_entry_posting_error(failed_asset_names, error_log_names):
+def group_by_company(failed_assets, error_logs):
+	"""People hear about the assets of their own company only."""
+	groups = {}
+	for asset, log in zip(failed_assets, error_logs, strict=True):
+		assets, logs = groups.setdefault(frappe.db.get_value("Asset", asset, "company"), ([], []))
+		assets.append(asset)
+		logs.append(log)
+	return [(company, assets, logs) for company, (assets, logs) in groups.items()]
+
+
+def notify_depr_entry_posting_error(failed_asset_names, error_log_names, company=None):
+	from erpnext.setup.company_access import keep_people_of
+
 	user_role = frappe.db.get_single_value("Accounts Settings", "role_to_notify_on_depreciation_failure")
-	recipients = get_users_with_role(user_role or "Accounts Manager")
+	recipients = keep_people_of(get_users_with_role(user_role or "Accounts Manager"), company)
 
 	if not recipients:
 		recipients = get_users_with_role("System Manager")

@@ -4,13 +4,12 @@
  "docstatus": 0,
  "doctype": "Page",
  "idx": 0,
- "modified": "2020-06-01 15:41:06.348380",
+ "modified": "2026-12-29 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Selling",
  "name": "point-of-sale",
  "owner": "Administrator",
  "page_name": "Point of Sale",
- "restrict_to_domain": "Retail",
  "roles": [
   {
    "role": "Accounts User"

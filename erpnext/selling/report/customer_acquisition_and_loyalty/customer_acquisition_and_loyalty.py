@@ -8,6 +8,7 @@ from frappe.permissions import get_user_permissions
 from frappe.utils import cint, cstr, formatdate, getdate
 
 from erpnext.accounts.report.utils import validate_date_range
+from erpnext.setup.company_access import only_visible
 
 
 def execute(filters=None):
@@ -116,7 +117,10 @@ def get_data_by_territory(filters, common_columns):
 
 	territory_dict = {}
 	for t in frappe.get_all(
-		"Territory", fields=["name", "lft", "parent_territory", "is_group"], order_by="lft"
+		"Territory",
+		filters=only_visible("Territory"),
+		fields=["name", "lft", "parent_territory", "is_group"],
+		order_by="lft",
 	):
 		territory_dict.update({t.name: {"parent": t.parent_territory, "is_group": t.is_group}})
 

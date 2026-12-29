@@ -25,6 +25,7 @@
 		<p>{{ reason | e }}</p>
 		<p class="contact">{{ contact | e }}</p>
 		<p><a href="mailto:{{ support_email | e }}">{{ _("Write an email") }}</a></p>
+		{% if sign_out %}<p><a href="/logout">{{ _("Sign out") }}</a></p>{% endif %}
 	</main>
 </body>
 </html>

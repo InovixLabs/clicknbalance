@@ -73,6 +73,8 @@ class EmployeeBoardingController(Document):
 			).insert(ignore_permissions=True)
 			activity.db_set("task", task.name)
 
+			from erpnext.setup.company_access import keep_people_of
+
 			users = [activity.user] if activity.user else []
 			if activity.role:
 				has_role = frappe.qb.DocType("Has Role")
@@ -90,7 +92,7 @@ class EmployeeBoardingController(Document):
 					)
 					.run(pluck="parent")
 				)
-				users = unique(users + user_list)
+				users = unique(users + keep_people_of(user_list, self.company))
 
 				if "Administrator" in users:
 					users.remove("Administrator")

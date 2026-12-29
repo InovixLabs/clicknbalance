@@ -22,6 +22,8 @@ section 5(a) of the GNU General Public License asks. The full history is in Git:
 - Bangladesh: VAT and tax setup, Mushak forms, payroll and income tax.
 - Menu of twelve sections, Module Settings, business types, approval rules, import of accounts from Excel.
 - Payments, orders and credit limits stay right when several people save at the same moment.
+- Three kinds of users: the administrator, the owner of a company and its staff. Companies on one site are kept apart:
+  their owners and staff see and change only what is their own company's. Companies page, My Staff page.
 - Optional: a sign-up page, one site for each customer and an owner panel. They work only on the owner's site.
 - Emails carry ClickNBalance's name and reach the right people. Pages for terms, privacy, security and legal notices.
 
@@ -32,6 +34,7 @@ section 5(a) of the GNU General Public License asks. The full history is in Git:
   versions at GitHub, the search in Frappe's documentation, the help links and the list of Frappe's own apps.
 - Names, logos, texts and addresses come from `core/frappe/branding.py`.
 - The libraries that were fetched from Frappe's repositories are in `core/libraries/`.
+- New hooks `start_page`, `child_row_conditions` and `role_recipients`, see `core/hooks.md`.
 - `clicknbalance_core` can be used as its name in code. The older name `frappe` keeps working.
 
 **Repository**

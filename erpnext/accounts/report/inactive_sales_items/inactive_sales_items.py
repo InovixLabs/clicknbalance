@@ -8,6 +8,7 @@ from frappe.query_builder.functions import DateDiff
 from frappe.utils import cint, nowdate
 from frappe.utils.nestedset import get_descendants_of
 
+from erpnext.setup.company_access import only_visible
 from erpnext.stock.doctype.company_restriction.company_restriction import (
 	get_allowed_companies_condition,
 	get_allowed_masters_condition,
@@ -152,11 +153,11 @@ def get_sales_details(filters):
 
 
 def get_territories(filters):
-	filter_dict = {}
+	conditions = only_visible("Territory")
 	if filters.get("territory"):
-		filter_dict.update({"name": filters["territory"]})
+		conditions.append(["name", "=", filters["territory"]])
 
-	territories = frappe.get_all("Territory", fields=["name"], filters=filter_dict)
+	territories = frappe.get_all("Territory", fields=["name"], filters=conditions)
 
 	return territories
 

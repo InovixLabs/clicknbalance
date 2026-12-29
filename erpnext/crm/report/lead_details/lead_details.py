@@ -9,6 +9,7 @@ from frappe.query_builder.functions import Concat_ws, Date, IfNull, NullIf
 from frappe.utils.nestedset import get_descendants_of
 
 from erpnext.accounts.report.utils import validate_date_range
+from erpnext.setup.company_access import is_limited
 
 
 def execute(filters=None):
@@ -52,7 +53,7 @@ def get_columns():
 			"label": _("Owner"),
 			"fieldname": "owner",
 			"fieldtype": "Link",
-			"options": "user",
+			"options": "User",
 			"width": 120,
 		},
 		{
@@ -116,6 +117,10 @@ def get_data(filters):
 
 	if filters.get("status"):
 		query = query.where(lead.status == filters.get("status"))
+
+	if is_limited():
+		# nobody can tell which company a lead without one is for
+		query = query.where(lead.company == filters.company)
 
 	return query.run(as_dict=1)
 

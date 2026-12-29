@@ -31,7 +31,8 @@ class RoleProfile(Document):
 		self.clear_cache()
 		self.queue_action(
 			"update_all_users",
-			now=frappe.in_test or frappe.flags.in_install,
+			# a queued job would leave the profile locked if the update is undone
+			now=frappe.in_test or frappe.flags.in_install or frappe.flags.in_migrate,
 			enqueue_after_commit=True,
 			queue="long",
 		)

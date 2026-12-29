@@ -26,6 +26,7 @@ class CompanyLink(NamedTuple):
 
 COMPANY_LINKS = {
 	"Activity Cost": (CompanyLink("employee", "Employee"),),
+	"Asset Activity": (CompanyLink("asset", "Asset"),),
 	"Asset Maintenance Log": (CompanyLink("asset_maintenance", "Asset Maintenance"),),
 	"Asset Shift Allocation": (CompanyLink("asset", "Asset"),),
 	"Bank Guarantee": (
@@ -35,12 +36,34 @@ COMPANY_LINKS = {
 		CompanyLink("reference_docname", "Sales Order", "reference_doctype"),
 		CompanyLink("reference_docname", "Purchase Order", "reference_doctype"),
 	),
+	"Bank Statement Import Log": (CompanyLink("bank_account", "Bank Account"),),
+	"Call Log": (CompanyLink("call_received_by", "Employee"),),
+	"Compensatory Leave Request": (CompanyLink("employee", "Employee"),),
+	"Coupon Code": (CompanyLink("pricing_rule", "Pricing Rule"),),
 	"Delivery Schedule Item": (CompanyLink("sales_order", "Sales Order"),),
+	"Downtime Entry": (CompanyLink("operator", "Employee"),),
+	"Driver": (CompanyLink("employee", "Employee"),),
+	"Employee Benefit Ledger": (CompanyLink("employee", "Employee"),),
+	"Employee Checkin": (CompanyLink("employee", "Employee"),),
+	"Employee Grade": (CompanyLink("default_salary_structure", "Salary Structure"),),
+	"Employee Grievance": (CompanyLink("raised_by", "Employee"),),
+	"Employee Referral": (CompanyLink("referrer", "Employee"),),
+	"Employee Skill Map": (CompanyLink("employee", "Employee"),),
+	"Interview": (CompanyLink("job_opening", "Job Opening"),),
+	"Job Applicant": (CompanyLink("job_title", "Job Opening"),),
+	"Job Opening Template": (CompanyLink("department", "Department"),),
 	"Packing Slip": (CompanyLink("delivery_note", "Delivery Note"),),
 	"Process Payment Reconciliation Log": (CompanyLink("process_pr", "Process Payment Reconciliation"),),
 	"Process Period Closing Voucher": (CompanyLink("parent_pcv", "Period Closing Voucher"),),
 	"Process Subscription": (CompanyLink("subscription", "Subscription"),),
 	"Project Update": (CompanyLink("project", "Project"),),
+	"Sales Person": (CompanyLink("employee", "Employee"),),
+	"Subcontracting BOM": (CompanyLink("finished_good_bom", "BOM"),),
+	"Subscription Plan": (CompanyLink("cost_center", "Cost Center"),),
+	"Training Feedback": (CompanyLink("employee", "Employee"),),
+	"Training Result": (CompanyLink("training_event", "Training Event"),),
+	"Vehicle Log": (CompanyLink("employee", "Employee"),),
+	"Workstation": (CompanyLink("warehouse", "Warehouse"), CompanyLink("plant_floor", "Plant Floor")),
 }
 
 # Permission types that can save new link values over the stored ones

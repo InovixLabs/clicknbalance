@@ -530,6 +530,7 @@ class Engine:
 				self.query = field.apply_select(self.query, engine=self, cast_json=cast_json_columns)
 				has_select_field = True
 			elif isinstance(field, ChildQuery):
+				field.user = self.user if self.apply_permissions else None
 				self.query._child_queries.append(field)
 				has_child_queries = True
 			else:
@@ -1928,6 +1929,8 @@ class Engine:
 
 		if condition := self.get_permission_conditions(self.permission_doctype, self.permission_table):
 			self.query = self.query.where(condition)
+		if condition := get_child_row_condition(self.doctype, self.table, self.user):
+			self.query = self.query.where(condition)
 
 	def get_link_table_alias(self, doctype: str, link_fieldname: str) -> str:
 		"""A stable, unique alias for a linked table joined via a specific link field.
@@ -2455,6 +2458,9 @@ class ChildTableField(DynamicTableField):
 			)
 			if self.parent_fieldname:
 				join_conditions &= self.table.parentfield == self.parent_fieldname
+			if engine and engine.apply_permissions:
+				if condition := get_child_row_condition(self.doctype, self.table, engine.user):
+					join_conditions &= condition
 			query = query.left_join(self.table).on(join_conditions)
 		return query
 
@@ -2510,18 +2516,36 @@ class ChildQuery:
 		self.parent_doctype = parent_doctype
 		self.doctype = field.options
 
+	# whose permissions apply to the rows, if any
+	user: str | None = None
+
 	def get_query(self, parent_names=None) -> QueryBuilder:
 		filters = {
 			"parenttype": self.parent_doctype,
 			"parentfield": self.fieldname,
 			"parent": ["in", [str(name) for name in parent_names or ()]],
 		}
-		return frappe.qb.get_query(
+		query = frappe.qb.get_query(
 			self.doctype,
 			fields=[*self.fields, "parent", "parentfield"],
 			filters=filters,
 			order_by="idx asc",
 		)
+		if self.user and (
+			condition := get_child_row_condition(self.doctype, frappe.qb.DocType(self.doctype), self.user)
+		):
+			query = query.where(condition)
+		return query
+
+
+def get_child_row_condition(doctype: str, table: Table, user: str) -> Criterion | None:
+	"""Which rows of a child table `user` may see of the documents they may read (`child_row_conditions` hook)."""
+	conditions = [
+		condition
+		for method in frappe.get_hooks("child_row_conditions")
+		if (condition := frappe.get_attr(method)(user, doctype, table)) is not None
+	]
+	return Criterion.all(conditions) if conditions else None
 
 
 def get_nested_set_hierarchy_result(doctype: str, name: str, hierarchy: str) -> list[str]:

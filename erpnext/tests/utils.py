@@ -85,6 +85,9 @@ class BootStrapTestData:
 			get_sale_stages,
 		)
 
+		# the tests share their customers and items between companies
+		frappe.db.set_single_value("Global Defaults", "keep_companies_apart", 0)
+
 		update_genders()
 		update_salutations()
 

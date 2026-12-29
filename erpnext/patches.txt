@@ -603,3 +603,4 @@ erpnext.patches.v17_0.finish_menu_reorganisation
 erpnext.patches.v17_0.add_business_types_and_approvals
 erpnext.patches.v17_0.complete_branding
 erpnext.patches.v17_0.switch_on_emails_to_customers
+erpnext.patches.v17_0.add_company_owners

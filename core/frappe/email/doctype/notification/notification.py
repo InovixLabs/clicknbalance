@@ -718,7 +718,7 @@ def get_context(context):
 
 			# For sending emails to specified role
 			if recipient.receiver_by_role:
-				emails = get_info_based_on_role(recipient.receiver_by_role, "email", ignore_permissions=True)
+				emails = get_role_recipients(recipient.receiver_by_role, "email", doc)
 
 				for email in emails:
 					recipients = recipients + email.split("\n")
@@ -758,9 +758,7 @@ def get_context(context):
 
 			# For sending messages to specified role
 			if recipient.receiver_by_role:
-				receiver_list += get_info_based_on_role(
-					recipient.receiver_by_role, field_on_user, ignore_permissions=True
-				)
+				receiver_list += get_role_recipients(recipient.receiver_by_role, field_on_user, doc)
 
 		return list(set(receiver_list))
 
@@ -856,6 +854,19 @@ def get_context(context):
 
 def clear_notification_cache():
 	frappe.client_cache.delete_keys("notifications::")
+
+
+def get_role_recipients(role: str, field: str, doc: Document) -> list[str]:
+	"""`field` of the users with `role`, without those whom an app keeps away from `doc` (`role_recipients` hook)."""
+	methods = frappe.get_hooks("role_recipients")
+	if not methods:
+		return get_info_based_on_role(role, field, ignore_permissions=True)
+
+	users = get_info_based_on_role(role, "name", ignore_permissions=True)
+	for method in methods:
+		users = frappe.get_attr(method)(users, doc)
+	values = frappe.get_all("User", filters={"name": ("in", users)}, pluck=field) if users else []
+	return [value for value in values if value]
 
 
 @frappe.whitelist(methods=["GET", "POST"])

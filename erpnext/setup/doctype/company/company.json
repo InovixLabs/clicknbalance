@@ -49,6 +49,10 @@
   "existing_company",
   "column_break_26",
   "chart_of_accounts",
+  "suspension_section",
+  "suspended",
+  "column_break_suspension",
+  "suspended_because",
   "default_settings",
   "default_bank_account",
   "default_cash_account",
@@ -334,6 +338,34 @@
    "fieldname": "date_of_establishment",
    "fieldtype": "Date",
    "label": "Date of Establishment"
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "suspended",
+   "fieldname": "suspension_section",
+   "fieldtype": "Section Break",
+   "label": "Suspension"
+  },
+  {
+   "default": "0",
+   "description": "Nobody of this company can sign in until the administrator reactivates it. Nothing is deleted.",
+   "fieldname": "suspended",
+   "fieldtype": "Check",
+   "label": "Suspended",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_suspension",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Shown to the people of the company when they sign in.",
+   "fieldname": "suspended_because",
+   "fieldtype": "Small Text",
+   "label": "Reason",
+   "no_copy": 1,
+   "read_only": 1
   },
   {
    "fieldname": "default_settings",
@@ -1164,7 +1196,7 @@
  "image_field": "company_logo",
  "is_tree": 1,
  "links": [],
- "modified": "2026-12-27 12:00:00.000000",
+ "modified": "2026-12-29 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "Setup",
  "name": "Company",

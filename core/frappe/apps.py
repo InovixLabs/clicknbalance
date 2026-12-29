@@ -98,7 +98,18 @@ def is_desk_apps(apps):
 	return True
 
 
+def get_start_page() -> str | None:
+	"""Where an app wants the current user to start (`start_page` hook), if it has a say."""
+	for method in frappe.get_hooks("start_page"):
+		if page := frappe.get_attr(method)():
+			return page
+	return None
+
+
 def get_default_path():
+	if start_page := get_start_page():
+		return start_page
+
 	apps = get_apps()
 	_apps = [app for app in apps if app.get("name") != "frappe"]
 

@@ -399,6 +399,11 @@ def get_interviewer_list(
 	if filters and isinstance(filters, list):
 		filters.extend(filters)
 
+	from erpnext.setup.company_access import get_colleagues, is_limited
+
+	if is_limited():
+		filters.append(["Has Role", "parent", "in", sorted(get_colleagues(frappe.session.user))])
+
 	return frappe.get_all(
 		"Has Role",
 		limit_start=start,

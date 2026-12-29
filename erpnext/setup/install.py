@@ -20,6 +20,7 @@ from frappe.utils import cint
 
 from erpnext.hr_core import setup as hr_setup
 from erpnext.manufacturing.doctype.workstation_type.workstation_type import create_default_workstation_types
+from erpnext.setup import company_access
 from erpnext.setup.branding import apply_branding, turn_off_update_popup
 from erpnext.setup.business_types import create_ready_made_types
 from erpnext.setup.doctype.incoterm.incoterm import create_incoterms
@@ -58,6 +59,7 @@ def after_install():
 	setup_error_guides_and_tracking()
 	create_ready_made_types()
 	hr_setup.after_install()
+	company_access.set_up()
 	sync_standard_items()
 	apply_branding()
 	turn_off_update_popup()

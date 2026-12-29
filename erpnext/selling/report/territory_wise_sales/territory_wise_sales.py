@@ -7,6 +7,7 @@ from frappe import _
 from frappe.permissions import get_allowed_docs_for_doctype, get_user_permissions
 
 from erpnext import get_default_currency
+from erpnext.setup.company_access import only_visible
 
 
 def execute(filters=None):
@@ -85,7 +86,7 @@ def get_data(filters=None):
 		get_sales_invoice(sales_orders), "Sales Invoice", filters, user_permissions, "customer"
 	)
 
-	for territory in frappe.get_all("Territory"):
+	for territory in frappe.get_all("Territory", filters=only_visible("Territory")):
 		territory_opportunities = []
 		if opportunities:
 			territory_opportunities = list(filter(lambda x: x.territory == territory.name, opportunities))

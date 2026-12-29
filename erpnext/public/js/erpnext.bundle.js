@@ -47,6 +47,7 @@ import "./utils/error_help.js";
 import "./utils/old_addresses.js";
 import "./utils/module_switches.js";
 import "./utils/site_plan.js";
+import "./utils/company_access.js";
 import "./financial_statements.js";
 import "./sales_trends_filters.js";
 import "./purchase_trends_filters.js";
